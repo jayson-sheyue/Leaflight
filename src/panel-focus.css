@@ -14,10 +14,13 @@ body[data-focus] .reading-layout,body[data-focus] .writing-layout { height:100vh
 body[data-focus] .panel-focus-button { display:none; }
 #focus-chrome { position:fixed; z-index:16; top:max(4px, env(safe-area-inset-top)); right:max(8px, env(safe-area-inset-right)); display:none; gap:2px; }
 body[data-focus] #focus-chrome.shown { display:flex; }
-#focus-chrome button { min-height:44px; padding:0 8px; border:0; border-radius:0; box-shadow:none; background:transparent; color:var(--ink); font-size:13px; }
+#focus-chrome button { min-height:44px; padding:0 8px; border:0; border-radius:8px; box-shadow:none; background:var(--surface); color:var(--ink); font-size:13px; }
 body[data-focus] .toc,body[data-focus] .writing-list { display:none; }
 body[data-focus=editor] .writing-feedback,body[data-focus=review] .writing-editor { display:none; }
 body[data-focus] .writing-workbench { display:flex; overflow:hidden; min-width:0; height:100%; }
 body[data-focus=editor] .writing-editor,body[data-focus=review] .writing-feedback { display:block; flex:1; min-width:0; max-width:none; width:calc(100% - 32px); height:calc(100% - 32px); overflow:auto; margin:16px; padding:24px; }
 body[data-focus=editor] #writing-text { height:max(320px,calc(100vh - 358px)); }
-body[data-focus] .inbox { box-shadow:-16px 0 50px #0003; }
+body[data-focus] .inbox { background:var(--surface); border-radius:16px; box-shadow:var(--lift-overlay); }
+
+.panel-toolbar-actions .secondary{box-shadow:none}
+body[data-focus] .writing-editor,body[data-focus] .writing-feedback{border-radius:16px;background:var(--surface);box-shadow:none}

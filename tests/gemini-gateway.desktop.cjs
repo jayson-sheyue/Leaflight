@@ -13,11 +13,11 @@ const {_electron}=require('playwright'),assert=require('node:assert/strict'),fs=
   await page.waitForFunction(async()=>{const r=await window.leaflight.call('jobs');return r.value.some(j=>j.status==='completed');});
   assert((await app.evaluate(()=>global.__gatewayRequests[0].url)).includes('aiplatform.googleapis.com/v1beta1/'));assert.equal(await app.evaluate(()=>global.__gatewayRequests[0].role),'user');
   assert(!JSON.stringify(await call(page,'jobs')).includes('AQ.synthetic.desktop-test'));
-  await page.locator('[name=provider]').selectOption('gemini');await page.locator('[data-action=save-settings]').click();assert((await call(page,'settings')).hasKey);
+  await page.locator('[name=provider]').selectOption('gemini');assert.equal(await page.locator('[name=apiKey]').inputValue(),'');await page.locator('[name=apiKey]').fill('test-ai-studio');await page.locator('[name=model]').fill('gemini-test');await page.locator('[data-action=save-settings]').click();assert((await call(page,'settings')).hasKey);
   await call(page,'preview',{language:'en',level:'B1',genre:'fantasy',words:500,totalChapters:2,preferences:'An old map.'});await page.waitForFunction(async()=>{const r=await window.leaflight.call('jobs');return r.value.filter(j=>j.status==='completed').length===2;});
   assert((await app.evaluate(()=>global.__gatewayRequests[1].url)).includes('generativelanguage.googleapis.com/v1beta/'));
   await call(page,'save-settings',{model:'gemini-test',provider:'vertex-express',apiKey:'',uiLanguage:'en'});await app.close();app=null;
-  page=await launch();await page.locator('[data-action=settings]').click();assert.equal(await page.locator('[name=provider]').inputValue(),'vertex-express');assert.equal(await page.locator('[name=apiKey]').inputValue(),'••••••••••••••••');assert((await page.locator('#settings-form').innerText()).includes('Gemini service'));
+  page=await launch();await page.locator('[data-action=settings]').click();assert.equal(await page.locator('[name=provider]').inputValue(),'vertex-express');assert.equal(await page.locator('[name=apiKey]').inputValue(),'••••••••••••••••');assert((await page.locator('#settings-form').innerText()).includes('AI service'));
   fs.mkdirSync('artifacts/gemini',{recursive:true});await page.screenshot({path:'artifacts/gemini/mac-provider-settings.png'});assert.deepEqual(errors,[]);
   console.log('PASS: actual desktop settings, AQ key masking, explicit provider routing, role/schema generation, no credential persistence in jobs, saved source and key across restart. Controlled responses only.');
  }finally{if(app)await app.close();fs.rmSync(dir,{recursive:true,force:true});}

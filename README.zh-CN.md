@@ -9,9 +9,9 @@
 *A Local-First English (CEFR A2–C1) & Japanese (JLPT N5–N1) AI Fiction Studio, Tactile Graded Reader, Science × Fantasy Learning Companion, and 4D Writing Coach for macOS.*
 
 [![Web Preview](https://img.shields.io/badge/Web%20Preview-GitHub%20Pages%20%E5%85%8D%E5%AE%89%E8%A3%85%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-b5651d?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jayson-sheyue.github.io/Leaflight/)
-[![Release](https://img.shields.io/badge/Release-v0.12.5-2d5a46?style=for-the-badge)](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.12.5)
-[![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon%20(arm64)-1d1d1f?style=for-the-badge&logo=apple)](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.12.5)
-[![Android](https://img.shields.io/badge/Android-0.3.0--preview.9-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.9)
+[![Release](https://img.shields.io/badge/Release-v0.13.0-2d5a46?style=for-the-badge)](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)
+[![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon%20(arm64)-1d1d1f?style=for-the-badge&logo=apple)](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)
+[![Android](https://img.shields.io/badge/Android-0.3.0--preview.10-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10)
 [![Storage](https://img.shields.io/badge/Local--First-SQLite%20%2B%20Keychain-0f4c5c?style=for-the-badge)](#5-本地优先共享书池免-key-读与分享与非阻塞后台消息盒子)
 [![Languages](https://img.shields.io/badge/Bilingual-English%20CEFR%20A2--C1%20%7C%20Japanese%20JLPT%20N5--N1-8c4a27?style=for-the-badge)](#1-英日双语分级故事工坊-cefr-a2c1--jlpt-n5n1)
 
@@ -38,16 +38,16 @@
 - **传统分级读物太幼稚**，剧情单薄乏味，缺乏让人忍不住想翻下一页的连载张力；
 - **阅读与写作长期割裂**，读完故事没有输出反馈，备考雅思（IELTS）、日本留学试验（EJU）或练习学术/创意写作时缺少针对性的逐句诊断。
 
-**Leaflight（叶光书房）** 是一款运行在 macOS 本地桌面端的**私人外语故事书房与读写伴学工作站**。它将 **大语言模型结构化连载生成（Gemini Structured Output）**、**严谨的语言分级与启发式难度校验**、**英国教育部 DfE / 日本文部科学省 MEXT / NASA 真实科学课程知识库** 以及 **拟真电子书排版与四维写作批改** 融为一体：
+**Leaflight（叶光书房）** 是一款运行在 macOS 本地桌面端的**私人外语故事书房与读写伴学工作站**。它将 **大语言模型结构化连载生成**、**严谨的语言分级与启发式难度校验**、**英国教育部 DfE / 日本文部科学省 MEXT / NASA 真实科学课程知识库** 以及 **拟真电子书排版与四维写作批改** 融为一体：
 
 | 核心场景 | Leaflight 提供的解决方案 |
 | :--- | :--- |
 | **📖 想读引人入胜、难度刚好的外语小说** | 支持 **英语（CEFR A2 / B1 / B2 / C1）** 与 **日语（JLPT N5 / N4 / N3 / N2 / N1）** 难度目标。自选悬疑、科幻、奇幻、冒险、日常、爱情 6 类题材，设置 1–100 章，通过人物设定、章节摘要与连续性记录辅助连载。 |
-| **🌐 没有 API Key 也想读好故事 / 分享佳作** | 内置 **「共享书池（Community Story Pool）」**。无需配置 Gemini Key，即可直接浏览并从 GitHub 同步开发者与社区读者上传的免费英日分级小说（含日语振假名注音），一键加入书架离线阅读；生成了满意的小说也可在客户端一键脱敏分享至公共书池。 |
+| **🌐 没有 API Key 也想读好故事 / 分享佳作** | 内置 **「共享书池（Community Story Pool）」**。无需配置模型 Key，即可直接浏览并从 GitHub 同步开发者与社区读者上传的免费英日分级小说（含日语振假名注音），一键加入书架离线阅读；生成了满意的小说也可在客户端一键脱敏分享至公共书池。 |
 | **🔬 想在读小说中自然理解科学原理** | 内置 **24 个跨学段科学单元** 与 **48 个「科学 × 奇幻」故事预设**。把科学原理融入故事，并提供带来源链接的本地章节 **「科学手记」**；不等同于完整教材或事实正确性保证。 |
 | **✍️ 想练就扎实的外语与科学写作能力** | 内置 **184 道英日原创写作练习**，涵盖学校学段、IELTS/EJU 题型训练及 **96 道科学写作任务**。提供 **语法 / 词汇 / 逻辑 / 通顺** 四维定性评审，题目回应与科学概念另列反馈，不提供官方考试评分。 |
 | **🎨 追求安静、护眼、有质感的阅读体验** | 提供 **10 套全局材质主题**、**8 种翻页动效**、**12 套字体栈** 与 **中/日/英三语界面**；支持放大阅读、编辑或评审主面板并收起辅助面板。字体显示取决于本机可用字体。 |
-| **🔒 重视本地隐私与流畅响应** | 故事、书签、阅读进度、写作草稿与评审历史保存在本地 `SQLite`；API Key 经 Electron `safeStorage` 加密后保存。生成与评审会向 Google Gemini 发送相关文本，后台执行时可继续阅读。 |
+| **🔒 重视本地隐私与流畅响应** | 故事、书签、阅读进度、写作草稿与评审历史保存在本地 `SQLite`；API Key 经 Electron `safeStorage` 加密后保存。生成与评审会向所选官方 AI 服务发送相关文本，后台执行时可继续阅读。 |
 
 ---
 
@@ -56,8 +56,8 @@
 ### 1. 英日双语分级故事工坊（CEFR A2–C1 & JLPT N5–N1）
 
 - **三步式向导创作**：仅需选择「语言与等级」→「题材或科学融合预设」→「篇幅与主角设定」，即可开启专属连载。
-- **同情节难度对照（选级试读）**：用于创作前的一次短场景阅读体验，帮助你凭阅读感受手动选择目标难度；可按需重新试读。它不生成整部小说的两个难度版本，不认证用户语言等级，也不自动修改创作设置。入口为左侧「创作新故事」→ 展开「篇幅与更多选项 · 可保持默认」→「同情节难度对照」。每次体验用自己的 Gemini Key 发起一次联网请求，可能产生 API 费用；最近一次结果可离线回看。
-- **难度约束与复核**：生成提示包含分级词汇和句法目标，本地启发式分析复核句长、用词和日语汉字等指标，并显示偏差提示；不自动重复调用模型修正，也不代表官方等级认证。
+- **同情节难度对照（选级试读）**：用于创作前的一次短场景阅读体验，帮助你凭阅读感受手动选择目标难度；可按需重新试读。它不生成整部小说的两个难度版本，不认证用户语言等级，也不自动修改创作设置。入口为左侧「创作新故事」→ 展开「篇幅与更多选项 · 可保持默认」→「同情节难度对照」。每次体验用所选服务的 Key 发起一次联网请求，可能产生 API 费用；最近一次结果可离线回看。
+- **难度约束与复核**：生成提示包含分级词汇和句法目标，本地启发式分析复核句长、用词和日语汉字等指标，并显示偏差提示；不自动重写正文来修正难度，也不代表官方等级认证；漏注音按下述规则补全。
 - **读后体感校准**：每章读完可一键反馈「偏难 / 刚好 / 偏轻松」，下一章自动微调句式复杂度。
 
 <table>
@@ -79,7 +79,7 @@
 
 - **8 种拟真翻页动效**：支持 `Paper Curl（仿真卷页）`、`Cube In（内立方翻转）`、`Cube Out（外立方翻转）`、`Carousel（旋转木马）`、`Flip（中轴对折）`、`Bounce（弹性回跃）`、`Slide（平滑推页）` 与 `Fade（呼吸淡入）`。分页模式下，触屏左右滑动、触控板双指横滑、底栏按钮或键盘方向键会翻一页并播放当前动效；鼠标左键按住拖动、触控板按压拖动或触屏长按拖动则用于选取字符串复制粘贴，不会误触发翻页或带跑分栏。系统开启减少动态效果时，仍会翻页，但不再播放动效。
 - **自适应阅读与全窗口**：支持滚动与分页模式、字号、行距和正文宽度设置。点击「放大阅读区」「放大写作区」或「放大评审区」后，侧栏、页面顶栏和系统菜单栏全部让开，当前区域铺满窗口。横屏和竖屏都不常驻按钮；轻点页面后，右上角短暂出现「消息」和「退出」。Esc 先关闭弹窗和消息盒子，再退出全窗口，并保留当前阅读文字位置。网页预览会尽量进入浏览器全屏；若浏览器拒绝，阅读区仍然铺满页面。
-- **日语振假名注音（Furigana）**：针对 JLPT `N5–N3` 章节自动渲染标准 `<ruby>漢字<rt>かんじ</rt></ruby>` 假名注音，并在正文下方提炼核心语法句型。
+- **日语振假名注音（Furigana）**：桌面 0.13.0 对 JLPT `N5–N1` 均要求全部汉字提供读音，使用标准 `<ruby>漢字<rt>かんじ</rt></ruby>` 渲染。缺失时每篇试读／每章／每组对照最多追加一次注音调用，可能增加费用；失败保留正文，阅读器提供「补全当前篇章注音」，旧作品无需重新生成。读音仍可能有误，详见 [API 与注音说明](docs/api-references.md)。
 - **书签可添加也可取消**：书签按钮为开／关状态；目录中每条书签右侧「×」可直接删除，兼容旧记录和同页重复书签。
 
 <div align="center">
@@ -95,7 +95,7 @@
     </td>
     <td width="50%">
       <img src="docs/assets/reader-japanese.png" alt="日语分级阅读器与假名注音" />
-      <p align="center"><sub><b>日语阅读与三语 UI</b>：支持 N5–N3 汉字振假名与语法要点解析</sub></p>
+      <p align="center"><sub><b>日语阅读与三语 UI</b>：支持日语汉字振假名显示</sub></p>
     </td>
   </tr>
   <tr>
@@ -218,28 +218,28 @@ Leaflight 独创了 **Science × Fantasy（科学 × 奇幻/科幻/悬疑）** �
 
 ### 当前版本
 
-Mac 安装包是 v0.12.5，修复完整修订参考稿只纠错、未落实表达润色建议的问题；同时保留分页模式下长按拖动／鼠标左键拖动选取复制字符串与右键复制菜单，保留触控板双指横滑、触屏左右滑动与方向键翻页，并沿用 ad-hoc 签名（尚未获得 Apple 公证）。同一 Release 还附有未签名的 Windows x64 安装包。这两个安装包放大后都不常驻按钮；横屏和竖屏都只在轻点页面后，于右上角短暂显示「消息」和「退出」。网页预览同样如此。Android Reader 是 0.3.0-preview.9，同步区分触屏长按选取文字与左右轻滑翻页，阅读页可以进入全屏：隐藏页眉、底栏、状态栏和导航栏，正文上不常驻按钮。轻点页面后，右上角会短暂出现「消息」和「退出」。网页预览在横屏和竖屏也使用同样的短暂文字，不再放常驻按钮。不再提供 iOS 安装包。各端都支持 AI Studio／Vertex Express 密钥来源选择。更新都是手动替换。详见 [v0.12.5 说明](docs/releases/v0.12.5.md)、[Android 0.3.0-preview.9 说明](docs/releases/android-v0.3.0-preview.9.md) 与 [共享书池指南](docs/community-pool.md)。
+Mac／Windows 0.13.0 新增 DeepSeek／OpenAI 官方 API、日语按需全量注音补全，以及新主题、消息抽屉和纸面纹理；同时保留分页模式下长按拖动／鼠标左键拖动选取复制字符串与右键复制菜单，保留触控板双指横滑、触屏左右滑动与方向键翻页，并沿用 ad-hoc 签名（尚未获得 Apple 公证）。同一 Release 还附有未签名的 Windows x64 安装包。这两个安装包放大后都不常驻按钮；横屏和竖屏都只在轻点页面后，于右上角短暂显示「消息」和「退出」。网页预览同样如此。Android Reader 是 0.3.0-preview.10，同步区分触屏长按选取文字与左右轻滑翻页，阅读页可以进入全屏：隐藏页眉、底栏、状态栏和导航栏，正文上不常驻按钮。轻点页面后，右上角会短暂出现「消息」和「退出」。网页预览在横屏和竖屏也使用同样的短暂文字，不再放常驻按钮。不再提供 iOS 安装包。各端都支持 AI Studio／Vertex Express 密钥来源选择。更新都是手动替换。详见 [v0.13.0 说明](docs/releases/v0.13.0.md)、[Android 0.3.0-preview.10 说明](docs/releases/android-v0.3.0-preview.10.md) 与 [共享书池指南](docs/community-pool.md)。
 
 已用 24 章、约 20 万字符的合成作品完成真实 GitHub ZIP 投稿、自动收录反馈及 Android 最终 APK 全文借阅验收；测试条目已清理。[公开验收记录](https://github.com/jayson-sheyue/Leaflight/issues/2)。
 
 ### Android Pad 阅读预览
 
-独立的 **Leaflight Reader 0.3.0-preview.9** 安卓项目支持导入 Mac JSON 离线阅读，提供主题、字体、翻页、书签与进度，并同步支持「共享书池」免 Key 借阅、目录同步、按需下载与 ZIP / 单书 JSON 分享。阅读中可点「全屏阅读」：正文铺满屏幕，系统状态栏和导航栏一并隐藏，页面上不放常驻按钮。轻点正文，右上角短暂出现「消息」和「退出」；系统返回键会先退出全屏。可导入 UTF-8 TXT、未加密 EPUB、单书分享 JSON 或全库备份；也可配置自己的 Gemini Key，生成英日独立短篇或先试读后创建章节连载；支持下一章、连续多章、逐章保存、停止及手动补齐剩余章节，状态在消息盒子中查看。试读的「修改要求，重新试读」会修改原始创作要求并生成新试读与大纲。两端进度暂不自动同步；安卓版暂不包含写作、评审与选级对照等既有模块。Mac 与 Android 的构建和数据独立。[安装、构建与限制说明](android-reader/README.md)。 [下载 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.9)。
+独立的 **Leaflight Reader 0.3.0-preview.10** 安卓项目支持导入 Mac JSON 离线阅读，提供主题、字体、翻页、书签与进度，并同步支持「共享书池」免 Key 借阅、目录同步、按需下载与 ZIP / 单书 JSON 分享。阅读中可点「全屏阅读」：正文铺满屏幕，系统状态栏和导航栏一并隐藏，页面上不放常驻按钮。轻点正文，右上角短暂出现「消息」和「退出」；系统返回键会先退出全屏。可导入 UTF-8 TXT、未加密 EPUB、单书分享 JSON 或全库备份；也可配置自己的 Gemini Key，生成英日独立短篇或先试读后创建章节连载；支持下一章、连续多章、逐章保存、停止及手动补齐剩余章节，状态在消息盒子中查看。试读的「修改要求，重新试读」会修改原始创作要求并生成新试读与大纲。两端进度暂不自动同步；安卓版暂不包含写作、评审与选级对照等既有模块。Mac 与 Android 的构建和数据独立。[安装、构建与限制说明](android-reader/README.md)。 [下载 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10)。
 
 ### 方式一：直接安装 macOS 桌面端（推荐）
 
-1. 前往本仓库的 [**v0.12.5 Release**](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.12.5)，下载安装包：
-   - 🍎 **`Leaflight-0.12.5-arm64.dmg`**（Apple Silicon Mac，含书脊锚定拟真卷页与全窗口阅读／写作。放大后不常驻按钮。分页下双指横滑／方向键翻页，按住拖动选取复制文字。不提供 Intel / Linux 安装包。）
+1. 前往本仓库的 [**v0.13.0 Release**](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)，下载安装包：
+   - 🍎 **`Leaflight-0.13.0-arm64.dmg`**（Apple Silicon Mac，含书脊锚定拟真卷页与全窗口阅读／写作。放大后不常驻按钮。分页下双指横滑／方向键翻页，按住拖动选取复制文字。不提供 Intel / Linux 安装包。）
 2. 双击打开 `.dmg`，将 **Leaflight.app** 拖入 `Applications（应用程序）` 文件夹。
-3. 首次打开即可在「共享书池」免费借阅英日分级小说、阅读内置示范故事、导入本地 `TXT / EPUB` 电子书，或浏览 184 道写作题库；如需使用 **AI 生成新故事/章节** 或 **AI 写作批改**，请按下方指南填入你自己的 Gemini API Key。
+3. 首次打开即可在「共享书池」免费借阅英日分级小说、阅读内置示范故事、导入本地 `TXT / EPUB` 电子书，或浏览 184 道写作题库；如需使用 **AI 生成新故事/章节** 或 **AI 写作批改**，请按下方指南填入你自己的模型服务 API Key。
 
-> **安装限制**：v0.12.5 沿用 ad-hoc 整包签名，没有 Developer ID 和 Apple 公证，macOS 默认仍可能阻止打开。严格签名校验通过不等于 Gatekeeper 放行。确认下载来源后，请参照 [macOS 安装与报错说明](docs/macos-installation.md) 及 Apple 官方的单应用允许方式；当前不能承诺所有 Mac 默认双击打开。
+> **安装限制**：v0.13.0 沿用 ad-hoc 整包签名，没有 Developer ID 和 Apple 公证，macOS 默认仍可能阻止打开。严格签名校验通过不等于 Gatekeeper 放行。确认下载来源后，请参照 [macOS 安装与报错说明](docs/macos-installation.md) 及 Apple 官方的单应用允许方式；当前不能承诺所有 Mac 默认双击打开。
 
 **手动更新**：先在系统设置导出全库备份，等待后台任务完成并退出应用，再下载新版安装包，将应用替换到原安装位置。不要删除 `~/Library/Application Support/novel-reading/`（Windows 为 `%APPDATA%\novel-reading`）用户数据目录。当前没有应用内检查更新或自动安装功能。
 
 ### Windows 桌面端（x64）
 
-从 [v0.12.5 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.12.5) 下载 `Leaflight-0.12.5-win-x64-setup.exe`。这是 64 位、未签名的 NSIS 安装程序，可以选择安装目录，默认安装到当前用户。Windows 可能拦截未签名安装包；不要为此关闭系统保护。作品、写作草稿和进度保存在 `%APPDATA%\novel-reading`，与 Mac 一样可以导出不含 API Key 的全库备份。写作批改和全窗口与 Mac 相同，放大后不常驻按钮。这个文件由 GitHub Actions 的 Windows 运行器构建，没有在 Windows 上启动过。[安装说明](docs/windows-installation.md)。
+从 [v0.13.0 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) 下载 `Leaflight-0.13.0-win-x64-setup.exe`。这是 64 位、未签名的 NSIS 安装程序，可以选择安装目录，默认安装到当前用户。Windows 可能拦截未签名安装包；不要为此关闭系统保护。作品、写作草稿和进度保存在 `%APPDATA%\novel-reading`，与 Mac 一样可以导出不含 API Key 的全库备份。写作批改和全窗口与 Mac 相同，放大后不常驻按钮。这个文件由 GitHub Actions 的 Windows 运行器构建，没有在 Windows 上启动过。[安装说明](docs/windows-installation.md)。
 
 ### iPhone / iPad
 
@@ -247,28 +247,31 @@ Mac 安装包是 v0.12.5，修复完整修订参考稿只纠错、未落实表�
 
 ---
 
-### 🔑 如何获取与配置 Gemini API Key（1 分钟新手指南）
+**0.13.0 UI 升级：** 沿用后续调整的编辑部色块画布、辅助面板与实色卡片，区分结构色与焦点色，以及主按钮／柔和次按钮／轻量操作；阅读顶栏分成辅助操作与常用阅读控制。消息盒子改为不压缩正文的实色浮层，重试说明独立于按钮行，加入连续生成进度条与语义化错误提示。保留 10 个主题 ID；阅读正文与写作稿纸显示主题渐变、细颗粒与横向纸纹，高对比模式移除装饰。[本地验收记录](docs/api-references.md)。下方及上文动图、截图展示的是此前发布版。
 
-Leaflight 不内置第三方付费中转，而是由你配置自己的 Google 官方密钥直连调用：
+### 🔑 如何配置 AI 服务与 API Key
+
+**桌面版 0.13.0：** 桌面端新增 DeepSeek / OpenAI，保留 Google AI Studio / Vertex Express；Android 本轮仍只支持 Gemini。Leaflight 由你配置自己的密钥直连所选官方服务。
 
 - **无需 API Key 即可使用的功能**：在 **「共享书池」** 免费借阅或从 GitHub 同步开发者与社区读者分享的英日分级小说、阅读内置英文示范故事 *The Lantern Keeper*、导入本地 `TXT / EPUB / JSON` 书籍享受 10 套纸感主题与 8 种翻页动效、离线浏览 184 道分级写作题库并保存草稿。
 - **需要 API Key 的功能**：在「AI 创作室 / 科学工坊」定制生成英日外语故事与连载章节，以及在「写作工坊」提交作文获取 AI 批改与高分范文。
 
+本地验收请运行 `npm run start:preview`：窗口标明「本地验收版 · 独立数据」，在系统应用数据目录的 `Leaflight Local Preview` 中使用独立书架与模型配置，不改已安装版本的数据和 Key。请在验收窗口重新填写 Key；普通 `npm start` 仍使用常规数据目录。
+
 #### 获取与填入步骤
 
-1. **前往 Google 官方平台申请密钥**：
-   浏览器打开 [**Google AI Studio — Get API key (`https://aistudio.google.com/apikey`)**](https://aistudio.google.com/apikey)，使用你的 Google 账号登录。
-2. **创建并复制 API Key**：
-   点击页面右上角的 **`Create API key`**（创建 API 密钥），生成 API Key（可能是旧式 `AIza…` 或新式授权密钥），点击复制。
-3. **在 Leaflight 中保存配置**：
-   - **macOS 桌面端**：点击左下角 **「系统设置 / 模型与设置」** → 将 **Gemini 服务来源** 选为 **Google AI Studio**，在 **Gemini API Key** 栏粘贴刚才复制的密钥；**Gemini 模型 ID** 保持默认的 `gemini-2.5-flash` 即可（也可按需修改为 `gemini-2.5-pro` 等支持 `generateContent` 与 JSON 结构化输出的官方模型）→ 点击 **「保存设置」**（已保存的 Key 会以圆点显示）。
-   - **Android 阅读预览版**：点击 **「生成故事 → Gemini 设置」** → 选择密钥创建来源、粘贴 API Key 并保存。
+1. **取得密钥**：从你使用的服务商官方 API 平台创建 Key。Gemini 可前往 [Google AI Studio](https://aistudio.google.com/apikey)，DeepSeek / OpenAI 使用各自平台的 API Key。
+2. **桌面端配置**：打开「系统设置」，在「AI 服务」选择对应平台，填写「API Key」与「模型 ID」。模型输入框提供建议值，也允许手动填写；可点「恢复默认模型」。模型必须支持当前接口和结构化 JSON，建议值不保证账户可用。
+3. **测试与保存**：「测试连接」使用当前输入发起一次小型 JSON 生成，可能产生少量费用，不会保存配置。点击「保存设置」后所选服务成为新任务的默认值，Key 显示为圆点。各服务分别记住 Key 和模型；切换服务保留本页未保存输入，保存仅提交当前服务，关闭设置会丢弃尚未保存的输入。
+4. **Android 阅读预览版**：继续在「生成故事 → Gemini 设置」选择密钥来源、粘贴并保存。本轮未新增 DeepSeek / OpenAI。
 
-> **Vertex Express**：若 Key 来自 Google Cloud 的 Vertex Express，在两端设置中选择 **Vertex AI Express**。不要仅凭 `AQ.` 前缀判断来源；旧设置默认继续使用 AI Studio。模型权限和额度独立，服务失败不会切换到另一平台重试。
+> **Vertex Express**：若 Key 来自 Google Cloud 的 Vertex Express，在两端设置中选择 **Vertex AI Express**。不要仅凭 `AQ.` 前缀判断来源；未指定来源的旧设置继续使用 AI Studio，已选择的旧来源保留。模型权限和额度独立，服务失败不会切换到另一平台重试。
 
 > **配置、隐私与费用说明**：
+> - **任务与重试**：排队与执行中的任务固定提交时的配置，改设置只影响新任务；手动重试使用操作旁显示的当前配置，可能再次计费。不自动跨服务重试或重生成无效正文；日语漏注音会按规则追加一次补全调用。首版不支持自定义兼容地址。
+> - **本地验收边界**：真实账户 API 联调、Windows 实机与安装包升级尚未验证；模拟回归不代表真实模型的文章质量已通过。
 > - **免费额度与计费**：Google AI Studio 通常为 `gemini-2.5-flash` 等模型提供免费调用额度（Free Tier），具体免费额度、速率限制及是否产生费用取决于你的 Google 账户状态、所在地区政策及所选模型。
-> - **本地加密存储**：你的 API Key 通过 macOS 系统 Keychain（Electron `safeStorage`）或 Android Keystore 加密保存在本机，仅在请求时直连 Google 官方接口，不会上传至任何第三方服务器，也不会包含在导出的 JSON 备份中。接口与数据发送范围详见 [API 集成说明](docs/api-references.md)。
+> - **本地加密存储**：你的 API Key 通过 macOS 系统 Keychain（Electron `safeStorage`）或 Android Keystore 加密保存在本机，仅在请求时直连所选官方服务，不经过 Leaflight 中转服务器，也不会包含在导出的 JSON 备份中。接口与数据发送范围详见 [API 集成说明](docs/api-references.md)。
 
 ---
 
@@ -319,7 +322,7 @@ Leaflight/
 │   ├── main.cjs                # Electron 主进程：窗口生命周期、Keychain (safeStorage) 加密与安全 IPC 注册
 │   ├── preload.cjs             # ContextBridge 白名单桥接（禁用 nodeIntegration）
 │   ├── store.cjs               # 本地持久化存储、Schema 迁移、阅读锚点与回收站/JSON 备份
-│   ├── gemini.cjs              # Gemini 原生 responseSchema 结构化输出 + 启发式难度复核与科学手记合并
+│   ├── gemini.cjs              # 旧模块入口，转交统一 AI 调用与生成契约
 │   ├── jobs.cjs                # 非阻塞后台任务队列（消息盒子）调度引擎
 │   ├── science.cjs             # 24 个科学单元、48 个科学×奇幻预设与本地参考资料加载器
 │   ├── writing.cjs             # 四维 AI 写作批改与原文精确摘录 (originalQuote) 校验
@@ -344,7 +347,7 @@ Leaflight/
 ```
 
 ### 核心工程保障
-1. **结构化输出与本地校验**：调用 Gemini 官方 `v1beta` REST `generateContent`，设置 JSON MIME 和 `responseSchema`，再校验规划、章节与评审字段；结构化约束不保证内容确定或事实正确。
+1. **结构化输出与本地校验**：按所选服务适配 Gemini 原生 Schema、OpenAI 严格 JSON Schema 或 DeepSeek JSON Output，再校验规划、章节与评审字段；结构化约束不保证内容确定或事实正确。
 2. **可读性检查**：测试覆盖 10 套主题的已渲染文字，受测状态达到对比度 `≥ 4.5:1`；这不是对全部 WCAG 条款的合规认证。
 3. **桌面回归测试**：覆盖分级规则、题库、阅读与写作交互、后台任务、书签、面板放大及布局连续性；模拟模型响应不能代替真实服务联调。
 
@@ -352,7 +355,8 @@ Leaflight/
 
 ## 📋 版本演进摘要（Changelog）
 
-- **`v0.12.5`（当前 Mac / Windows 版本）**：完整修订参考稿综合四维纠错与表达润色，改善地道表达、衔接和精简，并要求模型对照评审自查；旧评审保留，重新提交后生成新版参考稿。原文不自动替换。[说明](docs/releases/v0.12.5.md)。
+- **`v0.13.0`（当前 Mac / Windows 版本）**：新增 DeepSeek／OpenAI 官方 API、独立加密配置、日语按需注音补全；升级十主题色板、按钮层级、消息抽屉、阅读和写作纸纹。Android 0.3.0-preview.10 同步共享色板。[说明](docs/releases/v0.13.0.md)。
+- **`v0.12.5`**：完整修订参考稿综合四维纠错与表达润色，改善地道表达、衔接和精简，并要求模型对照评审自查；旧评审保留，重新提交后生成新版参考稿。原文不自动替换。[说明](docs/releases/v0.12.5.md)。
 - **`v0.12.4`**：修复分页模式下长按／按住拖动误触发翻页的问题——鼠标左键按住拖动、触控板按压拖动与触屏长按拖动恢复为选取字符串复制粘贴（桌面端补齐右键复制菜单，保留 `Shift + 方向键` 扩选），触控板双指横滑、触屏左右滑动、底栏按钮和方向键负责翻页并播放所选动效。安装包为 `Leaflight-0.12.4-arm64.dmg` 与 `Leaflight-0.12.4-win-x64-setup.exe`。[说明](docs/releases/v0.12.4.md)。
 - **`v0.12.3`**：优化「Paper · 右下角卷页」拟真翻书过渡，采用左侧书脊锚定几何、纸背微透墨影、裁切于折页内的漫反射弧面高光，以及浅／深色主题自适应投射阴影与反向揭页。安装包为 `Leaflight-0.12.3-arm64.dmg` 与 `Leaflight-0.12.3-win-x64-setup.exe`。[说明](docs/releases/v0.12.3.md)。
 - **`v0.12.2`**：分页模式下，按住拖动或触控板双指横滑正文会翻一页并播放所选动效，正文不再跟着滑走。安装包为 `Leaflight-0.12.2-arm64.dmg` 与 `Leaflight-0.12.2-win-x64-setup.exe`。[说明](docs/releases/v0.12.2.md)。

@@ -2638,5 +2638,209 @@
   "清理本浏览器中旧版保存的 API Key": {
     "en": "Remove the API key saved by an earlier web preview",
     "ja": "以前のウェブプレビューで保存した API キーを削除"
+  },
+  "当前服务": {
+    "en": "Current service",
+    "ja": "現在のサービス"
+  },
+  "尚未配置 API Key": {
+    "en": "API key not configured",
+    "ja": "APIキー未設定"
+  },
+  "AI 服务": {
+    "en": "AI service",
+    "ja": "AIサービス"
+  },
+  "模型 ID": {
+    "en": "Model ID",
+    "ja": "モデルID"
+  },
+  "可选择建议值或手动填写。模型须支持当前接口与结构化 JSON；可用性由你的账户决定。": {
+    "en": "Choose a suggestion or enter an ID. The model must support this API and structured JSON; access depends on your account.",
+    "ja": "候補を選ぶかIDを入力します。現在のAPIと構造化JSONへの対応が必要です。利用可否はアカウントによります。"
+  },
+  "恢复默认模型": {
+    "en": "Reset model",
+    "ja": "既定のモデルに戻す"
+  },
+  "粘贴当前服务的 API Key": {
+    "en": "Paste the API key for this service",
+    "ja": "このサービスのAPIキーを貼り付け"
+  },
+  "每个服务分别加密保存密钥，仅向所选官方服务发送，不写入备份。": {
+    "en": "Keys are encrypted separately for each service and sent only to its official endpoint. Backups exclude keys.",
+    "ja": "キーはサービスごとに暗号化して保存し、選択した公式サービスにのみ送信します。バックアップには含めません。"
+  },
+  "移除当前服务已保存的 API Key": {
+    "en": "Remove this service’s saved API key",
+    "ja": "このサービスの保存済みAPIキーを削除"
+  },
+  "切换服务会保留本页未保存的输入；点击保存后，当前服务成为新任务的默认服务。": {
+    "en": "Switching services keeps unsaved inputs on this page. Save to use the selected service for new tasks.",
+    "ja": "サービスを切り替えても、この画面の未保存入力は保持されます。保存すると新しいタスクに選択中のサービスを使います。"
+  },
+  "测试会按当前表单发起一次小型 JSON 生成，可能产生少量 API 费用；不会保存设置，也不代表全部功能已验证。": {
+    "en": "Testing sends one small JSON generation request using this form and may incur a small API charge. It does not save settings or verify all features.",
+    "ja": "現在の入力で小さなJSON生成を1回実行します。少額のAPI料金が発生する場合があります。設定は保存されず、全機能の検証にはなりません。"
+  },
+  "测试连接": {
+    "en": "Test connection",
+    "ja": "接続テスト"
+  },
+  "正在测试连接…": {
+    "en": "Testing connection…",
+    "ja": "接続テスト中…"
+  },
+  "按密钥所属平台选择。只连接官方服务，不会自动切换服务或模型。": {
+    "en": "Choose the platform that issued your key. Only official endpoints are used; services and models never switch automatically.",
+    "ja": "キーを発行したサービスを選びます。公式接続先のみを使用し、サービスやモデルを自動で切り替えません。"
+  },
+  "正在验证当前模型的 JSON 输出…": {
+    "en": "Checking JSON output from this model…",
+    "ja": "現在のモデルのJSON出力を確認中…"
+  },
+  "连接与基础 JSON 输出测试成功。设置尚未因测试而保存。": {
+    "en": "Connection and basic JSON output passed. Testing did not save these settings.",
+    "ja": "接続と基本的なJSON出力を確認できました。設定はまだ保存されていません。"
+  },
+  "重试使用当前设置：{service} · {model}，可能再次产生 API 费用。": {
+    "en": "Retry uses current settings: {service} · {model}, and may incur another API charge.",
+    "ja": "再試行には現在の設定（{service} · {model}）を使い、再びAPI料金が発生する場合があります。"
+  },
+  "每次试读会联网调用一次当前所选的 AI 服务，可能产生 API 费用。最近一次结果保存在本机，可离线回看；小说难度请返回创作设置手动选择。": {
+    "en": "Each comparison makes one request to the selected AI service and may incur API charges. The latest result is saved locally for offline reading; choose the story level manually in creation settings.",
+    "ja": "試読ごとに選択中のAIサービスへ1回リクエストし、API料金が発生する場合があります。最新の結果は端末に保存されます。小説のレベルは作成設定で手動選択してください。"
+  },
+  "写作与保存可离线使用。点击评审后，当前原文、所选题目和保留的练习目标会发送给当前所选的 AI 服务，可能产生 API 费用。30–12000 字符；评审解释使用提交时的界面语言。": {
+    "en": "Writing and saving work offline. Review sends the current draft, selected task, and retained goals to the selected AI service and may incur API charges. 30–12,000 characters; explanations use the interface language at submission.",
+    "ja": "執筆と保存はオフラインで使えます。評価時は原文・課題・練習目標を選択中のAIサービスに送り、API料金が発生する場合があります。30〜12000文字。説明は送信時の表示言語を使います。"
+  },
+  "请选择有效的 AI 服务。": {
+    "en": "Choose a valid AI service.",
+    "ja": "有効なAIサービスを選んでください。"
+  },
+  "模型名称无效，请填写该服务的模型 ID。": {
+    "en": "Invalid model name. Enter a model ID for this service.",
+    "ja": "無効なモデル名です。このサービスのモデルIDを入力してください。"
+  },
+  "请先在设置中填写当前服务的 API Key。": {
+    "en": "Add an API key for the current service in settings first.",
+    "ja": "まず設定で現在のサービスのAPIキーを入力してください。"
+  },
+  "系统安全存储不可用，无法读取 API Key。": {
+    "en": "System secure storage is unavailable; the API key cannot be read.",
+    "ja": "システムの安全な保存機能を利用できないため、APIキーを読み出せません。"
+  },
+  "正在请求 AI 服务": {
+    "en": "Requesting the AI service",
+    "ja": "AIサービスにリクエスト中"
+  },
+  "请求不被当前模型支持，请检查模型 ID 与结构化输出能力。": {
+    "en": "This model does not support the request. Check its ID and structured output support.",
+    "ja": "このモデルはリクエストに対応していません。IDと構造化出力への対応を確認してください。"
+  },
+  "API Key 无效，请检查当前服务的密钥。": {
+    "en": "Invalid API key. Check the key for this service.",
+    "ja": "APIキーが無効です。このサービスのキーを確認してください。"
+  },
+  "当前服务余额不足，请检查 API 账户。": {
+    "en": "Insufficient balance. Check your API account.",
+    "ja": "残高が不足しています。APIアカウントを確認してください。"
+  },
+  "当前服务的配额不足或请求过于频繁，请检查余额、额度后稍后重试。": {
+    "en": "Quota exceeded or too many requests. Check your balance and quota, then retry later.",
+    "ja": "利用枠の不足、またはリクエスト過多です。残高と利用枠を確認して、後で再試行してください。"
+  },
+  "AI 服务暂时不可用，请稍后重试。": {
+    "en": "The AI service is temporarily unavailable. Try again later.",
+    "ja": "AIサービスを一時的に利用できません。後で再試行してください。"
+  },
+  "无法读取 AI 服务响应，请检查网络或服务状态后重试。": {
+    "en": "Could not read the AI response. Check your network or service status, then retry.",
+    "ja": "AIの応答を読み取れません。ネットワークやサービスの状態を確認して再試行してください。"
+  },
+  "生成没有完整结束，未保存，请重试或缩短篇幅。": {
+    "en": "Generation was incomplete and was not saved. Retry or request less text.",
+    "ja": "生成が完了していないため保存していません。再試行するか、文章量を減らしてください。"
+  },
+  "当前模型拒绝了请求，未保存，请调整内容后重试。": {
+    "en": "The model refused this request. Nothing was saved; adjust the content and retry.",
+    "ja": "モデルがリクエストを拒否しました。保存していません。内容を調整して再試行してください。"
+  },
+  "模型返回空内容，未保存，请调整要求或模型后重试。": {
+    "en": "The model returned empty content. Nothing was saved; adjust the request or model and retry.",
+    "ja": "モデルが空の内容を返しました。保存していません。要求やモデルを変更して再試行してください。"
+  },
+  "连接测试超时，请检查网络或更换模型。": {
+    "en": "Connection test timed out. Check the network or try another model.",
+    "ja": "接続テストがタイムアウトしました。ネットワークを確認するかモデルを変更してください。"
+  },
+  "连接测试正在进行，请等待完成。": {
+    "en": "A connection test is already running. Wait for it to finish.",
+    "ja": "接続テストを実行中です。完了するまでお待ちください。"
+  },
+  "本地验收版 · 独立数据": {
+    "en": "Local preview · separate data",
+    "ja": "ローカル検証版 · データ独立"
+  },
+  "日语内容将检查所有汉字的注音；发现缺失时最多追加一次补全调用，可能增加 API 费用。补全失败会保留正文并提示手动继续。": {
+    "en": "All Japanese kanji readings are checked. Missing readings may trigger one additional completion request and API charge. If incomplete, the prose is kept and you can continue manually.",
+    "ja": "日本語の全漢字の読みを確認します。不足時は補完リクエストを最大1回追加し、API料金が増える場合があります。補完できなくても本文は保持し、手動で続けられます。"
+  },
+  "仍有 {count} 个汉字未配套注音。": {
+    "en": "{count} kanji still lack readings.",
+    "ja": "まだ{count}字の漢字に読みがありません。"
+  },
+  "补全当前篇章注音": {
+    "en": "Complete readings for this passage",
+    "ja": "この章・試読の読みを補完"
+  },
+  "使用当前模型补全注音，可能产生 API 费用；正文、书签与阅读进度保持不变。": {
+    "en": "Use the current model to complete readings; API charges may apply. Prose, bookmarks and reading position are preserved.",
+    "ja": "現在のモデルで読みを補完します。API料金が発生する場合があります。本文・しおり・読書位置は保持します。"
+  },
+  "注音补全": {
+    "en": "Reading completion",
+    "ja": "読みの補完"
+  },
+  "正在补全日语注音": {
+    "en": "Completing Japanese readings",
+    "ja": "日本語の読みを補完中"
+  },
+  "日语注音尚未完整，正文已保留；可在阅读器中继续补全。": {
+    "en": "Some Japanese readings are still missing. The prose is saved; complete readings from the reader.",
+    "ja": "日本語の読みが一部不足しています。本文は保存済みです。リーダーから補完を続けられます。"
+  },
+  "只有日语作品需要补全注音。": {
+    "en": "Reading completion is available for Japanese works.",
+    "ja": "読みの補完は日本語の作品で利用できます。"
+  },
+  "章节原文已变化，请重新打开后补全注音。": {
+    "en": "The passage changed. Reopen it before completing readings.",
+    "ja": "原文が変更されました。開き直してから読みを補完してください。"
+  },
+  "注音已完整，无需补全。": {
+    "en": "All kanji already have readings.",
+    "ja": "すべての漢字に読みが付いています。"
+  },
+  "这部作品正在处理，请完成或取消当前任务后再补全注音。": {
+    "en": "This book has an active task. Finish or cancel it before completing readings.",
+    "ja": "この作品のタスクが進行中です。完了またはキャンセル後に読みを補完してください。"
+  },
+  "日语内容会检查全部汉字；每次试读、每章或每组对照若缺注音，最多追加一次补全调用，可能增加 API 费用。补全失败保留正文，可手动继续。": {
+    "en": "Japanese readings are checked for all kanji. Each preview, chapter or comparison with missing readings may make one extra completion request and incur API charges. Prose is kept if completion fails; continue manually.",
+    "ja": "全漢字の読みを確認します。試読・各章・難度比較ごとに不足があれば補完を最大1回追加し、API料金が増える場合があります。失敗しても本文を保持し、手動で続けられます。"
+  },
+  "注音补全超时，正文已保留。": {
+    "en": "Reading completion timed out. The prose is preserved.",
+    "ja": "読みの補完がタイムアウトしました。本文は保持しています。"
+  },
+  "辅助操作": {
+    "en": "Other actions",
+    "ja": "補助操作"
+  },
+  "阅读控制": {
+    "en": "Reading controls",
+    "ja": "読書コントロール"
   }
 }

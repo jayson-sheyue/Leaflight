@@ -1,4 +1,4 @@
-const {chapterPrompt}=require('./gemini.cjs');
+const {chapterPrompt}=require('./generation-contracts.cjs');
 function batchPayload(book,p){
  const start=p.start===undefined?book.chapters.length:p.start;
  const end=p.end===undefined?start+p.count:p.end;

@@ -1,0 +1,6 @@
+{
+  "gemini": {"name":"Google AI Studio · Gemini API","model":"gemini-2.5-flash","models":["gemini-2.5-flash","gemini-2.5-pro"]},
+  "vertex-express": {"name":"Vertex AI Express","model":"gemini-2.5-flash","models":["gemini-2.5-flash","gemini-2.5-pro"]},
+  "deepseek": {"name":"DeepSeek","model":"deepseek-flash","models":["deepseek-flash","deepseek-v4-pro"]},
+  "openai": {"name":"OpenAI","model":"gpt-4.1-mini","models":["gpt-4.1-mini","gpt-4.1"]}
+}

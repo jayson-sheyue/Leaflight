@@ -2,6 +2,7 @@ const {_electron}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {Store}=require('../electron/store.cjs'),demo=require('../electron/demo.cjs');
 const {JobQueue}=require('../electron/jobs.cjs');
+const paperSurface='rgb('+require('../electron/appearance.json').themes.find(t=>t.id==='paper').surface.slice(1).match(/../g).map(h=>parseInt(h,16)).join(', ')+')';
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'leaflight-focus-'));let app;const errors=[];
  fs.mkdirSync('artifacts',{recursive:true});const s=new Store(path.join(dir,'library.sqlite'));
@@ -73,7 +74,7 @@ const {JobQueue}=require('../electron/jobs.cjs');
     if(enter)assert(await page.locator('#reader-scroll').evaluate((el,w)=>el.clientWidth>w+150,oldWidth));
     const reading=await page.evaluate(()=>{const el=document.querySelector('#reader-scroll'),r=window.__readingAnchor.getBoundingClientRect(),v=el.getBoundingClientRect();return {same:document.querySelector('#prose')===window.__prose,anchor:r.toJSON(),viewport:v.toJSON(),left:el.scrollLeft,width:el.clientWidth,margin:getComputedStyle(document.querySelector('.reader-pane')).getPropertyValue('--page-margin')};});
     assert(reading.same&&reading.anchor.left>=reading.viewport.left-1&&reading.anchor.right<=reading.viewport.right+1&&reading.anchor.bottom>reading.viewport.top&&reading.anchor.top<reading.viewport.bottom,JSON.stringify({width,enter,reading}));await noOverflow();
-    if(enter&&width===1360){const quiet=await page.locator('#focus-exit').evaluate(el=>{const s=getComputedStyle(el);return {radius:s.borderRadius,background:s.backgroundColor,shadow:s.boxShadow};});assert.equal(quiet.radius,'0px');assert.equal(quiet.background,'rgba(0, 0, 0, 0)');assert.equal(quiet.shadow,'none');await page.waitForFunction(()=>!document.querySelector('#focus-chrome')?.classList.contains('shown'),null,{timeout:4500});assert.equal(await page.locator('#focus-exit').isVisible(),false);await reveal();}
+    if(enter&&width===1360){const quiet=await page.locator('#focus-exit').evaluate(el=>{const s=getComputedStyle(el);return {radius:s.borderRadius,background:s.backgroundColor,shadow:s.boxShadow};});assert.equal(quiet.radius,'8px');assert.equal(quiet.background,paperSurface);assert.equal(quiet.shadow,'none');await page.waitForFunction(()=>!document.querySelector('#focus-chrome')?.classList.contains('shown'),null,{timeout:4500});assert.equal(await page.locator('#focus-exit').isVisible(),false);await reveal();}
    }
    await page.locator('[data-action=bookmark]').click();await page.waitForFunction(()=>document.querySelector('[data-action=bookmark]')?.getAttribute('aria-pressed')==='false');
    await focus('reader');await paint();await page.locator('[data-action=next]').click();await paint();

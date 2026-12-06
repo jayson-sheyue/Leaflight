@@ -34,7 +34,8 @@ try{
  assert.equal(turns(before,await place()),0,'mouse left-button drag must select text rather than turn the page');
  const selected=await page.evaluate(()=>getSelection()?.toString().trim()||'');
  assert(selected.length>=8,`expected selected string from prose, got: ${JSON.stringify(selected)}`);
- await page.evaluate(()=>document.execCommand('copy'));
+ await page.bringToFront();
+ await page.keyboard.press(process.platform==='darwin'?'Meta+C':'Control+C');
  assert.equal(await app.evaluate(({clipboard})=>clipboard.readText().trim()),selected,'selected string copies cleanly to the system clipboard');
  await page.keyboard.press('Shift+ArrowRight');
  await settled();
