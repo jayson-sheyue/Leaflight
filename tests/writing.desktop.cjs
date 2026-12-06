@@ -1,7 +1,8 @@
+const {testCredentialArgs}=require('./mac-keychain.cjs');
 const {_electron}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {openResult}=require('./job-ui.cjs');
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'leaflight-writing-ui-'));fs.mkdirSync('artifacts',{recursive:true});let app;const errors=[];
-async function launch(){const env={...process.env,NODE_ENV:'test',LEAFLIGHT_TEST_DATA:dir};delete env.ELECTRON_RUN_AS_NODE;const a=await _electron.launch({...(process.env.LEAFLIGHT_PACKAGED?{executablePath:process.env.LEAFLIGHT_PACKAGED,args:[]}:{args:[path.resolve('.')]}),env});const page=await a.firstWindow();page.on('pageerror',e=>errors.push(e.message));await page.locator('.title-row').waitFor();return {a,page};}
+async function launch(){const env={...process.env,NODE_ENV:'test',LEAFLIGHT_TEST_DATA:dir};delete env.ELECTRON_RUN_AS_NODE;const a=await _electron.launch({...(process.env.LEAFLIGHT_PACKAGED?{executablePath:process.env.LEAFLIGHT_PACKAGED,args:testCredentialArgs}:{args:[path.resolve('.'),...testCredentialArgs]}),env});const page=await a.firstWindow();page.on('pageerror',e=>errors.push(e.message));await page.locator('.title-row').waitFor();return {a,page};}
 const source='Yesterday I go to the park. The air was clear, and I met my friend there.';
 const polished=source.replace('I go','I went').replace('The air was clear','The air felt crisp and clear');
 async function call(page,command,payload){const r=await page.evaluate(async({command,payload})=>window.leaflight.call(command,payload),{command,payload});assert(r.ok,r.error);return r.value;}
