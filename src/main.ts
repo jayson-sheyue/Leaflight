@@ -118,7 +118,7 @@ const root = document.querySelector<HTMLDivElement>('#app')!;
 const aiConfig=new AIConfigEditor();
 const KEY_MASK='••••••••••••••••';
 let jobs:Job[]=[],inboxOpen=false,previewJobId='';
-let books: Book[] = [], settings: Settings, reader: Reader = { effect:'none',showReadings:true,font: 'serif', size: 20, line: 1.85, width: 720, theme: 'paper', mode: 'scroll' };
+let books: Book[] = [], settings: Settings, reader: Reader = { effect:'none',showReadings:true,font: 'serif', size: 20, line: 1.85, width: 720, theme: appearance.defaultTheme, mode: 'scroll' };
 let selected: string | null = null, chapter = 0, view: 'library' | 'reader' | 'writing' = 'library', modal = '', plan: any = null, search = '', filter = 'all';
 let difficultyData:{report:Difficulty;feedback:string|null;adjustment:number}|null=null;
 let difficultyContext:'preview'|'chapter'|'saved-preview'='chapter';
@@ -180,7 +180,7 @@ function genreLabel(id: string) { return t(genreNames[id] || id); }
 function unit(language?: string) { return t(language === 'ja' ? '字' : '词'); }
 function lengthLabel(p: Preset) { return t('{count} {unit} / 章', { count: p.words.toLocaleString(), unit: unit(p.language) }); }
 function blendHex(a: string, b: string, t: number) { const pa = a.slice(1).match(/../g)!.map(h => parseInt(h, 16)), pb = b.slice(1).match(/../g)!.map(h => parseInt(h, 16)); return '#' + pa.map((v, i) => Math.round(v * t + pb[i] * (1 - t)).toString(16).padStart(2, '0')).join(''); }
-function applyTheme() { const theme = appearance.themes.find(x => x.id === reader.theme) || appearance.themes[0]; document.body.dataset.theme = theme.id; for (const key of ['bg', 'surface', 'ink', 'muted', 'border', 'accent', 'soft'] as const)
+function applyTheme() { const theme = appearance.themes.find(x => x.id === reader.theme) || appearance.themes.find(x => x.id === appearance.defaultTheme)!; document.body.dataset.theme = theme.id; for (const key of ['bg', 'surface', 'ink', 'muted', 'border', 'accent', 'soft'] as const)
     document.body.style.setProperty('--' + key, theme[key]);
     document.body.style.setProperty('--bg-2', theme.bg2 || theme.soft);
     document.body.style.setProperty('--bg-3', theme.bg3 || theme.surface);

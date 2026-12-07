@@ -1,4 +1,5 @@
 import poolSeed from '../electron/pool-seed.json';
+import appearance from '../electron/appearance.json';
 import oakHighStory from '../community-pool/stories/pool-en-b1-f5b4772b21af.json';
 import spearCipherStory from '../community-pool/stories/pool-en-b2-a476995313e7.json';
 import difficultyProfiles from '../electron/difficulty-profiles.json';
@@ -428,7 +429,7 @@ export function installWebBridge(): void {
             size: 20,
             line: 1.85,
             width: 720,
-            theme: 'paper',
+            theme: appearance.defaultTheme,
             mode: 'scroll'
           },
           lastUsage: saved.lastUsage

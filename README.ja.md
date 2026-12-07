@@ -12,9 +12,11 @@
 
 デスクトップ0.13.0（macOS）と公開Android preview.11 APKを、日本語の表示設定で撮影しました。作品の英語・日本語本文はそのままです。作品・評価・タスク履歴は合成の見本で、撮影時にモデルAPIは呼び出していません。
 
+現在のソースからのビルドでは、デスクトップ・Android・Web の初期テーマは **ローズ** です。保存済みのテーマは維持されます。主な画像・GIF はローズ、暗色の比較画像は夜読を使っています。公開済みのデスクトップ 0.13.0／Android preview.11 の初期設定は変わりません。
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/current/ja/desktop-library.webp" alt="本棚・紙のテーマ" /><p>本棚・紙のテーマ</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-library.webp" alt="本棚・ローズテーマ" /><p>本棚・ローズテーマ</p></td>
     <td width="50%"><img src="docs/assets/current/ja/desktop-night.webp" alt="本棚・夜のテーマ" /><p>本棚・夜のテーマ</p></td>
   </tr>
   <tr>

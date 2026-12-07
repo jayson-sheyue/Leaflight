@@ -12,9 +12,11 @@ A local-first English/Japanese fiction reader, story studio and writing practice
 
 Captured from desktop 0.13.0 on macOS and the published Android preview.11 APK, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
 
+Source builds now start in **Rose** on desktop, Android and Web; saved theme choices are retained. The main visuals below use Rose, with Night as a dark-theme comparison. Published desktop 0.13.0 / Android preview.11 packages retain their original first-run defaults.
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/current/en/desktop-library.webp" alt="Story library · paper theme" /><p>Story library · paper theme</p></td>
+    <td width="50%"><img src="docs/assets/current/en/desktop-library.webp" alt="Story library · Rose theme" /><p>Story library · Rose theme</p></td>
     <td width="50%"><img src="docs/assets/current/en/desktop-night.webp" alt="Story library · night theme" /><p>Story library · night theme</p></td>
   </tr>
   <tr>

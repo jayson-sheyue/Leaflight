@@ -4,8 +4,8 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowActionModeOverlay">true</item>
-        <item name="android:colorAccent">#284e3d</item>
-        <item name="android:windowBackground">#f6f5f0</item>
+        <item name="android:colorAccent">#FF6E8A</item>
+        <item name="android:windowBackground">#C5E1FA</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 </resources>

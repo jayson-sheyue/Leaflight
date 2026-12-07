@@ -60,3 +60,5 @@ test('Mac long-book backups and reader backups retain all 5000 chapters and tail
  const again=parseImport(JSON.stringify({format:'leaflight-reader',version:1,books:[book],settings:defaults})).books[0];assert.deepEqual(again,book);
  assert.throws(()=>parseImport(JSON.stringify({format:'leaflight',version:1,books:[{...book,source:undefined}]})));
 });
+
+test('Rose is the fresh default; valid saved themes survive normalization',()=>{assert.equal(defaults.theme,'rose');assert.equal(validateSettings(undefined).theme,'rose');assert.equal(validateSettings({}).theme,'rose');for(const theme of require('../../electron/appearance.json').themes)assert.equal(validateSettings({...defaults,theme:theme.id}).theme,theme.id);});

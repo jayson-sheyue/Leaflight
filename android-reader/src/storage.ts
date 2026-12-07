@@ -1,4 +1,5 @@
 import importLimits from '../../electron/import-limits.json';
+import appearance from '../../electron/appearance.json';
 import transfer from '../../electron/pool-transfer.cjs';
 export type Position={chapter:number;fraction:number;paragraph?:number;index?:number};
 export type Bookmark=Position&{id:string};
@@ -7,7 +8,7 @@ export type Series={version:1;genre:string;idea:string;length:string;totalChapte
 export type Book={id:string;title:string;synopsis:string;preset:{language:'en'|'ja';level:string;genre?:string;words?:number;totalChapters?:number;preferences?:string};chapters:Chapter[];series?:Series;progress:Position;bookmarks:Bookmark[];updatedAt:string;source?:string;poolId?:string;sharedBy?:string;[key:string]:unknown};
 export type PoolStory={poolId:string;sharedBy:string;sharedAt:string;note:string;sourceUrl?:string;preset:{language:'en'|'ja';level:string;genre:string;words:number;totalChapters:number;preferences:string};title:string;synopsis:string;bible:string;outline:string[];sample:string;sampleReadings:{surface:string;reading:string}[];chapters:{title:string;text:string;summary:string;readings:{surface:string;reading:string}[]}[]};
 export type Settings={theme:string;font:string;size:number;line:number;width:number;mode:'pages'|'scroll';effect:string;language:'zh'|'en'|'ja';readings:boolean};
-export const defaults:Settings={theme:'paper',font:'serif',size:22,line:1.85,width:820,mode:'pages',effect:'slide',language:'zh',readings:true};
+export const defaults:Settings={theme:appearance.defaultTheme,font:'serif',size:22,line:1.85,width:820,mode:'pages',effect:'slide',language:'zh',readings:true};
 export const effects=['none','slide','fade','paper','flip','cube-in','cube-out','bounce','carousel'];
 export const fonts=['serif','sans','mono','system'];
 export const themes=['paper','sage','night','sepia','mist','rose','lavender','ocean','charcoal','slate'];

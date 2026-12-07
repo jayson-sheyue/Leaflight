@@ -1,6 +1,13 @@
 {
   "captured": "2026-12-07",
-  "sourceCommit": "3a165c5a8390a6af5bde1c87f94b896b7b1af261",
+  "artifact": {
+    "version": "0.3.0-preview.11",
+    "platform": "Android 16 ARM64 emulator",
+    "sourceCommit": "4da1c6895b6aa29da9ff31de8c8777ff9e5421d2",
+    "apkSha256": "3f1f526e43e3fd31f87587417d91a78f479adb3582e3d910e92960abad5d4f6b"
+  },
+  "delivery": "Actual screenshots at CSS-scale resolution encoded as lossless WebP; GIFs encode compositor frames.",
+  "sourceCommit": "7011b735256e94c2ba867d2a0c056447f05c053b",
   "syntheticData": true,
   "modelCalls": 0,
   "captures": [
@@ -9,136 +16,141 @@
       "platform": "android",
       "uiLanguage": "en",
       "htmlLanguage": "en",
+      "theme": "rose",
       "scene": "native Android library",
       "version": "0.3.0-preview.11",
-      "sha256": "645383963b9330f7db10a667108e24fd93a5afbfbe2f9fb89c6cb5beb1d7cc60"
+      "sha256": "92c3eea43cee1c0b78dc2d537f011aa2959d3b5ea54a1cbf65ce6a0fbf628958"
     },
     {
       "file": "docs/assets/current/en/android-ai-settings.webp",
       "platform": "android",
       "uiLanguage": "en",
       "htmlLanguage": "en",
+      "theme": "rose",
       "scene": "native Android AI settings",
       "version": "0.3.0-preview.11",
-      "sha256": "f2166cd38482028001f8764faf95b97899b8f3a942aed076300e90360c59a3e5"
+      "sha256": "1e32748e88557beb4b36a6baf78f8c7b9e2f24c1ff0c877808d6fc4757d11973"
     },
     {
       "file": "docs/assets/current/en/android-japanese.webp",
       "platform": "android",
       "uiLanguage": "en",
       "htmlLanguage": "en",
+      "theme": "rose",
       "scene": "native Android Japanese ruby and paper",
       "version": "0.3.0-preview.11",
-      "sha256": "d00b4e110907ab0f7c82e2c2631f72538daf45acdc9a9dea82fe1661b9910d0f"
+      "sha256": "288cafeec5550849c1de6e72149dbed82edd33ad4ea1462b35cfeef08813c3b0"
     },
     {
       "file": "docs/assets/current/en/android-night.webp",
       "platform": "android",
       "uiLanguage": "en",
       "htmlLanguage": "en",
+      "theme": "night",
       "scene": "native Android dark paper",
       "version": "0.3.0-preview.11",
-      "sha256": "ede218c8435c2e772abb50eed25c1b88e47e278f5cc9d4004ff8dbfe1b48bce0"
+      "sha256": "fdbf5400b858fc1c66b17fdfddcd3e4267d44e775d309e2e676575dd8a325604"
     },
     {
       "file": "docs/assets/current/ja/android-library.webp",
       "platform": "android",
       "uiLanguage": "ja",
       "htmlLanguage": "ja",
+      "theme": "rose",
       "scene": "native Android library",
       "version": "0.3.0-preview.11",
-      "sha256": "f6f19057cfa17cb4e03874ea6c35a5622218337e0c30b5b8a3684c5426ee6c1e"
+      "sha256": "496ad0ecf297359bb63fcc7835269ba89087ae08a448a3d30cf17ba6810c2418"
     },
     {
       "file": "docs/assets/current/ja/android-ai-settings.webp",
       "platform": "android",
       "uiLanguage": "ja",
       "htmlLanguage": "ja",
+      "theme": "rose",
       "scene": "native Android AI settings",
       "version": "0.3.0-preview.11",
-      "sha256": "5d5f9c22e384b78383978c3d8d53ab537755b8aebabf046f56eb4721c7d4d323"
+      "sha256": "e6a053fe4ad6349ebaabdcf65eab518dd9509b2c68dee27d4d285a179e932af0"
     },
     {
       "file": "docs/assets/current/ja/android-japanese.webp",
       "platform": "android",
       "uiLanguage": "ja",
       "htmlLanguage": "ja",
+      "theme": "rose",
       "scene": "native Android Japanese ruby and paper",
       "version": "0.3.0-preview.11",
-      "sha256": "90c9cc73596c56e2c2cfbed62afef5f6928b31a1d3533a44b13ccc81b538542e"
+      "sha256": "dfd321d0955aab7ea6c2b3713f57fa4805aadf49dbc807ac86ec18a72dfda500"
     },
     {
       "file": "docs/assets/current/ja/android-night.webp",
       "platform": "android",
       "uiLanguage": "ja",
       "htmlLanguage": "ja",
+      "theme": "night",
       "scene": "native Android dark paper",
       "version": "0.3.0-preview.11",
-      "sha256": "e126e030e5b2adcdffb64ead16829e1d95c555093e8447b01ed86582955d7d55"
+      "sha256": "47dedeee6ccf01c68ab27577422defed28e63ec42fda1788201f61029347f276"
     },
     {
       "file": "docs/assets/current/zh/android-library.webp",
       "platform": "android",
       "uiLanguage": "zh",
       "htmlLanguage": "zh-CN",
+      "theme": "rose",
       "scene": "native Android library",
       "version": "0.3.0-preview.11",
-      "sha256": "1f9860ee57838fb78a8f1cd6b0a63727347df835d9d174ae89a89028dfacf1da"
+      "sha256": "e293240d21eb41c0fae0125e54b7da5355e19cb474479bdda00162c7233921cf"
     },
     {
       "file": "docs/assets/current/zh/android-ai-settings.webp",
       "platform": "android",
       "uiLanguage": "zh",
       "htmlLanguage": "zh-CN",
+      "theme": "rose",
       "scene": "native Android AI settings",
       "version": "0.3.0-preview.11",
-      "sha256": "73a9375ea19ab6f801a0286d0e99a1c8d6fcdb59fb9362f0e16b88c4374a90d0"
+      "sha256": "c28f9042b1bc3c1de3442e713a59b1342e7b4948a744c2b9a75c2ba096f0a726"
     },
     {
       "file": "docs/assets/current/zh/android-japanese.webp",
       "platform": "android",
       "uiLanguage": "zh",
       "htmlLanguage": "zh-CN",
+      "theme": "rose",
       "scene": "native Android Japanese ruby and paper",
       "version": "0.3.0-preview.11",
-      "sha256": "a3e23c6b388468de9469af01a73844ad4f04ec5892a47fdac071d6c7fc31b101"
+      "sha256": "f133b548e83947ee9ecc18444eb6ac3409fe0dafdef0f02836326a077ce2c9e0"
     },
     {
       "file": "docs/assets/current/zh/android-night.webp",
       "platform": "android",
       "uiLanguage": "zh",
       "htmlLanguage": "zh-CN",
+      "theme": "night",
       "scene": "native Android dark paper",
       "version": "0.3.0-preview.11",
-      "sha256": "2059670aea5f90a0d51ca0acaf1d140c326e84dab85024fdb284ae9795befe80"
+      "sha256": "ae78a4bf9c1a0276c4e2d32e128712395b83907395dd5a2bbd3f1dab60eed404"
     },
     {
       "file": "docs/assets/current/en/android-tour.gif",
       "platform": "android",
       "uiLanguage": "en",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "1437239719c21744679dfb02afeb05905138fff4f94d7044666e054a73aca4b6"
+      "sha256": "062d6a3df7f8f2881e670b7bb96d1f44471beba578319ef46d6f9babbce51a93"
     },
     {
       "file": "docs/assets/current/ja/android-tour.gif",
       "platform": "android",
       "uiLanguage": "ja",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "c3dbc334c86ded394f0c06091dfcb6b3ed02d31c6c8f50ef69a7347bc328829c"
+      "sha256": "c1c78aa559cb7440d0c0f5e9c878d2ebef26a0738c9155cab1c68755d5af901a"
     },
     {
       "file": "docs/assets/current/zh/android-tour.gif",
       "platform": "android",
       "uiLanguage": "zh",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "2c28447d3fc0eafafcc8f62c1a78510b179909703d0161da9d6900602cea03f0"
+      "sha256": "44d6b9ecccb8bdd4b6d7be3d27223c7a0c43a7532f33664e10f2e1f59de7c645"
     }
-  ],
-  "artifact": {
-    "version": "0.3.0-preview.11",
-    "platform": "Android 16 ARM64 emulator",
-    "apkSha256": "3f1f526e43e3fd31f87587417d91a78f479adb3582e3d910e92960abad5d4f6b",
-    "sourceCommit": "4da1c6895b6aa29da9ff31de8c8777ff9e5421d2"
-  },
-  "delivery": "Actual screenshots at CSS-scale resolution, encoded as lossless WebP; GIFs encode compositor frames."
+  ]
 }

@@ -12,7 +12,7 @@ const {Store}=require('../../electron/store.cjs'),demo=require('../../electron/d
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
  try{
   browser=await chromium.launch({headless:true,...(fs.existsSync('/Applications/Google Chrome.app')?{channel:'chrome'}:{})});const page=await browser.newPage({viewport:{width:1280,height:900},hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('.empty').waitFor();
+  await page.goto('http://127.0.0.1:'+server.address().port);await page.locator('.empty').waitFor();await page.locator('[data-action=settings]').click();assert.equal(await page.locator('[data-action=theme][aria-pressed=true]').getAttribute('data-theme'),'rose');await page.locator('[data-action=close]').click();
   await page.locator('#import-file').setInputFiles({name:'Mac backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
   await page.waitForFunction(()=>document.querySelectorAll('.book-card').length===2);
   assert.equal(await page.locator('.book-card img').count(),0);fs.mkdirSync('artifacts/android',{recursive:true});await page.screenshot({path:'artifacts/android/library-landscape.png'});

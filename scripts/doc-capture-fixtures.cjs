@@ -16,7 +16,7 @@ const languageCopy={
  zh:{summary:'用具体的小变化，清楚地呈现了一段阅读习惯。',assessment:'意思清晰。保持时间线一致，并选择准确、自然的日常表达。',reason:'这是上个月已经完成的决定，应使用过去式。',polish:'保留具体行动，减少不必要的铺垫，让表达更紧凑。',practice:'选择一个小习惯，按过去到现在的顺序写一段经历。'}
 };
 function seed(file,locale){
- const s=new Store(file);s.set('uiLanguage',locale);s.set('reader',{font:'serif',size:21,line:1.85,width:740,theme:'paper',mode:'pages',effect:'paper',showReadings:true});s.set('presets',[]);s.set('language-update-v2',true);s.set('api',{version:2,provider:'deepseek',profiles:Object.fromEntries(Object.entries(providers).map(([id,p])=>[id,{model:p.model}]))});
+ const s=new Store(file);s.set('uiLanguage',locale);s.set('reader',{font:'serif',size:21,line:1.85,width:740,theme:require('../electron/appearance.json').defaultTheme,mode:'pages',effect:'paper',showReadings:true});s.set('presets',[]);s.set('language-update-v2',true);s.set('api',{version:2,provider:'deepseek',profiles:Object.fromEntries(Object.entries(providers).map(([id,p])=>[id,{model:p.model}]))});
  const base={language:'en',level:'B1',genre:'fantasy',words:1000,totalChapters:6,preferences:''};
  const plan={...demo.plan,outline:[...demo.plan.outline,'A second map','The tide turns','Home again']};let en=s.create(base,plan);for(const c of demo.chapters)en=s.append(en.id,c);en.demo=true;en=s.put(en);
  let ja=s.create({...base,language:'ja',level:'N3',genre:'slice of life',words:1500},{...demo.plan,title:'雨の町の図書館',synopsis:'一通の手紙から始まる、海の町の小さな物語。',outline:['雨の町','手紙の行方','図書館の灯り','次の一歩','海からの風','新しい話']});for(let i=0;i<2;i++)ja=s.append(ja.id,{title:i?'手紙の行方':'雨の町の図書館',text:jaText,summary:'美咲は図書館で古い手紙を見つけました。',memory:'美咲は海の町の図書館にいます。',readings});ja.demo=true;ja=s.put(ja);

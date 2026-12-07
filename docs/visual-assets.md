@@ -12,8 +12,8 @@ Captured on 2026-12-07. “Interface language” means Leaflight's own system/re
 
 ## Scene coverage
 
-- Desktop library in paper/night themes, English reader, Japanese ruby, AI service/model/key settings, task inbox, writing/reference feedback, local science notebook, story setup and ten-theme selector.
-- Android library, AI settings, Japanese ruby/paper and dark reading surfaces.
+- Desktop library in Rose/Night themes, English reader, Japanese ruby, AI service/model/key settings, task inbox, writing/reference feedback, local science notebook, story setup and ten-theme selector.
+- Android library, AI settings and Japanese ruby on Rose, plus a Night reading surface. Both animated tours primarily use Rose.
 - Both platform GIFs navigate the actual UI and include compositor screencast frames from an actual page turn. They are encoded from captured pixels without redrawing UI or adding simulated overlays. One shared palette per clip reduces grain flicker; clips are resized for README delivery.
 
 Each shot asserts the real document language (`en`, `ja` or `zh-CN`). `assets/current/desktop-capture.json` and `android-capture.json` identify the file, locale, scene, product version and SHA-256. The verification script checks that each README references only its own locale's captures, both GIFs animate, file dimensions/sizes are reasonable, hashes match and local links exist. Still images are delivered at CSS-scale resolution in lossless WebP; GIFs are sized for README display. No UI elements or text are redrawn.
@@ -47,4 +47,4 @@ python3 scripts/verify-doc-media.py
 
 `DOCS_LOCALES=en,ja,zh` controls capture languages; `DOCS_DESKTOP` may specify the published desktop executable path. Captures write temporary synthetic profiles, encode the GIFs using `scripts/encode-doc-gifs.py`, then remove temporary data. Run desktop and Android capture separately or in parallel; do not run two captures of the same platform at once.
 
-Documentation/media changes do not alter the desktop 0.13.0 or Android preview.11 packages and do not require another client release. Functional/upgrade test scope remains in the corresponding release notes.
+The current source uses `electron/appearance.json` → `defaultTheme: "rose"` for fresh desktop, Android and Web profiles, while retaining saved choices. These captures select Rose explicitly in isolated profiles of the published desktop 0.13.0 / Android preview.11 packages; they do not imply those existing binaries have been republished with a new default. Functional/upgrade test scope remains in the corresponding release notes.

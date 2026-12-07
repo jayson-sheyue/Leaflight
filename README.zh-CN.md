@@ -12,9 +12,11 @@
 
 素材来自 macOS 桌面版 0.13.0 与已公开的 Android preview.11 APK，应用系统设置中的界面语言均为中文。作品正文保留英文／日文。书籍、评审和任务历史为合成示例，拍摄没有发起真实模型调用。
 
+当前源码构建的桌面、Android 与 Web 首次使用均默认 **蔷薇**，保留已保存的主题选择。主要截图与动图使用蔷薇，另以夜读展示深色效果。已发布的桌面 0.13.0／Android preview.11 安装包仍保持原有首次默认值。
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/current/zh/desktop-library.webp" alt="故事书架 · 纸页主题" /><p>故事书架 · 纸页主题</p></td>
+    <td width="50%"><img src="docs/assets/current/zh/desktop-library.webp" alt="故事书架 · 蔷薇主题" /><p>故事书架 · 蔷薇主题</p></td>
     <td width="50%"><img src="docs/assets/current/zh/desktop-night.webp" alt="故事书架 · 夜读主题" /><p>故事书架 · 夜读主题</p></td>
   </tr>
   <tr>
