@@ -1,13 +1,13 @@
 {
   "captured": "2026-12-07",
   "artifact": {
-    "version": "0.13.0",
+    "version": "0.13.1",
     "platform": "macOS arm64",
-    "appAsarSha256": "c324b40d92f667dd7f3b37d8c406fc6cb95e7a4423a9da3233793e73fe3243bb",
-    "sourceCommit": "df9de15662bda12863b95e5a18c5f2466d95787c"
+    "appAsarSha256": "3328526b87e13e2b1a8323b1397c1c52f9068f1582d46d206fefd9fc106fb4de",
+    "sourceCommit": "5038c22d529fd9e46267aa71df9aae46b139ded7"
   },
   "delivery": "Actual screenshots at CSS-scale resolution encoded as lossless WebP; GIFs encode compositor frames.",
-  "sourceCommit": "7011b735256e94c2ba867d2a0c056447f05c053b",
+  "sourceCommit": "5038c22d529fd9e46267aa71df9aae46b139ded7",
   "syntheticData": true,
   "modelCalls": 0,
   "captures": [
@@ -18,7 +18,7 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "library",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "e1819d310234c2512d4ca0e80941a6ffbea7a0618e26aa228cdd70cbf360492e"
     },
     {
@@ -28,8 +28,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "full ten-theme selector",
-      "version": "0.13.0",
-      "sha256": "12ef53ed9f15d4816b51a638653a0be86ac16b61fe3b6bba4e9a45eab2e0d226"
+      "version": "0.13.1",
+      "sha256": "b861e3944e0280ef36434a0acf26f8944a3ed7dc5da3dc1552f6e2e14300ea0d"
     },
     {
       "file": "docs/assets/current/en/desktop-ai-settings.webp",
@@ -38,7 +38,7 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "AI service settings",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "bfeba9637091ba272d4465fc1bfc6237f0cfa6e9db81ec8f7229e4c8fb2cb2e2"
     },
     {
@@ -48,7 +48,7 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "story creation and science presets",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "3c09c5c9ff580c5d83969ea99531df5412a846c0dd0926c6d040c4437ca981ca"
     },
     {
@@ -58,8 +58,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "English reading and paper material",
-      "version": "0.13.0",
-      "sha256": "7b89d357960aed8cc44a3c73da5ca18f4ef921eee9ffbb22390b48aad9d174c5"
+      "version": "0.13.1",
+      "sha256": "2b2b00dc387ccd09d33d40984769175228844428495ffbd8cdfef1980117dadd"
     },
     {
       "file": "docs/assets/current/en/desktop-japanese.webp",
@@ -68,8 +68,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "Japanese ruby",
-      "version": "0.13.0",
-      "sha256": "b96572823989ae2bb47ef5840a08dc9e8bbfae41df9274798ba19ed38a35a52e"
+      "version": "0.13.1",
+      "sha256": "e072397518929f5028b3ccf2fb40f4a4985cae0f7ae36aefdf8100aa6c20fd10"
     },
     {
       "file": "docs/assets/current/en/desktop-inbox.webp",
@@ -78,8 +78,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "synthetic task history",
-      "version": "0.13.0",
-      "sha256": "738673afc48d0223e13fb5404e1d48fad7632b209a4089c745f3082d230cd60a"
+      "version": "0.13.1",
+      "sha256": "b1852f4f126fedd099e4ad5f85cfd84f844f73dbf11c439d3214ff5a9d0fb38f"
     },
     {
       "file": "docs/assets/current/en/desktop-science.webp",
@@ -88,7 +88,7 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "curated science notebook",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "a857d77987bf3c152098a890e2243d5211232324c379f45482d58d05416950e2"
     },
     {
@@ -98,8 +98,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "synthetic draft and localized review",
-      "version": "0.13.0",
-      "sha256": "643d4d45900b8bdde4851e293f77f61e799553a44ff7de81272647c106cd9544"
+      "version": "0.13.1",
+      "sha256": "1f0736a53950a3f4496279895eb41fbc303e41ba090a487c989212c1f948fd82"
     },
     {
       "file": "docs/assets/current/en/desktop-night.webp",
@@ -108,7 +108,7 @@
       "htmlLanguage": "en",
       "theme": "night",
       "scene": "dark library",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "8f0f98fffb303a717259fe20f80ac3ca3e5b269216ba9323317b8e1f3f4ba8bd"
     },
     {
@@ -118,7 +118,7 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "library",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "f787670e7caa93573324e8d407be4381ea255278909fc1bb372c86406b99221e"
     },
     {
@@ -128,8 +128,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "full ten-theme selector",
-      "version": "0.13.0",
-      "sha256": "131019338697a664ea3406a530edf2a65d798748e389e1c5749e288cd89ec6ab"
+      "version": "0.13.1",
+      "sha256": "1e70b704b040068b6efc2a93b7171d7083c3d699d5094026e7660b0aa204bb57"
     },
     {
       "file": "docs/assets/current/ja/desktop-ai-settings.webp",
@@ -138,7 +138,7 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "AI service settings",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "a4df69acfec599078ea35a995a7ae747974674b9e745ae757347152a55e41635"
     },
     {
@@ -148,8 +148,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "story creation and science presets",
-      "version": "0.13.0",
-      "sha256": "9288264194393750ad387a8355b1f57316a0636781668b7038d92bfb58715e97"
+      "version": "0.13.1",
+      "sha256": "f9f28c55b9330ab13d0ffa4f87f1c6cf5a4b48f9bb47147db575ccd0fd5e576a"
     },
     {
       "file": "docs/assets/current/ja/desktop-reader.webp",
@@ -158,8 +158,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "English reading and paper material",
-      "version": "0.13.0",
-      "sha256": "22c9f34eb3c04bee87229cdbcf626e790ec71e82e331087da3b7b60beabe739a"
+      "version": "0.13.1",
+      "sha256": "c2f713cfed0ff9ce9499799229d8c6a3995f6e832a30fe451071a3c8f3d8d926"
     },
     {
       "file": "docs/assets/current/ja/desktop-japanese.webp",
@@ -168,7 +168,7 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "Japanese ruby",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "200417b9d086f0f1ebf0ed38875eeeb34e37cda0e0c164a39dbf46dce3123074"
     },
     {
@@ -178,7 +178,7 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "synthetic task history",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "5cc3aff0b4b470aed4e48c5ece8f16b0741a7cec51cf90fc8fd4d98bf5550cfa"
     },
     {
@@ -188,8 +188,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "curated science notebook",
-      "version": "0.13.0",
-      "sha256": "972c325104aa5d2ad8a1ee594a55e5b4ed0e7ff949964ca62d873136a8fc8389"
+      "version": "0.13.1",
+      "sha256": "4b12ba648a6ba1d70a26d73c8ead7aa5342c808143e89483150606ff7800f0ba"
     },
     {
       "file": "docs/assets/current/ja/desktop-writing.webp",
@@ -198,8 +198,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "synthetic draft and localized review",
-      "version": "0.13.0",
-      "sha256": "7ce252102731995db166221084b1ce3f14760c3b1aa96d2330fd111efa9b6333"
+      "version": "0.13.1",
+      "sha256": "87434479816fceb23bb9308b5affe79fe5e86de3730d6d73e16dce4ea30dea18"
     },
     {
       "file": "docs/assets/current/ja/desktop-night.webp",
@@ -208,8 +208,8 @@
       "htmlLanguage": "ja",
       "theme": "night",
       "scene": "dark library",
-      "version": "0.13.0",
-      "sha256": "1556b7066f9fc9647a1e45915eeb5a0b30f848e0b15eb7d7dd749480888610e9"
+      "version": "0.13.1",
+      "sha256": "f1e3ae06562e83a78fb318dd561cb3707a5716b73e8c8b693f5c5e5b78dc58ad"
     },
     {
       "file": "docs/assets/current/zh/desktop-library.webp",
@@ -218,7 +218,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "library",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "8656f8d3b8f20884c958db0d8c6471a390066fd61049619659c92d155c219774"
     },
     {
@@ -228,8 +228,8 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "full ten-theme selector",
-      "version": "0.13.0",
-      "sha256": "15f656b003e2e96766e15e3ddee6afe45831e6a87c99a6213103bf45cd4ed4ca"
+      "version": "0.13.1",
+      "sha256": "ee49a3074351a9a51ab3f88b1d78bde67c61cc3b1d10ac122e3fc7ca345a3a18"
     },
     {
       "file": "docs/assets/current/zh/desktop-ai-settings.webp",
@@ -238,8 +238,8 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "AI service settings",
-      "version": "0.13.0",
-      "sha256": "82ebc08f242b681bd4f45717dc7e3f02163061755a11cfa09533a44781a5ccb1"
+      "version": "0.13.1",
+      "sha256": "cd5ff9563e5e1884472fe810945026b313dc24a7a1f9a126c7cda7bb2ed060a0"
     },
     {
       "file": "docs/assets/current/zh/desktop-create.webp",
@@ -248,7 +248,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "story creation and science presets",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "05b3a38eb50f3d3df8e8f9a0374778743570f0edc78f9263fd90054d81a4e181"
     },
     {
@@ -258,8 +258,8 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "English reading and paper material",
-      "version": "0.13.0",
-      "sha256": "19d2007927eef8dbd9f8a5f3c44dfc50ca0d411609a136fc694c684d1efb07eb"
+      "version": "0.13.1",
+      "sha256": "86bea6427a1ab63d4a3cf93ee21fab6af8b2ae65187c540dd711b7348fb9fb5b"
     },
     {
       "file": "docs/assets/current/zh/desktop-japanese.webp",
@@ -268,7 +268,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "Japanese ruby",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "f10e1206ee9021c41fb16987dd0d96a3ed8fc6d3038759e76416894db080ea4a"
     },
     {
@@ -278,7 +278,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "synthetic task history",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "2be2042d2ad642976f07e434795941bfb9d337cb4245f9aa979ac3817da88943"
     },
     {
@@ -288,7 +288,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "curated science notebook",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "sha256": "cb716adec01ffb744b2564127056cf1ef803ec4fb7ad592ab6a1f3a13c28a95d"
     },
     {
@@ -298,8 +298,8 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "synthetic draft and localized review",
-      "version": "0.13.0",
-      "sha256": "0675d0c015b78c9212145a2c32b9943571f48e809adada6ff747b8187af6609d"
+      "version": "0.13.1",
+      "sha256": "ffe98c4966b44ca63a08afbb4d439787ae101264c8216ca470841f1445d96088"
     },
     {
       "file": "docs/assets/current/zh/desktop-night.webp",
@@ -308,29 +308,29 @@
       "htmlLanguage": "zh-CN",
       "theme": "night",
       "scene": "dark library",
-      "version": "0.13.0",
-      "sha256": "aa33bbbc6b4b33db7fbe2fdf4c89acb61f32bce261fd0dbdc9d9b3b05ba91a3c"
+      "version": "0.13.1",
+      "sha256": "4e85b27a7ea972e1bcec5c2a6ac7e9e39e9fe53500d92ca307d16e8e07002bb7"
     },
     {
       "file": "docs/assets/current/en/desktop-tour.gif",
       "platform": "desktop",
       "uiLanguage": "en",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "ef40cb3cef8b47d8997e2f40e62a3d009032922b9ad09c5c63a404d87b4b2211"
+      "sha256": "6f2809eba4d8f0715d271a3b1d05f73a954ba900462addf9b9892e70794102c2"
     },
     {
       "file": "docs/assets/current/ja/desktop-tour.gif",
       "platform": "desktop",
       "uiLanguage": "ja",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "7421b391d096766d6594591958ae03375294538fe245ae97051ff6636ae5ef7a"
+      "sha256": "93875e5fc9e0668b7d99fc84b9f2f9228311f4864127e5fd7ddd10583e299890"
     },
     {
       "file": "docs/assets/current/zh/desktop-tour.gif",
       "platform": "desktop",
       "uiLanguage": "zh",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "71aeafdb5135b15d2319c43607838e51f85b525b2c232b028912611770216326"
+      "sha256": "da27903c2a7ca6d318bf33cadc9703184a8cef151cd1b50669f4220a4b319d60"
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "captured": "2026-12-07",
   "artifact": {
-    "version": "0.3.0-preview.11",
+    "version": "0.3.0-preview.12",
     "platform": "Android 16 ARM64 emulator",
-    "sourceCommit": "4da1c6895b6aa29da9ff31de8c8777ff9e5421d2",
-    "apkSha256": "3f1f526e43e3fd31f87587417d91a78f479adb3582e3d910e92960abad5d4f6b"
+    "sourceCommit": "5038c22d529fd9e46267aa71df9aae46b139ded7",
+    "apkSha256": "0158b6325eed8b01aa4cd8044d8313428eecd779cdf21a34e5a6af69951c1ec3"
   },
   "delivery": "Actual screenshots at CSS-scale resolution encoded as lossless WebP; GIFs encode compositor frames.",
-  "sourceCommit": "7011b735256e94c2ba867d2a0c056447f05c053b",
+  "sourceCommit": "5038c22d529fd9e46267aa71df9aae46b139ded7",
   "syntheticData": true,
   "modelCalls": 0,
   "captures": [
@@ -18,8 +18,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "native Android library",
-      "version": "0.3.0-preview.11",
-      "sha256": "92c3eea43cee1c0b78dc2d537f011aa2959d3b5ea54a1cbf65ce6a0fbf628958"
+      "version": "0.3.0-preview.12",
+      "sha256": "317ae47149b8abf0a8125dfae08098e86200284ee7876906afee9bf472efaa9b"
     },
     {
       "file": "docs/assets/current/en/android-ai-settings.webp",
@@ -28,8 +28,8 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "native Android AI settings",
-      "version": "0.3.0-preview.11",
-      "sha256": "1e32748e88557beb4b36a6baf78f8c7b9e2f24c1ff0c877808d6fc4757d11973"
+      "version": "0.3.0-preview.12",
+      "sha256": "44317367cf7e3d66cd126fd5e29ba6c9261800a0011c64a005db4eada56e7f17"
     },
     {
       "file": "docs/assets/current/en/android-japanese.webp",
@@ -38,7 +38,7 @@
       "htmlLanguage": "en",
       "theme": "rose",
       "scene": "native Android Japanese ruby and paper",
-      "version": "0.3.0-preview.11",
+      "version": "0.3.0-preview.12",
       "sha256": "288cafeec5550849c1de6e72149dbed82edd33ad4ea1462b35cfeef08813c3b0"
     },
     {
@@ -48,7 +48,7 @@
       "htmlLanguage": "en",
       "theme": "night",
       "scene": "native Android dark paper",
-      "version": "0.3.0-preview.11",
+      "version": "0.3.0-preview.12",
       "sha256": "fdbf5400b858fc1c66b17fdfddcd3e4267d44e775d309e2e676575dd8a325604"
     },
     {
@@ -58,8 +58,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "native Android library",
-      "version": "0.3.0-preview.11",
-      "sha256": "496ad0ecf297359bb63fcc7835269ba89087ae08a448a3d30cf17ba6810c2418"
+      "version": "0.3.0-preview.12",
+      "sha256": "b0b1be9a10fb8493a26a69057921d32f574b956890c6ee5aa40f154faa2d6549"
     },
     {
       "file": "docs/assets/current/ja/android-ai-settings.webp",
@@ -68,8 +68,8 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "native Android AI settings",
-      "version": "0.3.0-preview.11",
-      "sha256": "e6a053fe4ad6349ebaabdcf65eab518dd9509b2c68dee27d4d285a179e932af0"
+      "version": "0.3.0-preview.12",
+      "sha256": "de52e890efd5169d178b74462d296c338d1a9ba8c558817145ea116f1abba089"
     },
     {
       "file": "docs/assets/current/ja/android-japanese.webp",
@@ -78,7 +78,7 @@
       "htmlLanguage": "ja",
       "theme": "rose",
       "scene": "native Android Japanese ruby and paper",
-      "version": "0.3.0-preview.11",
+      "version": "0.3.0-preview.12",
       "sha256": "dfd321d0955aab7ea6c2b3713f57fa4805aadf49dbc807ac86ec18a72dfda500"
     },
     {
@@ -88,7 +88,7 @@
       "htmlLanguage": "ja",
       "theme": "night",
       "scene": "native Android dark paper",
-      "version": "0.3.0-preview.11",
+      "version": "0.3.0-preview.12",
       "sha256": "47dedeee6ccf01c68ab27577422defed28e63ec42fda1788201f61029347f276"
     },
     {
@@ -98,8 +98,8 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "native Android library",
-      "version": "0.3.0-preview.11",
-      "sha256": "e293240d21eb41c0fae0125e54b7da5355e19cb474479bdda00162c7233921cf"
+      "version": "0.3.0-preview.12",
+      "sha256": "019ceda105dc8777760554f035624b03b5934cc75d7fc8bfe0914fe91e42217a"
     },
     {
       "file": "docs/assets/current/zh/android-ai-settings.webp",
@@ -108,8 +108,8 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "native Android AI settings",
-      "version": "0.3.0-preview.11",
-      "sha256": "c28f9042b1bc3c1de3442e713a59b1342e7b4948a744c2b9a75c2ba096f0a726"
+      "version": "0.3.0-preview.12",
+      "sha256": "5f709aee29df592ff48d4bfe4d72e97ef4e08d9bda896accc5fbbedbd2598199"
     },
     {
       "file": "docs/assets/current/zh/android-japanese.webp",
@@ -118,7 +118,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "rose",
       "scene": "native Android Japanese ruby and paper",
-      "version": "0.3.0-preview.11",
+      "version": "0.3.0-preview.12",
       "sha256": "f133b548e83947ee9ecc18444eb6ac3409fe0dafdef0f02836326a077ce2c9e0"
     },
     {
@@ -128,7 +128,7 @@
       "htmlLanguage": "zh-CN",
       "theme": "night",
       "scene": "native Android dark paper",
-      "version": "0.3.0-preview.11",
+      "version": "0.3.0-preview.12",
       "sha256": "ae78a4bf9c1a0276c4e2d32e128712395b83907395dd5a2bbd3f1dab60eed404"
     },
     {
@@ -136,21 +136,21 @@
       "platform": "android",
       "uiLanguage": "en",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "062d6a3df7f8f2881e670b7bb96d1f44471beba578319ef46d6f9babbce51a93"
+      "sha256": "1fe7092d2f593cfae0978233a39f1cad4217af4318935ec6f073515eabcf41d8"
     },
     {
       "file": "docs/assets/current/ja/android-tour.gif",
       "platform": "android",
       "uiLanguage": "ja",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "c1c78aa559cb7440d0c0f5e9c878d2ebef26a0738c9155cab1c68755d5af901a"
+      "sha256": "eabcd0468718eef153fcf157fbb54eca79f4cbbb8e2f93a21e9b036bfbdf824a"
     },
     {
       "file": "docs/assets/current/zh/android-tour.gif",
       "platform": "android",
       "uiLanguage": "zh",
       "kind": "GIF actual UI navigation and page-turn frames",
-      "sha256": "44d6b9ecccb8bdd4b6d7be3d27223c7a0c43a7532f33664e10f2e1f59de7c645"
+      "sha256": "4c08ac16e462996bd69909b016bc9027dbae6f0cc6dc6f6e0d525bf25ab9c66e"
     }
   ]
 }

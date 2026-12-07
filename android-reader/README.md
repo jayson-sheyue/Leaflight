@@ -6,7 +6,7 @@
 
 ![中文 Android 界面与真实翻页动图](../docs/assets/current/zh/android-tour.gif)
 
-以上为公开 preview.11 APK 的专用模拟器实拍，采用中文界面与合成作品。三语素材的来源与复拍见 [视觉素材说明](../docs/visual-assets.md)。
+以上为公开 preview.12 APK 的专用模拟器实拍，采用中文界面与合成作品。三语素材的来源与复拍见 [视觉素材说明](../docs/visual-assets.md)。
 
 ## 多模型设置与日语注音
 

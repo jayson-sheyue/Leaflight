@@ -10,7 +10,7 @@ A local-first English/Japanese fiction reader, story studio and writing practice
 
 <img src="docs/assets/current/en/desktop-tour.gif" alt="Desktop navigation and page turning — English UI" width="100%" />
 
-Captured from desktop 0.13.0 on macOS and the published Android preview.11 APK, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
+Captured from desktop 0.13.1 on macOS and the published Android preview.12 APK, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
 
 **Rose** is now the first-run default on desktop 0.13.1, Android preview.12 and Web. Existing saved theme choices are retained. The main visuals use Rose, with Night as a dark-theme comparison.
 
