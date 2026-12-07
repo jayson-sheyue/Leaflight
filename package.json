@@ -1,6 +1,6 @@
 {
   "name": "novel-reading",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "private": true,
   "description": "A local-first English and Japanese fiction studio and reader",
   "main": "electron/main.cjs",

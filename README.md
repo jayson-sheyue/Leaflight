@@ -4,7 +4,7 @@
 
 A local-first English/Japanese fiction reader, story studio and writing practice tool.
 
-[Desktop 0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Web](https://jayson-sheyue.github.io/Leaflight/)
+[Desktop 0.13.1](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.1) · [Android preview.12](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.12) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
 ## Current interface
 
@@ -12,7 +12,7 @@ A local-first English/Japanese fiction reader, story studio and writing practice
 
 Captured from desktop 0.13.0 on macOS and the published Android preview.11 APK, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
 
-Source builds now start in **Rose** on desktop, Android and Web; saved theme choices are retained. The main visuals below use Rose, with Night as a dark-theme comparison. Published desktop 0.13.0 / Android preview.11 packages retain their original first-run defaults.
+**Rose** is now the first-run default on desktop 0.13.1, Android preview.12 and Web. Existing saved theme choices are retained. The main visuals use Rose, with Night as a dark-theme comparison.
 
 <table>
   <tr>
@@ -70,7 +70,7 @@ Source builds now start in **Rose** on desktop, Android and Web; saved theme cho
 
 ## Platform scope
 
-| Capability | macOS / Windows 0.13.0 | Android preview.11 | Web / iPhone / iPad |
+| Capability | macOS / Windows 0.13.1 | Android preview.12 | Web / iPhone / iPad |
 | --- | --- | --- | --- |
 | Local reading, themes, ruby and bookmarks | Yes | Yes | Browser storage |
 | Official four-service story generation | Yes | Yes | No model keys or API generation |
@@ -83,9 +83,9 @@ The desktop screenshots above are from macOS. The Windows x64 installer shares t
 
 ## Install and start
 
-- **macOS:** [Leaflight 0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0), Apple Silicon DMG; declared minimum macOS 12. Ad-hoc signed, without Developer ID or Apple notarization. See [macOS installation](docs/macos-installation.md).
+- **macOS:** [Leaflight 0.13.1](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.1), Apple Silicon DMG; declared minimum macOS 12. Ad-hoc signed, without Developer ID or Apple notarization. See [macOS installation](docs/macos-installation.md).
 - **Windows:** the same release contains an unsigned x64 NSIS installer. See [Windows installation](docs/windows-installation.md); do not disable system protection to install it.
-- **Android:** [preview.11 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11), versionCode 16, Android 10+ (API 29), target 36. Debug-signed preview; newer Android System WebView required. Export a reader backup, then install over preview.10 or local acceptance builds. **Do not uninstall first.** See [Android setup](android-reader/README.md).
+- **Android:** [preview.12 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.12), versionCode 17, Android 10+ (API 29), target 36. Debug-signed preview; newer Android System WebView required. Export a reader backup, then install over preview.10 or local acceptance builds. **Do not uninstall first.** See [Android setup](android-reader/README.md).
 - **iPhone / iPad:** use the [web preview](https://jayson-sheyue.github.io/Leaflight/); no iOS installer. Browser storage is smaller than native storage, so prefer native apps for long novels.
 
 No key is required for imported books, the offline sample or downloaded community stories. Start with **Import TXT / EPUB** (Android: **Import TXT / EPUB / backup**) or the offline sample.
@@ -129,7 +129,7 @@ npm start
 
 Use Node.js 22+. For an isolated desktop acceptance profile, run `npm run start:preview`; normal `npm start` uses the normal profile. Mac packaging: `npm run package:dmg`; Windows: `npm run package:win`. Android needs JDK 21, SDK platform 36 and build-tools 36.1.0: `JAVA_HOME=/path/to/jdk21 node android-reader/build.cjs`.
 
-[Desktop 0.13.0](docs/releases/v0.13.0.md) · [Android preview.11](docs/releases/android-v0.3.0-preview.11.md) · [Capture provenance and reproduction](docs/visual-assets.md)
+[Desktop 0.13.1](docs/releases/v0.13.1.md) · [Android preview.12](docs/releases/android-v0.3.0-preview.12.md) · [Capture provenance and reproduction](docs/visual-assets.md)
 
 Automated model checks use controlled responses. Release notes identify actual source commits, hashes and upgrade checks; they do not imply physical-tablet, minimum-OS or clean-machine validation. Documentation-only updates do not rebuild client installers.
 
