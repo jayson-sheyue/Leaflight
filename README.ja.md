@@ -1,68 +1,121 @@
 [English](README.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
-**Android 0.3.0-preview.11:** 4サービスの公式AI接続、個別の暗号化キーとモデル、未保存の接続テスト、N5–N1の自動／手動ふりがな補完、紙目・グラデーション・テーマ配色を追加しました。[リリース範囲と検証](docs/releases/android-v0.3.0-preview.11.md)。デスクトップは0.13.0のままです。
-
 # Leaflight
 
-英語・日本語の小説をオフラインで読むためのリーダー、AI物語生成、作文練習ツールです。
+英語・日本語の小説を読む、作る、書いて練習する。端末内の保存を基本とした書斎です。
 
-[Mac v0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android 0.3.0-preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)
+[Desktop 0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
-## 主な機能
+## 現在の画面
 
-- TXT/EPUB小説を読み込み、テーマ・字体・行間・ページ効果を調整。しおりと読書位置を端末に保存します。ページモードでは画面の左右スワイプ、トラックパッドの2本指横スクロール、ボタン、方向キーで1ページ送れ、選んだページ効果を再生します。マウスやトラックパッドの押下ドラッグ、またはタッチ画面の長押しドラッグでは文字列を選択してコピー・貼り付けでき、誤ってページを送ったり段組みをずらしたりしません。視差効果を減らす設定でもページは送れますが、効果は再生しません。Mac、Windows、Webプレビューの「全画面」はサイドバー、ページ見出し、システムメニューバーを隠し、読書・執筆・レビューを画面全体に表示します。横向きでも縦向きでもボタンは常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。Escで文章位置を保ったまま戻ります。
-- ローカル作品は最大 **5000章・分割**。通常のHTML/XHTMLの文書型宣言と一般的な文字参照に対応し、長すぎる章は段落や単語の境界で分割して本文と順序を保ちます。
-- 自分のモデルAPIキーで、学習レベル・ジャンル・長さを指定して英日小説を生成。試読後に連載を作成し、1章ずつ、または複数章を続けて保存できます。状況はメッセージボックスで確認できます。
-- Macでは作文課題を選び、自分で書いてから文法・語彙・論理・流暢さの評価と表現改善の提案を受けられます。科学の作文課題は客観的な知識を扱い、物語生成では幻想文学などの楽しさも選べます。
-- 新しいデスクトップ評価の全文修正例は、誤りの訂正と表現改善の提案を合わせ、自然さ・つながり・簡潔さを整えます。課題の字数超過を指摘した場合は修正例も短くし、原意と主要な事実を保ち、不足する出来事や根拠は創作しません。別の下書きとして保存でき、原文は変わりません。過去の評価には再評価が必要です。
-- 共有書庫の読書にはモデルのキーが不要です。作品・バックアップを書き出せます。表示言語は英語・日本語・中国語です。
+<img src="docs/assets/current/ja/desktop-tour.gif" alt="デスクトップの画面移動とページ送り・日本語UI" width="100%" />
 
-## インストールと使い始め
+デスクトップ0.13.0（macOS）と公開Android preview.11 APKを、日本語の表示設定で撮影しました。作品の英語・日本語本文はそのままです。作品・評価・タスク履歴は合成の見本で、撮影時にモデルAPIは呼び出していません。
 
-**Mac:** [v0.13.0 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)の`Leaflight-0.13.0-arm64.dmg`をダウンロードし、アプリをApplicationsへ移動します。Apple Silicon向け、宣言上の最低OSはmacOS 12です。ad-hoc署名のみでDeveloper ID署名・Apple公証はなく、ダウンロード後にGatekeeperで起動を止められる場合があります。[インストール手順](docs/macos-installation.md)をご確認ください。全画面ではボタンを常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。Intel版とLinux版はありません。
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-library.webp" alt="本棚・紙のテーマ" /><p>本棚・紙のテーマ</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-night.webp" alt="本棚・夜のテーマ" /><p>本棚・夜のテーマ</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-reader.webp" alt="英語の読書と紙面の質感" /><p>英語の読書と紙面の質感</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-japanese.webp" alt="ふりがな付きの日本語読書" /><p>ふりがな付きの日本語読書</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-ai-settings.webp" alt="4つの公式AIサービスとモデル設定" /><p>4つの公式AIサービスとモデル設定</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-inbox.webp" alt="メッセージ・進捗とエラー、手動で再開" /><p>メッセージ・進捗とエラー、手動で再開</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-writing.webp" alt="執筆画面と日本語のフィードバック" /><p>執筆画面と日本語のフィードバック</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/desktop-science.webp" alt="参照資料から作る科学ノート" /><p>参照資料から作る科学ノート</p></td>
+  </tr>
+</table>
 
-**Windows:** [v0.13.0 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)の`Leaflight-0.13.0-win-x64-setup.exe`を使います。未署名の64-bit NSISインストーラーで、Windowsが起動を止めることがあります。システム保護を無効にしないでください。フォルダを選べます。作品は`%APPDATA%\novel-reading`に保存されます。作文と全画面はMac版と同じです。GitHub Actionsでビルドし、Windows上での起動確認はしていません。[Windowsの手順](docs/windows-installation.md)。
+<details>
+<summary>物語作成とテーマ設定</summary>
 
-**Android:** [Androidプレビュー](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11)の`Leaflight-Reader-0.3.0-preview.11-debug.apk`を使用します。最低Android 10（API 29）、target 36のデバッグ署名プレビューです。既存アプリに上書きインストールし、先にアンインストールしないでください。全画面読書では見出し、ページ操作、ステータスバー、ナビゲーションバーを隠し、本文の上にボタンを常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。戻る操作は先に全画面を終了します。[Androidの説明](android-reader/README.md)を参照してください。読書・物語生成・共有書庫に対応し、Mac/Windowsの作文評価や難易度調整テストは含みません。
+<img src="docs/assets/current/ja/desktop-create.webp" alt="試読から始める物語設定" width="100%" />
 
-**iPhone / iPad:** [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)を開きます。iOSインストーラーはありません。全画面は横向きでも縦向きでもサイドバーと見出しを隠し、ボタンを常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。読書データはブラウザーに保存され、容量はMac、Windows、Androidより小さくなります。
+<img src="docs/assets/current/ja/desktop-theme-settings.webp" alt="構造色と操作色を分けた10テーマ" width="100%" />
 
-ローカル読書・保存済み作品・オフライン見本にはAPIキーが不要です。本棚の「TXT / EPUBを読み込む」（Androidはバックアップも選択可能）からファイルを選び、作品を開いて章・字体・しおりを操作します。読み込みでは新しい端末内コピーを作り、元ファイルは変更しません。
+</details>
 
-## 長編・バックアップの制限
+### Androidの読書とAI設定
+
+<img src="docs/assets/current/ja/android-tour.gif" alt="Androidの画面移動と実際のページ送り・日本語UI" width="380" />
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/android-library.webp" alt="Androidの本棚" /><p>Androidの本棚</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/android-ai-settings.webp" alt="AndroidのAI設定" /><p>AndroidのAI設定</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/android-japanese.webp" alt="ふりがなと紙面の質感" /><p>ふりがなと紙面の質感</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/android-night.webp" alt="夜の読書" /><p>夜の読書</p></td>
+  </tr>
+</table>
+
+
+## できること
+
+- **端末で読む。** TXT/EPUBを読み込み、字体・行間・幅を調整。ページ／スクロール表示、しおり、読書位置の保存に対応します。8種類のページ効果とオフ設定。押下ドラッグや長押しでは、ページを送らず文字を選択できます。
+- **レベルを目安に物語を作る。** 英語CEFR A2–C1、日本語JLPT N5–N1、題材、ジャンル、章の長さを選択。試読と構成を確認し、1章ずつ、または複数章を順番に保存します。公式の能力認定や厳密なレベル判定ではありません。
+- **公式AIサービスを選ぶ。** Google AI Studio、Vertex AI Express、DeepSeek、OpenAIに対応。サービスごとに暗号化キーとモデルIDを保存します。未保存の入力で接続テストが可能。送信済みタスクは開始時の設定を保持し、手動再試行は現在の保存設定を使います。
+- **ふりがなを補う。** 全レベルで試読・章タイトル・本文の全漢字に読みを要求します。不足時は最大1回追加でリクエストし、料金が増える場合があります。補完できなくても本文を保持して通知します。既存作品も本文を書き換えず補完できます。網羅されていても読みの正確さは保証しません。
+- **デスクトップで書く。** 英日作文の自動保存、課題と資料、文法・語彙・論理・流暢さの定性的な評価。表現改善案と全文の修正例を表示し、別の下書きに保存して原文を残せます。
+- **科学と物語をつなぐ。** デスクトップでは24の科学単元、英日物語プリセット、参照ノート、科学作文課題を提供します。参照資料と生成された物語は別であり、物語の事実確認を保証するものではありません。
+- **借りる・共有する。** 共有書庫の読書にモデルキーは不要。借りた作品はオフラインでも読めます。共有はZIPを用意してGitHubへ明示的に投稿します。キーは共有包やバックアップに含めません。
+
+## プラットフォームの範囲
+
+| 機能 | macOS / Windows 0.13.0 | Android preview.11 | Web / iPhone / iPad |
+| --- | --- | --- | --- |
+| 読書・テーマ・ルビ・しおり | 対応 | 対応 | ブラウザー内保存 |
+| 公式4サービスで物語生成 | 対応 | 対応 | キー収集・API生成なし |
+| 自動／手動ふりがな補完 | 対応 | 対応 | 既存の読みを表示 |
+| 紙目・グラデーション・テーマ配色 | 対応 | モバイル配置で対応 | 共通の読書デザイン |
+| 執筆・AI評価・科学ノート | 対応 | 未移植 | ネイティブのデスクトップ版を推奨 |
+| 端末間の自動同期・OTA | なし | なし | なし |
+
+上のデスクトップ画像はmacOSで撮影しました。Windows x64版は同じソースですが、この環境ではWindowsで起動確認していません。Android画像は専用Android 16 ARM64エミュレーターからの撮影で、実機タブレットではありません。
+
+## インストールと最初の一歩
+
+- **macOS:** [0.13.0 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)のApple Silicon DMG。宣言上の最低OSはmacOS 12。ad-hoc署名でDeveloper ID・Apple公証はありません。[macOSの手順](docs/macos-installation.md)。
+- **Windows:** 同じReleaseに未署名x64 NSISインストーラーがあります。[Windowsの手順](docs/windows-installation.md)を参照し、システム保護は無効にしないでください。
+- **Android:** [preview.11 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11)、versionCode 16、Android 10+（API 29）、target 36。デバッグ署名のプレビューで、新しいSystem WebViewが必要です。読書バックアップを作成し、preview.10やローカル検証版へ上書きします。**先にアンインストールしないでください。** [Androidの説明](android-reader/README.md)。
+- **iPhone / iPad:** [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)を使用します。iOSインストーラーはありません。ブラウザーの保存容量は小さいため、長編にはネイティブ版を推奨します。
+
+読み込んだ作品、オフライン見本、保存済みの共有作品はキー不要です。「TXT / EPUBを読み込む」（Androidはバックアップも選択可能）か見本の読書から始めてください。
+
+全画面では操作ボタンを常時置きません。本文をタップするとメッセージと終了が短時間表示され、EscまたはAndroidの戻る操作で復帰します。ページ表示ではスワイプ・ボタン・方向キーでページ送り、長押しドラッグで文字選択。視差効果を減らす設定ではアニメーションを省きます。
+
+## AI設定とふりがな
+
+デスクトップは「システム設定 → AIサービス」、Androidは「物語を生成 → AI設定」。キーの発行元サービスを選び、キーと対応モデルIDを入力し、必要ならテストして保存します。テストには少額の料金が発生する場合があり、設定は保存しません。候補以外のモデルIDも入力できますが、利用可否はアカウントによります。独自の互換URLは未対応です。
+
+生成時は関連本文を選択した公式サービスへ送ります。キーはOSの安全な保存機能／Android Keystoreで保護し、バックアップから除外します。サービスの自動切り替えや自動の有料再試行はしません。設定変更やキー削除は、送信済みタスクのスナップショットを変えません。
+
+日本語生成では試読／章ごとに最大1回、読みの補完を追加する場合があります。既存作品はデスクトップの読書画面の「この章・試読の読みを補完」、Androidの「目次としおり → この章のふりがなを補完」を使用します。**不足がある場合のみ補完ボタンを表示します。** 手動補完も料金が発生する場合があり、失敗しても有効な本文を保持します。
+
+[詳しい操作ガイド](docs/user-guide.ja.md) · [API契約と公式資料](docs/api-references.md) · [共有書庫](docs/community-pool.md)
+
+## 制限・データ・バックアップ
 
 | 対象 | 上限 |
 | --- | --- |
 | ローカル作品 | 5000章・分割、本文3200万文字 |
 | TXT / EPUB | 50 MiB |
-| EPUB展開後 | 全リソース128 MiB、文字リソース64 MiB、20000ファイル |
+| EPUB展開後 | 全体128 MiB、文字64 MiB、20000項目 |
 | JSONバックアップ | 128 MiB |
 | AI連載 | 計画100章 |
-| 共有書庫 | 100章、ZIP 25 MiB、展開JSON 30 MiB |
+| 共有作品 | 100章、ZIP 25 MiB、展開JSON 30 MiB |
 
-読書・生成・公開共有の上限は別々です。本文と利用可能な日本語ルビを取り込みますが、元の組版・画像・フォント・複雑なインタラクティブ内容は保持しません。暗号化リソースと独自の実体宣言は未対応です。上限を超える作品は分巻してください。構造・サイズ・章数・暗号化・文字コードの問題は読み込みエラーで区別します。[長編の説明](docs/long-book-import.md)。
+読書・生成・公開共有の上限は別です。本文と既存ルビは保持しますが、元の組版・画像・フォント・複雑な動作は保持しません。暗号化EPUBは未対応。[長編読み込み](docs/long-book-import.md)。
 
-MacとWindowsの全体バックアップは小説・作文・評価・しおり・進捗を含み、APIキーは含みません。Androidはデスクトップの小説を読み込み、リーダー用のバックアップを書き出せます。リーダーのバックアップはAndroidで復元し、デスクトップの全体バックアップとしては使えません。端末間の進捗は自動同期されません。
+デスクトップの全体バックアップには小説、作文・評価、しおり、進捗が含まれます。Androidは小説を読み込み、Android復元用の読書バックアップを書き出します。デスクトップの全体バックアップとは別です。キーは含まれず、バックアップファイル自体は標準では暗号化しません。進捗の自動同期もありません。更新前に保存・タスク完了・バックアップを確認し、終了して同じ場所へ置き換えます。手動更新でOTAはありません。
 
-更新前にバックアップを作成し、生成タスクが終了してからアプリを終了して同じ場所へ置き換えてください。更新は手動で、OTA機能はありません。
-
-## AIの設定
-
-**デスクトップ 0.13.0：** デスクトップ設定で **Google AI Studio / Vertex AI Express / DeepSeek / OpenAI** を選べます。キーの発行元を選択し、APIキーとモデルIDを入力して保存してください。サービスごとにキーを暗号化して保存し、モデルIDも保持します。既存のGemini設定は元のサービスだけに移行します。モデルIDは手動変更可能です。「接続テスト」は現在の入力で小さなJSON生成を1回行い、少額の料金が発生する場合がありますが、設定は保存しません。Android preview.11も同じ4サービスに対応し、Android Keystoreで保護します。
-
-生成と評価では関連する本文を選択中の公式サービスに送り、API料金が発生する場合があります。キーはバックアップに含めません。送信済み・待機中のタスクは送信時の設定を保持し、手動再試行には操作の横に表示される現在の保存設定を使います。サービスやモデルの自動切り替え、自動の有料再試行は行いません。初版では独自の互換URLに対応しません。[API設定・制限・公式資料・ローカル検証](docs/api-references.md)。自動テストは模擬応答を使用し、利用者はローカル版でDeepSeekの動作を確認しました。他のアカウントの利用可否や文章品質を保証するものではありません。
-
-Webプレビューはブラウザー保存を使い、モデルAPIを呼び出したり新しいモデルキーを収集したりしません。保存容量に制約があるため、長編にはMac、Windows、またはAndroid版を使用してください。iPhoneとiPadはこのWebプレビューを使います。保存済み本文はオフラインで読めますが、共有書庫の更新・投稿・AI生成には対応する通信先への接続が必要です。[共有書庫の説明](docs/community-pool.md)。
-
-ローカル検証には `npm run start:preview` を使ってください。システムのアプリデータ内に独立した書庫（`Leaflight Local Preview`）を作り、インストール済み版のデータとキーを変更しません。画面にも検証版と表示します。通常の `npm start` は通常のデータを使います。
-
-デスクトップ0.13.0ではN5〜N1の全レベルで、試読・章題・本文の全漢字に読みを要求します。不足時は試読・各章・難度比較ごとに最大1回の補完リクエストを追加し、料金が増える場合があります。失敗しても本文を保持して通知し、リーダーの「この章・試読の読みを補完」から既存作品の読みだけを修補できます。読みの網羅性を検証しますが、発音の正確さは保証しません。[範囲と検証](docs/api-references.md)。
-
-デスクトップ0.13.0のUIは編集誌風の色面、構造色と操作色、コンパクトな読書操作、本文幅を変えない不透明のメッセージドロワーを採用しています。10テーマのIDを維持し、読書・執筆の紙面にテーマのグラデーションと細かな粒子・横方向の紙目を表示します。高コントラスト設定では装飾を省きます。Mac／Windows 0.13.0とWebプレビューに反映します。Android 0.3.0-preview.11は紙面材質と4サービスの生成に対応し、モバイルの配置を維持します。[ローカル検証](docs/api-references.md)。
-
-## ビルドと検証
-
-Node.js 22以降とnpmを使用します。
+## ビルド・検証・リリース記録
 
 ```sh
 npm ci
@@ -72,6 +125,10 @@ npm run build
 npm start
 ```
 
-Macでのパッケージ作成は`npm run package:dmg`。Windowsは`npm run package:win`（NSIS x64。macOS上ではWindows用Electronのダウンロードが必要です）。AndroidはJDK 21、Android SDK platform 36、build-tools 36.1.0を用意し、`JAVA_HOME=/path/to/jdk21 node android-reader/build.cjs`を実行します。[Androidの手順](android-reader/README.md)。GitHub Actionsの[Installers](.github/workflows/installers.yml)は手動実行でWindowsインストーラーをビルドできます。
+Node.js 22+を使用します。独立したデスクトップ検証は `npm run start:preview`。通常の `npm start` は通常データを使います。Macは `npm run package:dmg`、Windowsは `npm run package:win`。AndroidはJDK 21、SDK platform 36、build-tools 36.1.0を用意して `JAVA_HOME=/path/to/jdk21 node android-reader/build.cjs`。
 
-[長編回帰テスト](docs/long-book-import.md)とRelease添付資料に、対象コミット・ハッシュ・実際の検証範囲を記録します。ブラウザーテストやビルド成功だけで実機Pad・最低OS・クリーン環境での動作を保証しません。テスト用データと配布物に著作権付き小説の本文は含めません。
+[デスクトップ0.13.0](docs/releases/v0.13.0.md) · [Android preview.11](docs/releases/android-v0.3.0-preview.11.md) · [画像の出典と再撮影](docs/visual-assets.md)
+
+自動のモデル検証には模擬応答を使います。実際のソース、ハッシュ、更新検証は各Release記録を参照してください。実機タブレット・最低OS・クリーン環境の確認を意味しません。文書だけの更新ではインストーラーを再発行しません。
+
+ライセンス：[MIT](LICENSE)。

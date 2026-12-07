@@ -1,66 +1,121 @@
 [English](README.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
-**Android 0.3.0-preview.11:** four official AI services with separate encrypted keys and models, unsaved connection testing, N5–N1 automatic/manual reading completion, and desktop-style paper grain, gradients and theme accents. See [release scope and verification](docs/releases/android-v0.3.0-preview.11.md). Desktop remains 0.13.0.
-
 # Leaflight
 
-A local-first English and Japanese fiction reader, AI story studio, and writing practice tool.
+A local-first English/Japanese fiction reader, story studio and writing practice tool.
 
-[Mac v0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android 0.3.0-preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Web reading preview](https://jayson-sheyue.github.io/Leaflight/)
+[Desktop 0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
-## Read and learn
+## Current interface
 
-- Read imported TXT/EPUB novels offline, with themes, fonts, spacing, page effects, bookmarks, and saved reading positions. In paged mode, a horizontal touch swipe, two-finger trackpad scroll, the page buttons, or the arrow keys turn one page and play the selected effect; press and drag with a mouse or trackpad, or long-press and drag on a touchscreen, to select strings for copy and paste. Reduced motion still turns the page without the effect. On Mac, Windows, and the web preview, **full window** hides the sidebar, page header, and system menu bar for the reader, editor, or review. Landscape and portrait stay clear of standing buttons; tap the page and Inbox and Exit appear briefly at the top right. Esc restores the layout without moving the current text.
-- Local imported books support **up to 5,000 chapters or reading parts**. Ordinary HTML/XHTML doctypes and common named entities are supported. Oversized chapters are split at paragraph or word boundaries, preserving the text and order.
-- Generate English or Japanese fiction at a chosen learning level, genre, and length with your own model API key. Preview first, then archive chapters individually or in a batch; progress and results appear in the inbox.
-- Practice independent writing on Mac, with English/Japanese prompts and AI feedback on grammar, vocabulary, logic, fluency, and optional expression polish. Science writing topics cover objective knowledge; story-generation themes can retain fiction and fantasy.
-- New desktop reviews produce a complete reference revision combining corrections and expression polish, improving natural phrasing, flow and concision. When feedback flags an exceeded exercise length range, the reference is shortened accordingly, preserving the core meaning and facts without inventing content. Save it as a new draft to keep the original intact; review again to update an older reference.
-- Borrow community stories without a model key, or export your own work and backups. Interface languages: English, Japanese, Chinese.
+<img src="docs/assets/current/en/desktop-tour.gif" alt="Desktop navigation and page turning — English UI" width="100%" />
+
+Captured from desktop 0.13.0 on macOS and the published Android preview.11 APK, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/desktop-library.webp" alt="Story library · paper theme" /><p>Story library · paper theme</p></td>
+    <td width="50%"><img src="docs/assets/current/en/desktop-night.webp" alt="Story library · night theme" /><p>Story library · night theme</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/desktop-reader.webp" alt="English reading and paper texture" /><p>English reading and paper texture</p></td>
+    <td width="50%"><img src="docs/assets/current/en/desktop-japanese.webp" alt="Japanese reading with furigana" /><p>Japanese reading with furigana</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/desktop-ai-settings.webp" alt="Four official AI services and editable models" /><p>Four official AI services and editable models</p></td>
+    <td width="50%"><img src="docs/assets/current/en/desktop-inbox.webp" alt="Inbox · progress, errors and manual continuation" /><p>Inbox · progress, errors and manual continuation</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/desktop-writing.webp" alt="Writing desk and localized feedback" /><p>Writing desk and localized feedback</p></td>
+    <td width="50%"><img src="docs/assets/current/en/desktop-science.webp" alt="Curated science notebook" /><p>Curated science notebook</p></td>
+  </tr>
+</table>
+
+<details>
+<summary>Story creation and theme settings</summary>
+
+<img src="docs/assets/current/en/desktop-create.webp" alt="Preview-first story setup" width="100%" />
+
+<img src="docs/assets/current/en/desktop-theme-settings.webp" alt="All ten themes, with separate structural and action colors" width="100%" />
+
+</details>
+
+### Android reading and AI settings
+
+<img src="docs/assets/current/en/android-tour.gif" alt="Android navigation and real page turning — English UI" width="380" />
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/android-library.webp" alt="Android library" /><p>Android library</p></td>
+    <td width="50%"><img src="docs/assets/current/en/android-ai-settings.webp" alt="Android AI settings" /><p>Android AI settings</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/android-japanese.webp" alt="Japanese ruby and paper material" /><p>Japanese ruby and paper material</p></td>
+    <td width="50%"><img src="docs/assets/current/en/android-night.webp" alt="Night reading" /><p>Night reading</p></td>
+  </tr>
+</table>
+
+
+## What you can do
+
+- **Read locally.** Import TXT/EPUB novels, adjust font, spacing and width, choose paged or scrolling mode, bookmark passages and resume your place. Eight animated page effects plus an off option; press-and-drag or long-press to select text without turning pages.
+- **Create level-targeted stories.** English CEFR A2–C1 or Japanese JLPT N5–N1, with your topic, genre and chapter length. Preview and outline first, then save chapters individually or in a sequential batch. These are learning targets, not certified proficiency ratings.
+- **Choose your official AI service.** Google AI Studio, Vertex AI Express, DeepSeek or OpenAI. Each keeps its own encrypted key and editable model ID. Connection testing uses the unsaved form; running tasks retain their submitted configuration, while explicit retries use current saved settings.
+- **Complete Japanese readings.** Every level requests furigana for all kanji in the preview and chapter titles/prose. Missing readings trigger at most one additional, potentially billable request. Incomplete completion preserves the prose with a notice. Repair existing passages without rewriting them; a complete coverage check does not guarantee correct pronunciation.
+- **Practice writing on desktop.** Independent English/Japanese drafts, local autosave, task materials and qualitative feedback on grammar, vocabulary, logic and fluency. Reviews include optional expression improvements and a complete reference revision; save it as a new draft to retain your original.
+- **Connect science and fiction.** Desktop provides 24 curated science units, bilingual story presets, local reference notes and science-writing exercises. Reference material stays separate from generated fiction; it does not certify the story's factual accuracy.
+- **Borrow and share.** The community pool needs no model key to read. Borrowed works remain readable offline. Sharing prepares a ZIP for explicit submission to GitHub; backups and sharing packages exclude API keys.
+
+## Platform scope
+
+| Capability | macOS / Windows 0.13.0 | Android preview.11 | Web / iPhone / iPad |
+| --- | --- | --- | --- |
+| Local reading, themes, ruby and bookmarks | Yes | Yes | Browser storage |
+| Official four-service story generation | Yes | Yes | No model keys or API generation |
+| Automatic / manual reading completion | Yes | Yes | Display existing readings |
+| Paper grain, gradients and theme accents | Yes | Yes, mobile layout | Shared reading appearance |
+| Writing desk, AI review and science notebook | Yes | Not ported | Native desktop recommended |
+| Cross-device automatic sync / OTA | No | No | No |
+
+The desktop screenshots above are from macOS. The Windows x64 installer shares the desktop source but has not been launched on Windows in this environment. Android captures use a dedicated Android 16 ARM64 emulator, not a physical tablet.
 
 ## Install and start
 
-**Mac:** download `Leaflight-0.13.0-arm64.dmg` from the [v0.13.0 release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0), open it, and drag Leaflight to Applications. Apple Silicon only; declared minimum macOS 12. The app is ad-hoc signed, without Apple Developer ID/notarization, so Gatekeeper may block a downloaded copy. Read the [installation instructions](docs/macos-installation.md). Full-window reading and writing hides the standing controls: tap the page and Inbox and Exit appear briefly at the top right. No Intel or Linux installer is provided.
+- **macOS:** [Leaflight 0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0), Apple Silicon DMG; declared minimum macOS 12. Ad-hoc signed, without Developer ID or Apple notarization. See [macOS installation](docs/macos-installation.md).
+- **Windows:** the same release contains an unsigned x64 NSIS installer. See [Windows installation](docs/windows-installation.md); do not disable system protection to install it.
+- **Android:** [preview.11 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11), versionCode 16, Android 10+ (API 29), target 36. Debug-signed preview; newer Android System WebView required. Export a reader backup, then install over preview.10 or local acceptance builds. **Do not uninstall first.** See [Android setup](android-reader/README.md).
+- **iPhone / iPad:** use the [web preview](https://jayson-sheyue.github.io/Leaflight/); no iOS installer. Browser storage is smaller than native storage, so prefer native apps for long novels.
 
-**Windows:** download `Leaflight-0.13.0-win-x64-setup.exe` from the [v0.13.0 release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0). It is an unsigned 64-bit NSIS setup, so Windows may refuse to run it; do not turn off system protection to open it. You can choose a folder. Books stay in `%APPDATA%\novel-reading`. Writing practice and full-window mode match the Mac app. The file is built on GitHub Actions and was not launched on Windows. See [Windows installation](docs/windows-installation.md).
+No key is required for imported books, the offline sample or downloaded community stories. Start with **Import TXT / EPUB** (Android: **Import TXT / EPUB / backup**) or the offline sample.
 
-**Android:** download `Leaflight-Reader-0.3.0-preview.11-debug.apk` from the [Android preview release](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11). Declared minimum Android 10 (API 29), target 36. This is a debug-signed preview. Update by installing over the existing app; uninstalling first removes its local data. Full-screen reading hides the page header, page controls, status bar, and navigation bar. The page stays clear; tap it to briefly show Inbox and Exit at the top right. Back leaves full screen first. See [Android setup and scope](android-reader/README.md). Android has reading, story generation, and the community pool; Mac/Windows writing review and difficulty calibration are not included.
+Full-window/full-screen reading hides the standing controls. Tap the page to briefly show Inbox and Exit; Esc or Android Back restores the previous layout. In paged mode, swipe, use the page buttons or arrow keys to turn; hold and drag to select text. Reduced motion turns the page without animation.
 
-**iPhone and iPad:** open the [web preview](https://jayson-sheyue.github.io/Leaflight/). There is no iOS installer. Full window hides the sidebar and page header in both orientations, without standing buttons. Tap the page and Inbox and Exit appear briefly at the top right. Reading stays in the browser, which stores less than the Mac, Windows, and Android apps.
+## Configure AI and readings
 
-No API key is needed for local reading, offline samples, or browsing downloaded stories. On the library page, choose **Import TXT / EPUB** (Android: **Import TXT / EPUB / backup**) and select your file. Open the imported book, choose a chapter, and adjust typography or add bookmarks. Import creates a new local copy and leaves the original file unchanged.
+Desktop: **System settings → AI service**. Android: **Create story → AI settings**. Select the service that issued your key, enter its key and supported model ID, test if desired, then save. The test may incur a small API charge and does not save the form. A suggested model can be replaced manually; the account determines availability. Custom compatible URLs are not supported.
 
-## Long-book limits and backups
+Generation sends the relevant story text directly to the selected official service. Keys are protected by the OS credential facility / Android Keystore and excluded from backups. There is no automatic provider fallback or automatic paid retry. Changing or clearing settings does not change already submitted task snapshots.
+
+Japanese generation can add one reading request per preview or chapter. For older content, use the desktop reader's **Complete readings for this passage**, or Android **Contents & bookmarks → Complete this chapter's readings**. The repair button appears only when readings are missing. Each manual repair may be billed; failed completion retains valid prose.
+
+[Step-by-step guide](docs/user-guide.en.md) · [API contracts and official references](docs/api-references.md) · [Community pool](docs/community-pool.md)
+
+## Limits, privacy and backups
 
 | Input or operation | Limit |
 | --- | --- |
 | Local imported book | 5,000 chapters/parts; 32 million text characters |
-| TXT or EPUB file | 50 MiB |
-| EPUB archive | 128 MiB total expanded resources; 64 MiB text resources; 20,000 entries |
-| JSON library/reader backup | 128 MiB |
+| TXT / EPUB file | 50 MiB |
+| EPUB expanded resources | 128 MiB total; 64 MiB text; 20,000 entries |
+| JSON backup | 128 MiB |
 | AI-generated series | 100 planned chapters |
-| Community-pool story | 100 chapters; ZIP 25 MiB; expanded JSON 30 MiB |
+| Community story | 100 chapters; ZIP 25 MiB; expanded JSON 30 MiB |
 
-Reading limits are separate from AI-generation and public-sharing limits. The importer keeps text and available Japanese ruby readings; original page layout, images, fonts, and complex interactive content are not preserved. Encrypted resources and custom entity declarations are unsupported. Specific import errors identify invalid structure, size, chapter count, encryption, or encoding. Files beyond these limits should be split into volumes. See [long-book import and verification](docs/long-book-import.md).
+Reading, generation and sharing limits differ. Import preserves text and available ruby, not original page design, images, fonts or complex interactive content. Encrypted EPUBs are unsupported. See [long-book import](docs/long-book-import.md).
 
-Mac and Windows settings export a full library backup including books, writing drafts/reviews, bookmarks, and progress, without API keys. Android imports those novels and can export a reader backup; reader backups restore on Android and are not desktop full-library backups. Progress does not sync automatically between devices. Keep backups before updating; wait for background jobs to finish, quit, and replace the app in the same location. Updates are manual; no OTA is provided.
+Desktop backups include novels, writing drafts/reviews, bookmarks and progress. Android imports the novels and exports a reader backup; that is not a desktop full-library backup. Backups exclude API keys and are not encrypted by default. Progress does not sync automatically. Before updating, save drafts and wait for jobs, export a backup, quit and replace the app at its existing location. Updates are manual; there is no OTA.
 
-## Configure AI generation
-
-**Desktop 0.13.0:** desktop settings now support **Google AI Studio / Vertex AI Express / DeepSeek / OpenAI**. Choose the service that issued your key, enter its API key and model ID, then save. Each service has a separate encrypted key and model; old Gemini settings migrate only to their original service. Suggested models can be edited manually. Test connection makes one small, potentially billable JSON request using the current form without saving it. Android preview.11 supports the same four services with native Keystore protection.
-
-Generation and review send relevant text directly to the selected official provider and may incur API charges. Keys are excluded from backups. Running and queued tasks keep their submitted configuration; explicit retries use the current saved settings, shown beside the action. There is no automatic service/model fallback or automatic paid retry. Custom compatible endpoints are not supported in this first version. See [API configuration, limits, official references and local verification](docs/api-references.md). Automated checks use controlled provider responses. The user verified the DeepSeek pipeline in the local preview; this does not establish other accounts’ availability or general model quality.
-
-The web preview uses browser storage and does not call model APIs or collect new model keys. Browser storage capacity is smaller than native storage; use a Mac, Windows, or Android app for long novels. iPhone and iPad use this web preview. Downloaded/imported text can be read offline; syncing the pool, submitting stories, and generating content need the corresponding network services. See [community-pool usage](docs/community-pool.md).
-
-For local acceptance, run `npm run start:preview`. It opens a clearly marked preview with a separate library in the system application-data directory (`Leaflight Local Preview`), leaving the installed app’s library and credentials untouched. Enter test credentials in that window; normal `npm start` uses the normal profile.
-
-Desktop 0.13.0: Japanese N5–N1 now all request readings for every kanji in previews and chapter titles/prose. Missing readings can trigger one additional, potentially billable request per preview, chapter or comparison. Failed completion keeps the prose and shows a notice; use **Complete readings for this passage** in the reader to repair existing works without regenerating them. Reading coverage is checked, but pronunciation accuracy is not guaranteed. See [annotation scope and tests](docs/api-references.md).
-
-Desktop 0.13.0 uses editorial color blocks, separate structural and action accents, compact reading controls, and an opaque floating Inbox that leaves the reading layout unchanged. All ten theme IDs are preserved. Reading and writing paper show theme gradients, fine grain, and horizontal paper texture; high-contrast mode removes decoration. Mac and Windows 0.13.0 include these changes; the hosted preview shares the visual update. Android 0.3.0-preview.11 includes the paper materials and four-service generation while retaining its mobile layout. [Local verification](docs/api-references.md).
-
-## Build and verify
-
-Use Node.js 22+ and npm:
+## Build, checks and release records
 
 ```sh
 npm ci
@@ -70,6 +125,10 @@ npm run build
 npm start
 ```
 
-Mac packaging runs on macOS: `npm run package:dmg`. Windows packaging: `npm run package:win` (NSIS x64; on macOS, Node must be able to download the Windows Electron binary). Android uses JDK 21, Android SDK platform 36, and build-tools 36.1.0: `JAVA_HOME=/path/to/jdk21 node android-reader/build.cjs`. See the [Android build guide](android-reader/README.md). The GitHub Actions workflow [Installers](.github/workflows/installers.yml) can build the Windows setup when run manually.
+Use Node.js 22+. For an isolated desktop acceptance profile, run `npm run start:preview`; normal `npm start` uses the normal profile. Mac packaging: `npm run package:dmg`; Windows: `npm run package:win`. Android needs JDK 21, SDK platform 36 and build-tools 36.1.0: `JAVA_HOME=/path/to/jdk21 node android-reader/build.cjs`.
 
-The focused regression commands and platform boundaries are documented in [long-book import](docs/long-book-import.md). Release attachments identify the actual source commit, installer hashes, and verification scope. Physical Pad, minimum-system, and clean-machine results are not implied by browser tests or a successful build. No copyrighted novel is included in the test fixtures or installers.
+[Desktop 0.13.0](docs/releases/v0.13.0.md) · [Android preview.11](docs/releases/android-v0.3.0-preview.11.md) · [Capture provenance and reproduction](docs/visual-assets.md)
+
+Automated model checks use controlled responses. Release notes identify actual source commits, hashes and upgrade checks; they do not imply physical-tablet, minimum-OS or clean-machine validation. Documentation-only updates do not rebuild client installers.
+
+License: [MIT](LICENSE).

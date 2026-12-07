@@ -1,0 +1,306 @@
+{
+  "captured": "2026-12-07",
+  "sourceCommit": "3a165c5a8390a6af5bde1c87f94b896b7b1af261",
+  "syntheticData": true,
+  "modelCalls": 0,
+  "captures": [
+    {
+      "file": "docs/assets/current/en/desktop-library.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "library",
+      "version": "0.13.0",
+      "sha256": "fd320c62303b013f48ec452ed2894628058ba832fdd89b48162da83fc89813c5"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-theme-settings.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "full ten-theme selector",
+      "version": "0.13.0",
+      "sha256": "5d0e3e0322adfb4cd75302a31c7398e0252dff6af0c5d1c101c478b179cf8767"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-ai-settings.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "AI service settings",
+      "version": "0.13.0",
+      "sha256": "30875c9d81de683f46e6181e9b62865697dc57d845dca5ada89c941a7bf7427f"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-create.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "story creation and science presets",
+      "version": "0.13.0",
+      "sha256": "b19357f9b0df7d4c0640d20ed13fde0a2f49d119067cf03e844dcececc5021b0"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-reader.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "English reading and paper material",
+      "version": "0.13.0",
+      "sha256": "1b18a70a9053c60b58711832e044ef4cbc31a05c9e8fde34544d5cb6fe997d76"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-japanese.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "Japanese ruby",
+      "version": "0.13.0",
+      "sha256": "39a8978cc485f4c23514615957d2ac843c2fb11c86f25f1607feaa815aa86650"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-inbox.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "synthetic task history",
+      "version": "0.13.0",
+      "sha256": "06daa547f3ef2097af417e52bc9fe8a66d951b7f80266473f6bf71e809cbf392"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-science.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "curated science notebook",
+      "version": "0.13.0",
+      "sha256": "ff7e60e05831c6f38859b94b5c1606dea2ffb8045bc6cb3db5ccbdd8f3ac44c6"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-writing.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "synthetic draft and localized review",
+      "version": "0.13.0",
+      "sha256": "a8847f999e4adcec3d3ad8c8a06805ee9ff5acfc3ad8e5e8dd724fd578abded5"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-night.webp",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "dark library",
+      "version": "0.13.0",
+      "sha256": "6b532b589a1dcaa722dd50a3db0ca55a39f7571bfc41c0204b751235a3facfc9"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-library.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "library",
+      "version": "0.13.0",
+      "sha256": "663cc3db353f30b42e39ebd31a34f32c4057ca086fc5e3b241b074504e0705b3"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-theme-settings.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "full ten-theme selector",
+      "version": "0.13.0",
+      "sha256": "b27368d172c8665af85ab9ff804aef5eb11c37fb1529223c8a514ba82a665b46"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-ai-settings.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "AI service settings",
+      "version": "0.13.0",
+      "sha256": "2dedfc6230a1411a5cf706528a97a1cf6a98e751925acf38c63b7b79238353d7"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-create.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "story creation and science presets",
+      "version": "0.13.0",
+      "sha256": "a8c53124bbbe198cfdcaf5fb1d1044c74bac263b018970dd959cff32f09ab5cf"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-reader.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "English reading and paper material",
+      "version": "0.13.0",
+      "sha256": "d9f5f8dab8bd29b904b6a483c54a696dd4c870b21c2c879ae99ced704b93cf1e"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-japanese.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "Japanese ruby",
+      "version": "0.13.0",
+      "sha256": "8558f3dded75bbd1cd2d94f8b85eaee46fa318dffdb0c419e9e0eaaf61d58f35"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-inbox.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "synthetic task history",
+      "version": "0.13.0",
+      "sha256": "c6bdf4779ffa4b473ed589f4133c9200855747d2ba3c1bc9b8010c2397cc0948"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-science.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "curated science notebook",
+      "version": "0.13.0",
+      "sha256": "42b5fe1a4d99643a0c0436d74b12efc8070f86514a5c343251ff36b5b69cef30"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-writing.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "synthetic draft and localized review",
+      "version": "0.13.0",
+      "sha256": "df437b9eaa3bf9103399a061b4e866b55e37761bade6100459cd9e2b6e68f2eb"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-night.webp",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "dark library",
+      "version": "0.13.0",
+      "sha256": "1e25c3087dd8350fe620a6f99265394af5b032c0df539e60f4dc7171440b3ce5"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-library.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "library",
+      "version": "0.13.0",
+      "sha256": "3613ccb8bee79c30adb87577404c0cb9246ca1ac6ecbba59dfa71a6c61d604e9"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-theme-settings.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "full ten-theme selector",
+      "version": "0.13.0",
+      "sha256": "14401caac3f9fdac8e27ff475df48cb2e60ac54953485706bee23ec14d0b26d7"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-ai-settings.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "AI service settings",
+      "version": "0.13.0",
+      "sha256": "ac67245a7de3064ae930de0af6623d8cfb99c9dc5b1a854e2a6d82986fdcfbd7"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-create.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "story creation and science presets",
+      "version": "0.13.0",
+      "sha256": "8ec4fc4af45fb0e7e2b91e408b950b1b60e2dcef27a031b936a2bdd237c4c458"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-reader.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "English reading and paper material",
+      "version": "0.13.0",
+      "sha256": "e2bb1875135c0a3a008e835ffce474b85af5d7388b96e11ede6aaf5ddf643834"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-japanese.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "Japanese ruby",
+      "version": "0.13.0",
+      "sha256": "8029fd6a5d2795d107f5bf74fd445e706fd9e5ede355ce7cbae96f6ce157fda5"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-inbox.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "synthetic task history",
+      "version": "0.13.0",
+      "sha256": "110097ac9b2ce17140139b3ca7d42e6537b5ee3b3fb1f5d07868a7cec0fef47c"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-science.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "curated science notebook",
+      "version": "0.13.0",
+      "sha256": "5d1ab213fb3aa7a15e24575ac8b21601d80054c24b6bb60b2ecef8377acfbd0e"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-writing.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "synthetic draft and localized review",
+      "version": "0.13.0",
+      "sha256": "6eef628d4b69afbcbc0eb980be2f4aaa4a1585af83b7b3be3e06026deaeb93a4"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-night.webp",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "dark library",
+      "version": "0.13.0",
+      "sha256": "93d11f22ee19ff8070fc68ef1f20aca5a0c115269dd7fcae306d27390692e363"
+    },
+    {
+      "file": "docs/assets/current/en/desktop-tour.gif",
+      "platform": "desktop",
+      "uiLanguage": "en",
+      "kind": "GIF actual UI navigation and page-turn frames",
+      "sha256": "78d2e756a88792cc57f27a3453bc49ffe79dd972cbf3045c3fb6cb7cfd66dbee"
+    },
+    {
+      "file": "docs/assets/current/ja/desktop-tour.gif",
+      "platform": "desktop",
+      "uiLanguage": "ja",
+      "kind": "GIF actual UI navigation and page-turn frames",
+      "sha256": "3c5bc8fb80a200de7e6feb839f789524b469c7fd1eee822e1c227f9bc6473582"
+    },
+    {
+      "file": "docs/assets/current/zh/desktop-tour.gif",
+      "platform": "desktop",
+      "uiLanguage": "zh",
+      "kind": "GIF actual UI navigation and page-turn frames",
+      "sha256": "3f0805c1da6520ba544c2763e73a70d4c4e1da009be146922d73be3c093b8bb6"
+    }
+  ],
+  "artifact": {
+    "version": "0.13.0",
+    "platform": "macOS arm64",
+    "appAsarSha256": "c324b40d92f667dd7f3b37d8c406fc6cb95e7a4423a9da3233793e73fe3243bb",
+    "sourceCommit": "df9de15662bda12863b95e5a18c5f2466d95787c"
+  },
+  "delivery": "Actual screenshots at CSS-scale resolution, encoded as lossless WebP; GIFs encode compositor frames."
+}

@@ -2,6 +2,12 @@
 
 当前版本 **0.3.0-preview.11**（versionCode 16）。安卓端的阅读、连载创作与共享书池仍是独立客户端，使用独立的应用标识、用户数据、构建目录和签名。安卓版和 Mac 的数据及构建相互独立。全屏阅读隐藏阅读页眉、底栏，以及系统状态栏和导航栏；进入后正文上不常驻按钮。
 
+当前界面素材按应用显示语言分别提供：[中文操作指南](../docs/user-guide.zh-CN.md) · [English guide](../docs/user-guide.en.md) · [日本語ガイド](../docs/user-guide.ja.md)。
+
+![中文 Android 界面与真实翻页动图](../docs/assets/current/zh/android-tour.gif)
+
+以上为公开 preview.11 APK 的专用模拟器实拍，采用中文界面与合成作品。三语素材的来源与复拍见 [视觉素材说明](../docs/visual-assets.md)。
+
 ## 多模型设置与日语注音
 
 「生成故事 → AI 设置」支持 Google AI Studio、Vertex AI Express、DeepSeek 与 OpenAI 官方 API。各服务分别保存模型和 Android Keystore 加密的密钥；模型可手工填写。切换表单只改变未保存输入，保存后才用于新任务。留空保留当前服务原有密钥，移除只影响当前服务。旧版 Gemini 密钥和模型迁移到原来的来源，不复制给其他服务。密钥不进入任务记录、阅读备份或分享包。
