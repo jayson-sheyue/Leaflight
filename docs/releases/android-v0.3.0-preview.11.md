@@ -15,6 +15,17 @@ Desktop writing/review/difficulty-calibration modules remain outside Android sco
 
 ## Verification and limits
 
-The user accepted the local multi-provider/furigana and material builds. Before packaging, Android's 18 unit checks, native Java gateway tests, TypeScript/Vite, browser reading/import/sharing/AI/series checks and actual isolated Android 16 ARM64 WebView tests passed. Release-numbered artifact checks and SHA-256 are recorded below after building from the pushed source commit.
+The user accepted the local multi-provider/furigana and material builds. Android's 18 unit checks, 96 desktop unit regressions, native Java gateway tests and TypeScript/Vite passed. All seven Android browser scripts passed against the release build. The final release-numbered APK passed isolated Android 16 ARM64 WebView material, AI, gateway and series workflows, including preview.10 and local.2 upgrades, Keystore migration/isolation, same-signature reinstall, Japanese generation/automatic/manual reading completion, cancellation/retry/restart and preserved books/bookmarks/progress. Ten painted paper surfaces have minimum prose contrast 8.955:1; visible browser UI text/fields meet 4.5:1. Signature, package identity and web-payload checks passed.
 
 Tests use synthetic credentials/content and controlled model responses; they do not establish real-account availability or general model quality. No personal key or paid model request is used by automated QA. Physical tablets, vendor-specific WebViews and the minimum Android 10 device remain unverified. No app store distribution or OTA is implied.
+
+
+## Accepted artifact
+
+Source commit: `4da1c6895b6aa29da9ff31de8c8777ff9e5421d2` (already on `origin/main`). [Client checks](https://github.com/jayson-sheyue/Leaflight/actions/runs/47730446654) passed for this source. Later checksum/documentation commits do not change the binary or its tag.
+
+| File | SHA-256 |
+| --- | --- |
+| `Leaflight-Reader-0.3.0-preview.11-debug.apk` | `3f1f526e43e3fd31f87587417d91a78f479adb3582e3d910e92960abad5d4f6b` |
+
+Certificate SHA-256: `f33e269d9dfbd1b017bd56d4088fb2d56bd9e3657db81a329008b7f73fb96224`, matching preview.10 and the accepted local builds. Detailed build identity and verification scope are included in `build-manifest-android.json`; `SHA256SUMS-android.txt` accompanies the APK.
