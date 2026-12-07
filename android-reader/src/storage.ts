@@ -132,6 +132,12 @@ export class Library{
  async get(id:string){return await request(this.db.transaction('books').objectStore('books').get(id)) as Book|undefined;}
  async saveReading(book:Book){const tx=this.db.transaction('books','readwrite'),completion=done(tx),store=tx.objectStore('books'),latest=await request(store.get(book.id)) as Book|undefined;if(latest)store.put({...latest,progress:book.progress,bookmarks:book.bookmarks});await completion;}
  async archiveChapter(id:string,expected:number,c:Chapter&{memory:string},jobs:unknown){const tx=this.db.transaction(['books','meta'],'readwrite'),completion=done(tx),store=tx.objectStore('books');const book=await request(store.get(id)) as Book|undefined;if(!book?.series||book.chapters.length!==expected||expected>=book.series.totalChapters){tx.abort();await completion;throw Error('chapter-conflict');}const {memory,...chapter}=c;book.chapters.push(chapter);book.series.memory=memory;book.updatedAt=new Date().toISOString();store.put(validateBook(book));tx.objectStore('meta').put(jobs,'generation-jobs');await completion;return book;}
+ async repairReadings(id:string,expected:Chapter,readings:NonNullable<Chapter['readings']>,jobs:unknown){
+  const tx=this.db.transaction(['books','meta'],'readwrite'),completion=done(tx),store=tx.objectStore('books');
+  const b=await request(store.get(id)) as Book|undefined,c=b?.chapters.find(c=>c.id===expected.id);
+  if(!b||!c||c.title!==expected.title||c.text!==expected.text){tx.abort();await completion;throw Error('章节已变化，请重新选择。');}
+  c.readings=readings;b.updatedAt=new Date().toISOString();store.put(validateBook(b));tx.objectStore('meta').put(jobs,'generation-jobs');await completion;
+ }
  async put(book:Book){const tx=this.db.transaction('books','readwrite'),completion=done(tx);tx.objectStore('books').put(book);await completion;}
  async remove(id:string){const tx=this.db.transaction('books','readwrite'),completion=done(tx);tx.objectStore('books').delete(id);await completion;}
  async import(text:string){const parsed=parseImport(text);const tx=this.db.transaction(['books','meta'],'readwrite'),completion=done(tx),store=tx.objectStore('books');

@@ -41,7 +41,7 @@ import android.content.ClipboardManager;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Local reader shell. Gemini requests use a fixed HTTPS endpoint in native code. */
+/** Local reader shell. AI requests use fixed official HTTPS endpoints in native code. */
 public final class MainActivity extends Activity {
     private static final String ORIGIN = "https://appassets.androidplatform.net";
     private static final int OPEN_FILE = 301, SAVE_FILE = 302;
@@ -175,43 +175,79 @@ public final class MainActivity extends Activity {
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build());
             return generator.generateKey();
         }
-        @JavascriptInterface public synchronized boolean saveKey(String value) {
-            return saveGeminiSettings(value, getGeminiProvider());
-        }
-        @JavascriptInterface public synchronized String getGeminiProvider() {
-            return GeminiGateway.provider(getSharedPreferences("gemini", MODE_PRIVATE).getString("provider", "gemini"));
-        }
-        @JavascriptInterface public synchronized boolean saveGeminiSettings(String value, String source) {
+        private android.content.SharedPreferences aiPrefs() { return getSharedPreferences("gemini", MODE_PRIVATE); }
+        @JavascriptInterface public synchronized boolean migrateAISettings(String legacyModel) {
+            android.content.SharedPreferences p = aiPrefs();
+            if (p.getInt("version", 0) == 2) return true;
             try {
-                String provider = GeminiGateway.provider(source);
-                android.content.SharedPreferences.Editor edit = getSharedPreferences("gemini", MODE_PRIVATE).edit();
-                if (value == null || value.trim().isEmpty()) return edit.putString("provider", provider).commit();
-                GeminiGateway config = new GeminiGateway(value, provider);
-                Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.ENCRYPT_MODE, key(true));
-                String iv = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP);
-                String encrypted = Base64.encodeToString(cipher.doFinal(config.apiKey.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP);
-                return edit.putString("provider", provider).putString("iv", iv).putString("key", encrypted).commit();
+                String source = GeminiGateway.provider(p.getString("provider", "gemini"));
+                String id = legacyModel == null || legacyModel.isEmpty() ? GeminiGateway.defaultModel(source) : GeminiGateway.model(legacyModel);
+                android.content.SharedPreferences.Editor edit = p.edit().putInt("version", 2).putString(source + ".model", id);
+                if (p.contains("key")) edit.putString(source + ".key", p.getString("key", "")).putString(source + ".iv", p.getString("iv", ""));
+                return edit.remove("key").remove("iv").commit();
             } catch (Exception ignored) { return false; }
         }
-        @JavascriptInterface public synchronized boolean hasKey() { return readKey() != null; }
-        @JavascriptInterface public synchronized void removeKey() {
-            getSharedPreferences("gemini", MODE_PRIVATE).edit().remove("iv").remove("key").commit();
-            try { KeyStore store = KeyStore.getInstance("AndroidKeyStore"); store.load(null); store.deleteEntry("leaflight-gemini"); } catch (Exception ignored) { }
-        }
-        private synchronized String readKey() {
+        @JavascriptInterface public synchronized String getAISettings() {
             try {
-                android.content.SharedPreferences p = getSharedPreferences("gemini", MODE_PRIVATE);
-                SecretKey secret = key(false); if (secret == null || !p.contains("iv") || !p.contains("key")) return null;
+                if (!migrateAISettings("")) return "{}";
+                JSONObject profiles = new JSONObject();
+                for (String source : new String[]{"gemini", "vertex-express", "deepseek", "openai"}) {
+                    profiles.put(source, new JSONObject().put("model", aiPrefs().getString(source + ".model", GeminiGateway.defaultModel(source))).put("hasKey", aiPrefs().contains(source + ".key")));
+                }
+                return new JSONObject().put("provider", getGeminiProvider()).put("profiles", profiles).toString();
+            } catch (Exception ignored) { return "{}"; }
+        }
+        @JavascriptInterface public synchronized boolean saveAISettings(String json) {
+            try {
+                if (!migrateAISettings("")) return false;
+                JSONObject input = new JSONObject(json);
+                String source = GeminiGateway.provider(input.getString("provider"));
+                String model = GeminiGateway.model(input.getString("model"));
+                String value = input.optString("apiKey", "").trim();
+                android.content.SharedPreferences.Editor edit = aiPrefs().edit().putString("provider", source).putString(source + ".model", model);
+                if (input.optBoolean("clearKey", false)) edit.remove(source + ".iv").remove(source + ".key");
+                else if (!value.isEmpty()) {
+                    GeminiGateway config = new GeminiGateway(value, source, model);
+                    Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.ENCRYPT_MODE, key(true));
+                    edit.putString(source + ".iv", Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP));
+                    edit.putString(source + ".key", Base64.encodeToString(cipher.doFinal(config.apiKey.getBytes(StandardCharsets.UTF_8)), Base64.NO_WRAP));
+                }
+                return edit.commit();
+            } catch (Exception ignored) { return false; }
+        }
+        @JavascriptInterface public synchronized boolean saveKey(String value) { return saveGeminiSettings(value, getGeminiProvider()); }
+        @JavascriptInterface public synchronized String getGeminiProvider() { return GeminiGateway.provider(aiPrefs().getString("provider", "gemini")); }
+        @JavascriptInterface public synchronized boolean saveGeminiSettings(String value, String source) {
+            try { return saveAISettings(new JSONObject().put("provider", source).put("model", aiPrefs().getString(source + ".model", GeminiGateway.defaultModel(source))).put("apiKey", value == null ? "" : value).toString()); }
+            catch (Exception ignored) { return false; }
+        }
+        @JavascriptInterface public synchronized boolean hasKey() { migrateAISettings(""); return aiPrefs().contains(getGeminiProvider() + ".key"); }
+        @JavascriptInterface public synchronized void removeKey() {
+            migrateAISettings(""); String source = getGeminiProvider();
+            aiPrefs().edit().remove(source + ".iv").remove(source + ".key").commit();
+        }
+        private synchronized String readKey(String source) {
+            try {
+                android.content.SharedPreferences p = aiPrefs(); SecretKey secret = key(false);
+                if (secret == null || !p.contains(source + ".iv") || !p.contains(source + ".key")) return null;
                 Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-                cipher.init(Cipher.DECRYPT_MODE, secret, new GCMParameterSpec(128, Base64.decode(p.getString("iv", ""), Base64.NO_WRAP)));
-                return new String(cipher.doFinal(Base64.decode(p.getString("key", ""), Base64.NO_WRAP)), StandardCharsets.UTF_8);
+                cipher.init(Cipher.DECRYPT_MODE, secret, new GCMParameterSpec(128, Base64.decode(p.getString(source + ".iv", ""), Base64.NO_WRAP)));
+                return new String(cipher.doFinal(Base64.decode(p.getString(source + ".key", ""), Base64.NO_WRAP)), StandardCharsets.UTF_8);
             } catch (Exception ignored) { return null; }
         }
+        @JavascriptInterface public synchronized boolean beginAIRequest(String id, String json) {
+            if (id == null || !id.matches("[a-zA-Z0-9-]{1,80}") || destroyed || generationSessions.containsKey(id)) return false;
+            try {
+                if (!migrateAISettings("")) return false;
+                JSONObject input = new JSONObject(json); String source = GeminiGateway.provider(input.getString("provider"));
+                String value = input.optString("apiKey", "").trim();
+                String secret = value.isEmpty() ? readKey(source) : value;
+                generationSessions.put(id, new GeminiGateway(secret, source, input.getString("model"))); return true;
+            } catch (Exception ignored) { return false; }
+        }
         @JavascriptInterface public synchronized boolean beginGeneration(String id) {
-            if (id == null || !id.matches("[a-zA-Z0-9-]{1,80}") || destroyed) return false;
-            String secret = readKey(); if (secret == null) return false;
-            try { generationSessions.put(id, new GeminiGateway(secret, getGeminiProvider())); return true; }
-            catch (IllegalArgumentException ignored) { return false; }
+            try { return beginAIRequest(id, new JSONObject().put("provider", getGeminiProvider()).put("model", aiPrefs().getString(getGeminiProvider() + ".model", GeminiGateway.defaultModel(getGeminiProvider()))).toString()); }
+            catch (Exception ignored) { return false; }
         }
         @JavascriptInterface public void endGeneration(String id) { if (id != null) generationSessions.remove(id); }
         @JavascriptInterface public void cancelGeneration(String id) {
@@ -235,8 +271,10 @@ public final class MainActivity extends Activity {
                     if (destroyed || cancelledRequests.contains(id) || !generationSessions.containsKey(session)) return;
                     connection.setInstanceFollowRedirects(false); connection.setConnectTimeout(20000); connection.setReadTimeout(120000);
                     connection.setRequestMethod("POST"); connection.setDoOutput(true); connection.setUseCaches(false);
-                    connection.setRequestProperty("Content-Type", "application/json"); connection.setRequestProperty("x-goog-api-key", config.apiKey);
-                    try (OutputStream out = connection.getOutputStream()) { out.write(body.getBytes(StandardCharsets.UTF_8)); }
+                    connection.setRequestProperty("Content-Type", "application/json");
+                    connection.setRequestProperty(config.google() ? "x-goog-api-key" : "Authorization", config.google() ? config.apiKey : "Bearer " + config.apiKey);
+                    String payload = config.google() ? body : new JSONObject(body).put("model", config.model == null ? model : config.model).toString();
+                    try (OutputStream out = connection.getOutputStream()) { out.write(payload.getBytes(StandardCharsets.UTF_8)); }
                     int status = connection.getResponseCode();
                     if (status != 200) { generationResult(id, "http-" + status, ""); return; }
                     ByteArrayOutputStream bytes = new ByteArrayOutputStream();

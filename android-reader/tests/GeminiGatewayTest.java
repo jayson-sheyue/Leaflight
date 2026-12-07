@@ -26,6 +26,16 @@ public final class GeminiGatewayTest {
         GeminiGateway session = new GeminiGateway("old-key", "vertex-express");
         new GeminiGateway("new-key", "gemini");
         check(session.provider.equals("vertex-express") && session.apiKey.equals("old-key"));
+        for (String source : new String[]{"deepseek", "openai"}) {
+            GeminiGateway g = new GeminiGateway("test-key-placeholder", source, "snapshot-model");
+            check(!g.google());
+            check(g.model.equals("snapshot-model"));
+            check(g.endpoint("changed-model").equals(source.equals("deepseek") ? "https://api.deepseek.com/chat/completions" : "https://api.openai.com/v1/chat/completions"));
+            check(!g.endpoint("test").contains(g.apiKey));
+        }
+        GeminiGateway google = new GeminiGateway("test-key-placeholder", "gemini", "first-model");
+        check(google.google() && google.endpoint("later-model").contains("first-model:generateContent"));
+        rejects(() -> new GeminiGateway("test-key-placeholder", "openai", "../bad"));
         System.out.println("PASS: native gateway key formats, explicit routing, immutable session, normalized model and validation.");
     }
 }

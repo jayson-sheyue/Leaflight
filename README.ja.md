@@ -1,10 +1,12 @@
 [English](README.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
+**Android 0.3.0-preview.11:** 4サービスの公式AI接続、個別の暗号化キーとモデル、未保存の接続テスト、N5–N1の自動／手動ふりがな補完、紙目・グラデーション・テーマ配色を追加しました。[リリース範囲と検証](docs/releases/android-v0.3.0-preview.11.md)。デスクトップは0.13.0のままです。
+
 # Leaflight
 
 英語・日本語の小説をオフラインで読むためのリーダー、AI物語生成、作文練習ツールです。
 
-[Mac v0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android 0.3.0-preview.10](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10) · [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)
+[Mac v0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android 0.3.0-preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)
 
 ## 主な機能
 
@@ -21,7 +23,7 @@
 
 **Windows:** [v0.13.0 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)の`Leaflight-0.13.0-win-x64-setup.exe`を使います。未署名の64-bit NSISインストーラーで、Windowsが起動を止めることがあります。システム保護を無効にしないでください。フォルダを選べます。作品は`%APPDATA%\novel-reading`に保存されます。作文と全画面はMac版と同じです。GitHub Actionsでビルドし、Windows上での起動確認はしていません。[Windowsの手順](docs/windows-installation.md)。
 
-**Android:** [Androidプレビュー](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10)の`Leaflight-Reader-0.3.0-preview.10-debug.apk`を使用します。最低Android 10（API 29）、target 36のデバッグ署名プレビューです。既存アプリに上書きインストールし、先にアンインストールしないでください。全画面読書では見出し、ページ操作、ステータスバー、ナビゲーションバーを隠し、本文の上にボタンを常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。戻る操作は先に全画面を終了します。[Androidの説明](android-reader/README.md)を参照してください。読書・物語生成・共有書庫に対応し、Mac/Windowsの作文評価や難易度調整テストは含みません。
+**Android:** [Androidプレビュー](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11)の`Leaflight-Reader-0.3.0-preview.11-debug.apk`を使用します。最低Android 10（API 29）、target 36のデバッグ署名プレビューです。既存アプリに上書きインストールし、先にアンインストールしないでください。全画面読書では見出し、ページ操作、ステータスバー、ナビゲーションバーを隠し、本文の上にボタンを常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。戻る操作は先に全画面を終了します。[Androidの説明](android-reader/README.md)を参照してください。読書・物語生成・共有書庫に対応し、Mac/Windowsの作文評価や難易度調整テストは含みません。
 
 **iPhone / iPad:** [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)を開きます。iOSインストーラーはありません。全画面は横向きでも縦向きでもサイドバーと見出しを隠し、ボタンを常時置きません。ページをタップすると右上に「メッセージ」と「終了」がしばらく出ます。読書データはブラウザーに保存され、容量はMac、Windows、Androidより小さくなります。
 
@@ -46,7 +48,7 @@ MacとWindowsの全体バックアップは小説・作文・評価・しおり�
 
 ## AIの設定
 
-**デスクトップ 0.13.0：** デスクトップ設定で **Google AI Studio / Vertex AI Express / DeepSeek / OpenAI** を選べます。キーの発行元を選択し、APIキーとモデルIDを入力して保存してください。サービスごとにキーを暗号化して保存し、モデルIDも保持します。既存のGemini設定は元のサービスだけに移行します。モデルIDは手動変更可能です。「接続テスト」は現在の入力で小さなJSON生成を1回行い、少額の料金が発生する場合がありますが、設定は保存しません。Androidは引き続きGeminiのみです。
+**デスクトップ 0.13.0：** デスクトップ設定で **Google AI Studio / Vertex AI Express / DeepSeek / OpenAI** を選べます。キーの発行元を選択し、APIキーとモデルIDを入力して保存してください。サービスごとにキーを暗号化して保存し、モデルIDも保持します。既存のGemini設定は元のサービスだけに移行します。モデルIDは手動変更可能です。「接続テスト」は現在の入力で小さなJSON生成を1回行い、少額の料金が発生する場合がありますが、設定は保存しません。Android preview.11も同じ4サービスに対応し、Android Keystoreで保護します。
 
 生成と評価では関連する本文を選択中の公式サービスに送り、API料金が発生する場合があります。キーはバックアップに含めません。送信済み・待機中のタスクは送信時の設定を保持し、手動再試行には操作の横に表示される現在の保存設定を使います。サービスやモデルの自動切り替え、自動の有料再試行は行いません。初版では独自の互換URLに対応しません。[API設定・制限・公式資料・ローカル検証](docs/api-references.md)。自動テストは模擬応答を使用し、利用者はローカル版でDeepSeekの動作を確認しました。他のアカウントの利用可否や文章品質を保証するものではありません。
 
@@ -56,7 +58,7 @@ Webプレビューはブラウザー保存を使い、モデルAPIを呼び出�
 
 デスクトップ0.13.0ではN5〜N1の全レベルで、試読・章題・本文の全漢字に読みを要求します。不足時は試読・各章・難度比較ごとに最大1回の補完リクエストを追加し、料金が増える場合があります。失敗しても本文を保持して通知し、リーダーの「この章・試読の読みを補完」から既存作品の読みだけを修補できます。読みの網羅性を検証しますが、発音の正確さは保証しません。[範囲と検証](docs/api-references.md)。
 
-デスクトップ0.13.0のUIは編集誌風の色面、構造色と操作色、コンパクトな読書操作、本文幅を変えない不透明のメッセージドロワーを採用しています。10テーマのIDを維持し、読書・執筆の紙面にテーマのグラデーションと細かな粒子・横方向の紙目を表示します。高コントラスト設定では装飾を省きます。Mac／Windows 0.13.0とWebプレビューに反映します。Android 0.3.0-preview.10は共有配色を更新し、生成は引き続きGeminiのみです。[ローカル検証](docs/api-references.md)。
+デスクトップ0.13.0のUIは編集誌風の色面、構造色と操作色、コンパクトな読書操作、本文幅を変えない不透明のメッセージドロワーを採用しています。10テーマのIDを維持し、読書・執筆の紙面にテーマのグラデーションと細かな粒子・横方向の紙目を表示します。高コントラスト設定では装飾を省きます。Mac／Windows 0.13.0とWebプレビューに反映します。Android 0.3.0-preview.11は紙面材質と4サービスの生成に対応し、モバイルの配置を維持します。[ローカル検証](docs/api-references.md)。
 
 ## ビルドと検証
 

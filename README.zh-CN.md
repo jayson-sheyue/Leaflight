@@ -1,5 +1,7 @@
 [English](README.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
+**Android 0.3.0-preview.11**：支持四个官方 AI 来源、独立加密密钥和模型、未保存配置测试、N5–N1 自动／手动注音补全，以及桌面式纸纹、渐变和主题撞色。详见[版本与验证说明](docs/releases/android-v0.3.0-preview.11.md)。桌面版保持 0.13.0。
+
 <div align="center">
 
 # 🍃 Leaflight
@@ -11,7 +13,7 @@
 [![Web Preview](https://img.shields.io/badge/Web%20Preview-GitHub%20Pages%20%E5%85%8D%E5%AE%89%E8%A3%85%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-b5651d?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jayson-sheyue.github.io/Leaflight/)
 [![Release](https://img.shields.io/badge/Release-v0.13.0-2d5a46?style=for-the-badge)](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)
 [![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon%20(arm64)-1d1d1f?style=for-the-badge&logo=apple)](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0)
-[![Android](https://img.shields.io/badge/Android-0.3.0--preview.10-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10)
+[![Android](https://img.shields.io/badge/Android-0.3.0--preview.11-3ddc84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11)
 [![Storage](https://img.shields.io/badge/Local--First-SQLite%20%2B%20Keychain-0f4c5c?style=for-the-badge)](#5-本地优先共享书池免-key-读与分享与非阻塞后台消息盒子)
 [![Languages](https://img.shields.io/badge/Bilingual-English%20CEFR%20A2--C1%20%7C%20Japanese%20JLPT%20N5--N1-8c4a27?style=for-the-badge)](#1-英日双语分级故事工坊-cefr-a2c1--jlpt-n5n1)
 
@@ -214,17 +216,17 @@ Leaflight 独创了 **Science × Fantasy（科学 × 奇幻/科幻/悬疑）** �
   5. **《The Clockmaker's Postcard》**（英语 `CEFR A2` · 悬疑 · 2 章完结）
   6. **《Signal at Low Tide》**（英语 `CEFR B2` · 科幻 · 2 章完结）
 - **网页预览版支持功能**：完整的书架与阅读器（字号、行距、分页/滚动、放大阅读区、书签、读后难度体感反馈、单章启发式难度分析）、10 套材质主题与 8 种翻页动效、中/日/英三语界面、从 GitHub 实时同步公共书池并加入书架、浏览 24 个科学单元/48 个科学×奇幻预设与 184 道写作题库（阅读进度与草稿保存在当前浏览器 `localStorage`）。
-- **与原生客户端的区别**：在线网页预览版为纯静态零后端部署（不含服务端 API 中转）；如需使用 **本地存储 + 系统凭据加密**、**BYOK 自定义 Gemini API Key 后台连载生成**、**四维 AI 写作批改** 或 **本地 TXT/EPUB 导入导出**，请使用 macOS / Windows 桌面端或 Android 阅读器。写作批改只在桌面端。iPhone / iPad 请使用上方网页预览。
+- **与原生客户端的区别**：在线网页预览版为纯静态零后端部署（不含服务端 API 中转）；如需使用 **本地存储 + 系统凭据加密**、**BYOK 自带 AI Key 后台连载生成**、**四维 AI 写作批改** 或 **本地 TXT/EPUB 导入导出**，请使用 macOS / Windows 桌面端或 Android 阅读器。写作批改只在桌面端。iPhone / iPad 请使用上方网页预览。
 
 ### 当前版本
 
-Mac／Windows 0.13.0 新增 DeepSeek／OpenAI 官方 API、日语按需全量注音补全，以及新主题、消息抽屉和纸面纹理；同时保留分页模式下长按拖动／鼠标左键拖动选取复制字符串与右键复制菜单，保留触控板双指横滑、触屏左右滑动与方向键翻页，并沿用 ad-hoc 签名（尚未获得 Apple 公证）。同一 Release 还附有未签名的 Windows x64 安装包。这两个安装包放大后都不常驻按钮；横屏和竖屏都只在轻点页面后，于右上角短暂显示「消息」和「退出」。网页预览同样如此。Android Reader 是 0.3.0-preview.10，同步区分触屏长按选取文字与左右轻滑翻页，阅读页可以进入全屏：隐藏页眉、底栏、状态栏和导航栏，正文上不常驻按钮。轻点页面后，右上角会短暂出现「消息」和「退出」。网页预览在横屏和竖屏也使用同样的短暂文字，不再放常驻按钮。不再提供 iOS 安装包。各端都支持 AI Studio／Vertex Express 密钥来源选择。更新都是手动替换。详见 [v0.13.0 说明](docs/releases/v0.13.0.md)、[Android 0.3.0-preview.10 说明](docs/releases/android-v0.3.0-preview.10.md) 与 [共享书池指南](docs/community-pool.md)。
+Mac／Windows 0.13.0 新增 DeepSeek／OpenAI 官方 API、日语按需全量注音补全，以及新主题、消息抽屉和纸面纹理；同时保留分页模式下长按拖动／鼠标左键拖动选取复制字符串与右键复制菜单，保留触控板双指横滑、触屏左右滑动与方向键翻页，并沿用 ad-hoc 签名（尚未获得 Apple 公证）。同一 Release 还附有未签名的 Windows x64 安装包。这两个安装包放大后都不常驻按钮；横屏和竖屏都只在轻点页面后，于右上角短暂显示「消息」和「退出」。网页预览同样如此。Android Reader 是 0.3.0-preview.11，同步区分触屏长按选取文字与左右轻滑翻页，阅读页可以进入全屏：隐藏页眉、底栏、状态栏和导航栏，正文上不常驻按钮。轻点页面后，右上角会短暂出现「消息」和「退出」。网页预览在横屏和竖屏也使用同样的短暂文字，不再放常驻按钮。不再提供 iOS 安装包。各端都支持 AI Studio／Vertex Express 密钥来源选择。更新都是手动替换。详见 [v0.13.0 说明](docs/releases/v0.13.0.md)、[Android 0.3.0-preview.11 说明](docs/releases/android-v0.3.0-preview.11.md) 与 [共享书池指南](docs/community-pool.md)。
 
 已用 24 章、约 20 万字符的合成作品完成真实 GitHub ZIP 投稿、自动收录反馈及 Android 最终 APK 全文借阅验收；测试条目已清理。[公开验收记录](https://github.com/jayson-sheyue/Leaflight/issues/2)。
 
 ### Android Pad 阅读预览
 
-独立的 **Leaflight Reader 0.3.0-preview.10** 安卓项目支持导入 Mac JSON 离线阅读，提供主题、字体、翻页、书签与进度，并同步支持「共享书池」免 Key 借阅、目录同步、按需下载与 ZIP / 单书 JSON 分享。阅读中可点「全屏阅读」：正文铺满屏幕，系统状态栏和导航栏一并隐藏，页面上不放常驻按钮。轻点正文，右上角短暂出现「消息」和「退出」；系统返回键会先退出全屏。可导入 UTF-8 TXT、未加密 EPUB、单书分享 JSON 或全库备份；也可配置自己的 Gemini Key，生成英日独立短篇或先试读后创建章节连载；支持下一章、连续多章、逐章保存、停止及手动补齐剩余章节，状态在消息盒子中查看。试读的「修改要求，重新试读」会修改原始创作要求并生成新试读与大纲。两端进度暂不自动同步；安卓版暂不包含写作、评审与选级对照等既有模块。Mac 与 Android 的构建和数据独立。[安装、构建与限制说明](android-reader/README.md)。 [下载 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10)。
+独立的 **Leaflight Reader 0.3.0-preview.11** 安卓项目支持导入 Mac JSON 离线阅读，提供主题、字体、翻页、书签与进度，并同步支持「共享书池」免 Key 借阅、目录同步、按需下载与 ZIP / 单书 JSON 分享。阅读中可点「全屏阅读」：正文铺满屏幕，系统状态栏和导航栏一并隐藏，页面上不放常驻按钮。轻点正文，右上角短暂出现「消息」和「退出」；系统返回键会先退出全屏。可导入 UTF-8 TXT、未加密 EPUB、单书分享 JSON 或全库备份；也可选择 Gemini／Vertex Express／DeepSeek／OpenAI 并配置自己的 Key，生成英日独立短篇或先试读后创建章节连载；支持下一章、连续多章、逐章保存、停止及手动补齐剩余章节，状态在消息盒子中查看。试读的「修改要求，重新试读」会修改原始创作要求并生成新试读与大纲。两端进度暂不自动同步；安卓版暂不包含写作、评审与选级对照等既有模块。Mac 与 Android 的构建和数据独立。[安装、构建与限制说明](android-reader/README.md)。 [下载 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11)。
 
 ### 方式一：直接安装 macOS 桌面端（推荐）
 
@@ -355,7 +357,7 @@ Leaflight/
 
 ## 📋 版本演进摘要（Changelog）
 
-- **`v0.13.0`（当前 Mac / Windows 版本）**：新增 DeepSeek／OpenAI 官方 API、独立加密配置、日语按需注音补全；升级十主题色板、按钮层级、消息抽屉、阅读和写作纸纹。Android 0.3.0-preview.10 同步共享色板。[说明](docs/releases/v0.13.0.md)。
+- **`v0.13.0`（当前 Mac / Windows 版本）**：新增 DeepSeek／OpenAI 官方 API、独立加密配置、日语按需注音补全；升级十主题色板、按钮层级、消息抽屉、阅读和写作纸纹。当时的 Android 0.3.0-preview.10 同步共享色板。[说明](docs/releases/v0.13.0.md)。
 - **`v0.12.5`**：完整修订参考稿综合四维纠错与表达润色，改善地道表达、衔接和精简，并要求模型对照评审自查；旧评审保留，重新提交后生成新版参考稿。原文不自动替换。[说明](docs/releases/v0.12.5.md)。
 - **`v0.12.4`**：修复分页模式下长按／按住拖动误触发翻页的问题——鼠标左键按住拖动、触控板按压拖动与触屏长按拖动恢复为选取字符串复制粘贴（桌面端补齐右键复制菜单，保留 `Shift + 方向键` 扩选），触控板双指横滑、触屏左右滑动、底栏按钮和方向键负责翻页并播放所选动效。安装包为 `Leaflight-0.12.4-arm64.dmg` 与 `Leaflight-0.12.4-win-x64-setup.exe`。[说明](docs/releases/v0.12.4.md)。
 - **`v0.12.3`**：优化「Paper · 右下角卷页」拟真翻书过渡，采用左侧书脊锚定几何、纸背微透墨影、裁切于折页内的漫反射弧面高光，以及浅／深色主题自适应投射阴影与反向揭页。安装包为 `Leaflight-0.12.3-arm64.dmg` 与 `Leaflight-0.12.3-win-x64-setup.exe`。[说明](docs/releases/v0.12.3.md)。

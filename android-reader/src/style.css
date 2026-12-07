@@ -16,3 +16,8 @@ textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var
 @media(max-width:560px){.preview-text{padding:16px;font-size:17px}.modal .plan-title{font-size:22px}.modal .form-actions{flex-direction:column}.modal .form-actions button{width:100%}}
 .preview-text rt{font-size:.5em;color:var(--muted)}
 .pool-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}.pool-toolbar select{flex:1 1 130px}.pool-card{border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;background:var(--bg)}.pool-card h3{font:19px/1.35 Georgia,serif;margin:6px 0 8px;overflow-wrap:anywhere}.pool-meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pool-card p{font-size:13px;line-height:1.7;margin:8px 0}.pool-sample{border-left:3px solid var(--accent);padding-left:12px;margin:10px 0;font:15px/1.8 Georgia,'Noto Serif CJK JP',serif;color:var(--ink)}.pool-sample rt{font-size:.55em;color:var(--muted)}
+
+.ai-summary,.readings-tools{margin:12px 0;padding:12px;background:var(--soft);border-radius:8px;color:var(--ink)}
+.ai-summary p,.readings-tools p{margin:4px 0}.ai-summary small,.readings-tools small{color:var(--muted)}
+.connection-status{min-height:1.5em;overflow-wrap:anywhere}.job-warning{padding:10px 12px;border-left:3px solid var(--accent);background:var(--soft);font-size:13px}
+.job small{overflow-wrap:anywhere}.actions{flex-wrap:wrap}.local-preview{font-weight:600}

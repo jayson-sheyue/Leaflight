@@ -1,10 +1,12 @@
 [English](README.md) · [日本語](README.ja.md) · [中文](README.zh-CN.md)
 
+**Android 0.3.0-preview.11:** four official AI services with separate encrypted keys and models, unsaved connection testing, N5–N1 automatic/manual reading completion, and desktop-style paper grain, gradients and theme accents. See [release scope and verification](docs/releases/android-v0.3.0-preview.11.md). Desktop remains 0.13.0.
+
 # Leaflight
 
 A local-first English and Japanese fiction reader, AI story studio, and writing practice tool.
 
-[Mac v0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android 0.3.0-preview.10](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10) · [Web reading preview](https://jayson-sheyue.github.io/Leaflight/)
+[Mac v0.13.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0) · [Android 0.3.0-preview.11](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11) · [Web reading preview](https://jayson-sheyue.github.io/Leaflight/)
 
 ## Read and learn
 
@@ -21,7 +23,7 @@ A local-first English and Japanese fiction reader, AI story studio, and writing 
 
 **Windows:** download `Leaflight-0.13.0-win-x64-setup.exe` from the [v0.13.0 release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.0). It is an unsigned 64-bit NSIS setup, so Windows may refuse to run it; do not turn off system protection to open it. You can choose a folder. Books stay in `%APPDATA%\novel-reading`. Writing practice and full-window mode match the Mac app. The file is built on GitHub Actions and was not launched on Windows. See [Windows installation](docs/windows-installation.md).
 
-**Android:** download `Leaflight-Reader-0.3.0-preview.10-debug.apk` from the [Android preview release](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.10). Declared minimum Android 10 (API 29), target 36. This is a debug-signed preview. Update by installing over the existing app; uninstalling first removes its local data. Full-screen reading hides the page header, page controls, status bar, and navigation bar. The page stays clear; tap it to briefly show Inbox and Exit at the top right. Back leaves full screen first. See [Android setup and scope](android-reader/README.md). Android has reading, story generation, and the community pool; Mac/Windows writing review and difficulty calibration are not included.
+**Android:** download `Leaflight-Reader-0.3.0-preview.11-debug.apk` from the [Android preview release](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.11). Declared minimum Android 10 (API 29), target 36. This is a debug-signed preview. Update by installing over the existing app; uninstalling first removes its local data. Full-screen reading hides the page header, page controls, status bar, and navigation bar. The page stays clear; tap it to briefly show Inbox and Exit at the top right. Back leaves full screen first. See [Android setup and scope](android-reader/README.md). Android has reading, story generation, and the community pool; Mac/Windows writing review and difficulty calibration are not included.
 
 **iPhone and iPad:** open the [web preview](https://jayson-sheyue.github.io/Leaflight/). There is no iOS installer. Full window hides the sidebar and page header in both orientations, without standing buttons. Tap the page and Inbox and Exit appear briefly at the top right. Reading stays in the browser, which stores less than the Mac, Windows, and Android apps.
 
@@ -44,7 +46,7 @@ Mac and Windows settings export a full library backup including books, writing d
 
 ## Configure AI generation
 
-**Desktop 0.13.0:** desktop settings now support **Google AI Studio / Vertex AI Express / DeepSeek / OpenAI**. Choose the service that issued your key, enter its API key and model ID, then save. Each service has a separate encrypted key and model; old Gemini settings migrate only to their original service. Suggested models can be edited manually. Test connection makes one small, potentially billable JSON request using the current form without saving it. Android continues to support Gemini only.
+**Desktop 0.13.0:** desktop settings now support **Google AI Studio / Vertex AI Express / DeepSeek / OpenAI**. Choose the service that issued your key, enter its API key and model ID, then save. Each service has a separate encrypted key and model; old Gemini settings migrate only to their original service. Suggested models can be edited manually. Test connection makes one small, potentially billable JSON request using the current form without saving it. Android preview.11 supports the same four services with native Keystore protection.
 
 Generation and review send relevant text directly to the selected official provider and may incur API charges. Keys are excluded from backups. Running and queued tasks keep their submitted configuration; explicit retries use the current saved settings, shown beside the action. There is no automatic service/model fallback or automatic paid retry. Custom compatible endpoints are not supported in this first version. See [API configuration, limits, official references and local verification](docs/api-references.md). Automated checks use controlled provider responses. The user verified the DeepSeek pipeline in the local preview; this does not establish other accounts’ availability or general model quality.
 
@@ -54,7 +56,7 @@ For local acceptance, run `npm run start:preview`. It opens a clearly marked pre
 
 Desktop 0.13.0: Japanese N5–N1 now all request readings for every kanji in previews and chapter titles/prose. Missing readings can trigger one additional, potentially billable request per preview, chapter or comparison. Failed completion keeps the prose and shows a notice; use **Complete readings for this passage** in the reader to repair existing works without regenerating them. Reading coverage is checked, but pronunciation accuracy is not guaranteed. See [annotation scope and tests](docs/api-references.md).
 
-Desktop 0.13.0 uses editorial color blocks, separate structural and action accents, compact reading controls, and an opaque floating Inbox that leaves the reading layout unchanged. All ten theme IDs are preserved. Reading and writing paper show theme gradients, fine grain, and horizontal paper texture; high-contrast mode removes decoration. Mac and Windows 0.13.0 include these changes; the hosted preview shares the visual update. Android 0.3.0-preview.10 receives the shared palette update, with Gemini-only generation and its own mobile layout. [Local verification](docs/api-references.md).
+Desktop 0.13.0 uses editorial color blocks, separate structural and action accents, compact reading controls, and an opaque floating Inbox that leaves the reading layout unchanged. All ten theme IDs are preserved. Reading and writing paper show theme gradients, fine grain, and horizontal paper texture; high-contrast mode removes decoration. Mac and Windows 0.13.0 include these changes; the hosted preview shares the visual update. Android 0.3.0-preview.11 includes the paper materials and four-service generation while retaining its mobile layout. [Local verification](docs/api-references.md).
 
 ## Build and verify
 
