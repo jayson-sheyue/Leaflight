@@ -1,11 +1,12 @@
 import importLimits from '../../electron/import-limits.json';
 import appearance from '../../electron/appearance.json';
 import transfer from '../../electron/pool-transfer.cjs';
+import {validateAnnotations,saveAnnotation,deleteAnnotation,type Annotation} from '../../electron/annotations.mjs';
 export type Position={chapter:number;fraction:number;paragraph?:number;index?:number};
 export type Bookmark=Position&{id:string};
 export type Chapter={id:string;title:string;text:string;summary?:string;generationId?:string;readings?:{surface:string;reading:string}[]};
 export type Series={version:1;genre:string;idea:string;length:string;totalChapters:number;words?:number;bible:string;outline:string[];sample:string;sampleReadings?:{surface:string;reading:string}[];memory:string;context?:string};
-export type Book={id:string;title:string;synopsis:string;preset:{language:'en'|'ja';level:string;genre?:string;words?:number;totalChapters?:number;preferences?:string};chapters:Chapter[];series?:Series;progress:Position;bookmarks:Bookmark[];updatedAt:string;source?:string;poolId?:string;sharedBy?:string;[key:string]:unknown};
+export type Book={id:string;title:string;synopsis:string;preset:{language:'en'|'ja';level:string;genre?:string;words?:number;totalChapters?:number;preferences?:string};chapters:Chapter[];series?:Series;progress:Position;bookmarks:Bookmark[];annotations?:Annotation[];updatedAt:string;source?:string;poolId?:string;sharedBy?:string;[key:string]:unknown};
 export type PoolStory={poolId:string;sharedBy:string;sharedAt:string;note:string;sourceUrl?:string;preset:{language:'en'|'ja';level:string;genre:string;words:number;totalChapters:number;preferences:string};title:string;synopsis:string;bible:string;outline:string[];sample:string;sampleReadings:{surface:string;reading:string}[];chapters:{title:string;text:string;summary:string;readings:{surface:string;reading:string}[]}[]};
 export type Settings={theme:string;font:string;size:number;line:number;width:number;mode:'pages'|'scroll';effect:string;language:'zh'|'en'|'ja';readings:boolean};
 export const defaults:Settings={theme:appearance.defaultTheme,font:'serif',size:22,line:1.85,width:820,mode:'pages',effect:'slide',language:'zh',readings:true};
@@ -35,9 +36,10 @@ export function validateBook(value:unknown):Book{
  if(!value.bookmarks.every((m:unknown)=>record(m)&&str(m.id,200)&&!!m.id&&position(m,chapters.length)))fail();
  // Keep whitelisted reading/continuation fields only, never credentials or writing drafts.
  const series=cleanSeries(value,chapters.length);
+ const annotations=value.annotations===undefined?undefined:validateAnnotations(value.annotations);
  const marks:Bookmark[]=[];const seen=new Set<string>();
  for(const mark of value.bookmarks){const key=mark.chapter+':'+(Number.isInteger(mark.paragraph)?mark.paragraph+':'+mark.index:Math.round(mark.fraction*100));if(!seen.has(key)){seen.add(key);marks.push({id:mark.id,...cleanPosition(mark)});}}
- return {id:value.id,title:value.title,synopsis:value.synopsis,...(value.source==='import'||value.source==='pool'?{source:value.source}:{}),...(str(value.poolId,120)&&value.poolId?{poolId:value.poolId}:{}),...(str(value.sharedBy,80)&&value.sharedBy?{sharedBy:value.sharedBy}:{}),preset:{language:value.preset.language||'en',level:value.preset.level},chapters,...(series?{series}:{}),progress:cleanPosition(value.progress),bookmarks:marks,updatedAt:str(value.updatedAt,100)?value.updatedAt:new Date().toISOString()};
+ return {id:value.id,title:value.title,synopsis:value.synopsis,...(value.source==='import'||value.source==='pool'?{source:value.source}:{}),...(str(value.poolId,120)&&value.poolId?{poolId:value.poolId}:{}),...(str(value.sharedBy,80)&&value.sharedBy?{sharedBy:value.sharedBy}:{}),preset:{language:value.preset.language||'en',level:value.preset.level},chapters,...(series?{series}:{}),...(annotations?{annotations}:{}),progress:cleanPosition(value.progress),bookmarks:marks,updatedAt:str(value.updatedAt,100)?value.updatedAt:new Date().toISOString()};
 }
 function cleanSeries(book:Record<string,any>,count:number):Series|undefined{
  let v=book.series;
@@ -115,7 +117,9 @@ export function mergeBooks(current:Book[],incoming:Book[]){
  for(const book of incoming){const old=byId.get(book.id);if(!old){byId.set(book.id,book);added++;continue;}
   const prefix=Math.min(old.chapters.length,book.chapters.length);
   if(old.preset.language!==book.preset.language||old.chapters.slice(0,prefix).some((c,i)=>c.id!==book.chapters[i].id||c.text!==book.chapters[i].text)){skipped++;continue;}
-  if(book.chapters.length>old.chapters.length||book.chapters.length===old.chapters.length&&!old.series&&book.series){byId.set(book.id,{...book,progress:old.progress,bookmarks:old.bookmarks});updated++;}else skipped++;
+  const annotations=old.annotations??book.annotations,firstNotes=old.annotations===undefined&&book.annotations!==undefined;
+  if(book.chapters.length>old.chapters.length||book.chapters.length===old.chapters.length&&!old.series&&book.series){byId.set(book.id,{...book,...(annotations?{annotations}:{}),progress:old.progress,bookmarks:old.bookmarks});updated++;}
+  else if(firstNotes){byId.set(book.id,{...old,annotations});updated++;}else skipped++;
  }
  return {books:[...byId.values()],added,updated,skipped};
 }
@@ -132,6 +136,13 @@ export class Library{
  async finishGeneration(book:Book,jobs:unknown){const tx=this.db.transaction(['books','meta'],'readwrite'),completion=done(tx);tx.objectStore('books').add(validateBook(book));tx.objectStore('meta').put(jobs,'generation-jobs');await completion;}
  async get(id:string){return await request(this.db.transaction('books').objectStore('books').get(id)) as Book|undefined;}
  async saveReading(book:Book){const tx=this.db.transaction('books','readwrite'),completion=done(tx),store=tx.objectStore('books'),latest=await request(store.get(book.id)) as Book|undefined;if(latest)store.put({...latest,progress:book.progress,bookmarks:book.bookmarks});await completion;}
+ async saveAnnotation(id:string,note:Partial<Annotation>&{expectedRevision?:number}){return this.changeAnnotation(id,b=>saveAnnotation(b,note,crypto.randomUUID(),new Date().toISOString()));}
+ async deleteAnnotation(id:string,noteId:string,revision:number){return this.changeAnnotation(id,b=>deleteAnnotation(b,noteId,revision));}
+ private async changeAnnotation(id:string,change:(b:Book)=>Book){
+  const tx=this.db.transaction('books','readwrite'),completion=done(tx),store=tx.objectStore('books');
+  try{const latest=await request(store.get(id)) as Book|undefined;if(!latest)throw Error('找不到这部作品。');const saved=change(latest);store.put(saved);await completion;return saved;}
+  catch(error){try{tx.abort();}catch{}await completion.catch(()=>{});throw error;}
+ }
  async archiveChapter(id:string,expected:number,c:Chapter&{memory:string},jobs:unknown){const tx=this.db.transaction(['books','meta'],'readwrite'),completion=done(tx),store=tx.objectStore('books');const book=await request(store.get(id)) as Book|undefined;if(!book?.series||book.chapters.length!==expected||expected>=book.series.totalChapters){tx.abort();await completion;throw Error('chapter-conflict');}const {memory,...chapter}=c;book.chapters.push(chapter);book.series.memory=memory;book.updatedAt=new Date().toISOString();store.put(validateBook(book));tx.objectStore('meta').put(jobs,'generation-jobs');await completion;return book;}
  async repairReadings(id:string,expected:Chapter,readings:NonNullable<Chapter['readings']>,jobs:unknown){
   const tx=this.db.transaction(['books','meta'],'readwrite'),completion=done(tx),store=tx.objectStore('books');

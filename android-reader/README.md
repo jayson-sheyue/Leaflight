@@ -1,12 +1,22 @@
 # Leaflight Reader · Android 平板阅读预览
 
-当前版本 **0.3.0-preview.12**（versionCode 17）。安卓端的阅读、连载创作与共享书池仍是独立客户端，使用独立的应用标识、用户数据、构建目录和签名。安卓版和 Mac 的数据及构建相互独立。全屏阅读隐藏阅读页眉、底栏，以及系统状态栏和导航栏；进入后正文上不常驻按钮。
+当前版本 **0.3.0-preview.13**（versionCode 19）。安卓端的阅读、连载创作与共享书池仍是独立客户端，使用独立的应用标识、用户数据、构建目录和签名。安卓版和 Mac 的数据及构建相互独立。全屏阅读隐藏阅读页眉、底栏，以及系统状态栏和导航栏；进入后正文上不常驻按钮。
 
 当前界面素材按应用显示语言分别提供：[中文操作指南](../docs/user-guide.zh-CN.md) · [English guide](../docs/user-guide.en.md) · [日本語ガイド](../docs/user-guide.ja.md)。
 
 ![中文 Android 界面与真实翻页动图](../docs/assets/current/zh/android-tour.gif)
 
-以上为公开 preview.12 APK 的专用模拟器实拍，采用中文界面与合成作品。三语素材的来源与复拍见 [视觉素材说明](../docs/visual-assets.md)。
+以上既有总览素材为 preview.12 APK 的专用模拟器实拍，采用中文界面与合成作品。三语素材的来源与复拍见 [视觉素材说明](../docs/visual-assets.md)。
+
+## 阅读笔记与 PDF 导出
+
+本轮发行版为 **0.3.0-preview.13**（versionCode 19），输出 `build/Leaflight-Reader-0.3.0-preview.13-debug.apk`；从已验收 local.1 升级，旧公开版本保持不变。沿用原应用 ID 与签名，可覆盖已安装预览版并保留数据，安装前建议导出备份，不要卸载。
+
+已补齐高光备注、词汇与句子收藏、整书／章节笔记、筛选搜索与原文定位，以及阅读／笔记两种 PDF。长按正文后底部显示选文工具条；「本书笔记」在阅读顶栏和全屏临时控制条中均可进入。编辑适配软键盘，系统返回先关闭编辑／笔记，再退出全屏。
+
+「目录与书签 → PDF」导出全书阅读或笔记文档；从本书笔记导出时采用当前筛选及分组。Android 打开系统打印界面，请选择「另存为 PDF」后保存。打开打印窗口不代表文件已保存，取消不会删除正文或笔记。支持振假名独立选项，打印窗口使用单独、无联网和无脚本的 WebView，不改变当前阅读布局。
+
+笔记跟随阅读备份，导入桌面 JSON 时会保留已保存的批注。旧书没有批注字段时可补入桌面批注；已有 Android 批注（包括明确删除后的空列表）保持本机版本，重复导入不会覆盖或复活旧笔记。不会自动合并双端修改。公共分享包剔除全部个人笔记。详见 [本地验收步骤与边界](../docs/android-notebook-local.md)。
 
 ## 多模型设置与日语注音
 
@@ -18,13 +28,13 @@
 
 已有日语作品打开「目录与书签 → 日语注音 → 补全本章注音」。界面显示未覆盖汉字数量，每次手动操作只调用一次当前保存的模型；仅合并有效注音，不重写正文、摘要、连续性记忆、书签或阅读位置。若仍有缺漏，会保留正文并提示；读音正确性仍需人工判断。没有缺漏时不显示补全按钮。
 
-APK：`build/Leaflight-Reader-0.3.0-preview.12-debug.apk`。沿用原有应用标识和调试签名，覆盖安装保留数据；不要先卸载。发行范围、验证和已知边界见 [preview.12 说明](../docs/releases/android-v0.3.0-preview.12.md)。本次 Android 与桌面分别发版；桌面为 0.13.1。
+APK：`build/Leaflight-Reader-0.3.0-preview.13-debug.apk`。沿用原有应用标识和调试签名，覆盖安装保留数据；不要先卸载。发行范围、验证和已知边界见 [preview.13 说明](../docs/releases/android-v0.3.0-preview.13.md)。本次 Android 与桌面分别发版；桌面为 0.14.0。
 
 ## 主题与纸面材质
 
 十套主题现在使用桌面完整色板：基础色、第二／第三背景色、结构色与独立撞色。阅读正文、试读和书池试读使用与桌面相同的纸面渐变、细颗粒与横向纸纹；翻页快照保留材质，不会切回平底。主按钮、选中书签和封面按主题着色，设置中显示基底／结构／撞色三色预览。保持 Android 的触摸尺寸和移动布局；高对比度／减少透明度时移除装饰。
 
-`0.3.0-preview.12`（versionCode 17）可直接覆盖 preview.11、preview.10 和 local.1／local.2 两份本地验收版。主题、阅读进度、书签及各服务密钥配置均保留。材质与验证记录见 [主题本地验收](../docs/android-theme-material-local.md)。
+`0.3.0-preview.13`（versionCode 19）可直接覆盖 preview.12、preview.11、preview.10 和已验收的本地版。主题、阅读进度、书签及各服务密钥配置均保留。材质与验证记录见 [主题本地验收](../docs/android-theme-material-local.md)。
 
 ## 共享书池与长篇分享
 
@@ -34,9 +44,9 @@ APK：`build/Leaflight-Reader-0.3.0-preview.12-debug.apk`。沿用原有应用�
 
 ## 在 Pad 上阅读
 
-1. 从 [Android 预览 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.12) 下载并安装 `Leaflight-Reader-0.3.0-preview.12-debug.apk`。这是开发签名的预览包，尚未上架应用商店。已安装更早的预览版时直接覆盖安装，先卸载会清掉本机书架。
+1. 从 [Android 预览 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.13) 下载并安装 `Leaflight-Reader-0.3.0-preview.13-debug.apk`。这是开发签名的预览包，尚未上架应用商店。已安装更早的预览版时直接覆盖安装，先卸载会清掉本机书架。
 2. 在 Mac 版的「系统设置 → 导出备份」导出 JSON，通过 USB 或你自己的文件传输方式复制到 Pad。
-3. 在安卓版点击「导入 TXT / EPUB / 备份」，用系统文件选择器选中 JSON。只导入小说、章节、书签和阅读位置；不导入写作草稿、评审或 API Key。
+3. 在安卓版点击「导入 TXT / EPUB / 备份」，用系统文件选择器选中 JSON。只导入小说、章节、书签、阅读位置及本版支持的批注；不导入写作草稿、评审或 API Key。
 4. 打开作品阅读。已导入内容完全离线可用，阅读无需联网。应用为 AI 生成与共享书池访问申请联网权限，不申请账户或全盘存储权限。
 
 也可以点击「体验离线示例」，不用传书即可试读固定的三章英文示例。
@@ -53,11 +63,11 @@ APK：`build/Leaflight-Reader-0.3.0-preview.12-debug.apk`。沿用原有应用�
 
 **再次导入**：同 ID 作品保留 Pad 的进度与书签，仅追加正文前缀相同的新章节。较旧或正文冲突的副本跳过，不覆盖当前版本。新设备导入安卓版阅读备份时可恢复阅读设置。
 
-0.3.0-preview.12 在 preview.11 的四服务 API、日语注音补全与主题材质基础上，将首次使用的默认主题设为蔷薇；保持移动端布局，不包含桌面写作评审与难度校准等模块。
+0.3.0-preview.13 在 preview.12 基础上加入完整阅读笔记与两种 PDF 导出，保留四服务 API、日语注音补全、蔷薇默认主题及纸面材质；保持移动布局，不包含桌面写作评审与难度校准。
 
 ## 平台功能与发布对应
 
-| 本次用户任务 | Mac / Windows 0.13.1 | Android 0.3.0-preview.12 |
+| 本次用户任务 | Mac / Windows 0.14.0 | Android 0.3.0-preview.13 |
 | --- | --- | --- |
 | 共享书池免 Key 借阅、GitHub 同步与脱敏分享 | 支持 | 支持 |
 | 试读、大纲、修改原始要求后重新试读 | 支持 | 支持 |
@@ -146,4 +156,4 @@ npm test
 - [DeepSeek Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/)
 - [OpenAI Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 
-多模型接口于 2026-12-06 核对，Android preview.12 发行于 2026-12-07；模拟测试不等于真实账户联调。
+多模型接口于 2026-12-06 核对，Android preview.13 发行于 2026-12-07；模拟测试不等于真实账户联调。

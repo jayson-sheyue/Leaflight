@@ -1,0 +1,21 @@
+/* Shared notebook semantics, adapted to touch, the IME, and Android's selection menu. */
+.notebook-host .secondary{background:var(--soft);color:var(--ink);border-color:var(--border)}
+.notebook-host .ghost,.selection-tools .ghost{background:transparent;color:var(--ink);border-color:transparent;box-shadow:none}
+.notebook-host button,.selection-tools button{min-height:48px;min-width:48px;border-radius:8px}
+.selection-tools{top:auto!important;bottom:max(12px,env(safe-area-inset-bottom));left:12px!important;right:12px;max-width:none;justify-content:center;padding:6px;box-shadow:0 5px 28px #0004}
+.selection-tools button{font-size:13px;padding:8px 12px;flex:1;white-space:nowrap}
+.book-notebook{padding:20px;max-height:calc(var(--note-viewport-height,100dvh) - 24px)}
+.book-notebook h2,.note-editor h2{font-size:25px}.book-notebook header p{font-size:14px;overflow-wrap:anywhere}
+.book-notebook>header .eyebrow,.note-editor>header .eyebrow{letter-spacing:1px;font-size:10px}
+.notebook-tools{margin:14px 0 10px}.notebook-hint{font-size:12px}
+.notebook-filters{padding:12px;gap:8px}.notebook-filters input,.notebook-filters select,.note-editor input,.note-editor select,.note-editor textarea{font-size:15px;min-height:48px}
+.note-editor{top:12px;transform:translateX(-50%);padding:20px;max-height:calc(var(--note-viewport-height,100dvh) - 24px)}
+.note-editor label{font-size:13px}.note-editor form{gap:12px}.note-editor footer{position:sticky;bottom:-20px;background:var(--surface);padding:12px 0 16px;margin:0;flex-wrap:wrap;border-top:1px solid var(--border)}
+.note-editor textarea{font-family:inherit;min-height:140px}.note-editor .danger{color:var(--ink);background:var(--soft);border-color:var(--border)}
+.note-card footer{flex-wrap:wrap;gap:4px}.note-card footer button{padding:8px 10px;font-size:12px}.note-card footer small{overflow-wrap:anywhere}
+.notebook-host:not(:empty)~#toast,#toast{z-index:180}
+.mobile-pdf-options{border-top:1px solid var(--border);padding-top:18px;margin:24px 0}.mobile-pdf-options p,.mobile-pdf-options small{font-size:13px;line-height:1.8;color:var(--muted)}
+.mobile-pdf-options .check{display:flex;align-items:center;gap:10px;margin:16px 0}
+@media(max-width:600px){.book-notebook{inset:8px;width:auto;padding:16px;border-radius:16px;max-height:calc(var(--note-viewport-height,100dvh) - 16px)}.note-editor{width:calc(100vw - 16px);padding:16px;top:8px;max-height:calc(var(--note-viewport-height,100dvh) - 16px)}.selection-tools button{font-size:12px;padding:6px 8px}.reader-header .reader-title{max-width:calc(100vw - 150px)}.note-fields{grid-template-columns:1fr 1fr}}
+
+body:has(.selection-tools:not([hidden])) #toast{bottom:92px}

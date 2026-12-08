@@ -12,6 +12,8 @@ const {AISettings}=require('./ai-settings.cjs');
 const {coverage,completeReadings,WARNING:readingWarning}=require('./furigana.cjs');
 const importLimits=require('./import-limits.json');
 const appearance=require('./appearance.json');
+const {printPDF,validateOptions:validatePDFOptions}=require('./notebook-pdf.cjs');
+let pdfExporting=false;
 const jobCredentials=new Map();
 let store,win,jobs,aiSettings,connectionTesting=false,quitting=false;
 function leaflightIcon(){const file=path.join(__dirname,'../build/icon.png');return fs.existsSync(file)?file:undefined;}
@@ -115,6 +117,13 @@ async function handle(command,p={}){switch(command){
  case 'feedback':return store.feedback(p.id,p.chapterId,p.rating);
  case 'comparison':return normalizeComparison(store.setting('lastComparison',null));
  case 'progress':return store.progress(p.id,p.progress);
+ case 'annotation-save':return store.saveAnnotation(p.id,p.note);
+ case 'annotation-delete':return store.deleteAnnotation(p.id,p.noteId,p.revision);
+ case 'export-pdf':{
+  if(pdfExporting)throw Error('PDF 导出正在进行，请稍候。');
+  validatePDFOptions(p);const b=store.get(p.id);pdfExporting=true;let temporary;
+  try{const result=await dialog.showSaveDialog(win,{title:uiText(p.mode==='book'?'导出阅读 PDF':'导出笔记 PDF'),buttonLabel:dialogText('save'),defaultPath:`${b.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'').slice(0,80)||'story'}-${p.mode}.pdf`,filters:[{name:'PDF',extensions:['pdf']}]});if(result.canceled||!result.filePath)return false;const bytes=await printPDF(BrowserWindow,b,p);temporary=result.filePath+'.'+require('node:crypto').randomUUID()+'.tmp';fs.writeFileSync(temporary,bytes,{flag:'wx'});fs.renameSync(temporary,result.filePath);temporary=null;return true;}finally{if(temporary)try{fs.unlinkSync(temporary);}catch{}pdfExporting=false;}
+ }
  case 'bookmark':return store.bookmark(p.id,p.progress);
  case 'remove-bookmarks':return store.removeBookmarks(p.id,p.ids);
  case 'reanchor':return store.reanchor(p.id,p.marks);
@@ -164,5 +173,5 @@ function buildMenu(){
  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Leaflight',submenu:[item('about',0),{type:'separator'},item('hide',1),item('hideOthers',2),item('unhide',3),{type:'separator'},item('quit',4)]},{label:labels[5],submenu:[item('undo',6),item('redo',7),{type:'separator'},item('cut',8),item('copy',9),item('paste',10),item('selectAll',11)]},{label:labels[12],submenu:[item('resetZoom',13),item('zoomIn',14),item('zoomOut',15),item('togglefullscreen',16)]},{label:labels[17],submenu:[item('minimize',18),item('close',19)]}]));
 }
 
-function uiText(key){const locale=store.setting('uiLanguage','zh');return locale==='zh'?key:{...require('./messages.json'),...require('./pool-copy.json')}[key]?.[locale]||key;}
+function uiText(key){const locale=store.setting('uiLanguage','zh');return locale==='zh'?key:{...require('./messages.json'),...require('./pool-copy.json'),...require('./notebook-copy.json')}[key]?.[locale]||key;}
 function dialogText(key){const locale=store.setting('uiLanguage','zh');return {zh:{export:'导出作品',backup:'导出备份',restore:'导入备份',save:'保存',open:'打开'},en:{export:'Export story',backup:'Export backup',restore:'Import backup',save:'Save',open:'Open'},ja:{export:'作品を書き出す',backup:'バックアップを書き出す',restore:'バックアップを読み込む',save:'保存',open:'開く'}}[locale][key];}

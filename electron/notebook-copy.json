@@ -1,0 +1,318 @@
+{
+  "本书笔记": {
+    "en": "Book notebook",
+    "ja": "この本のノート"
+  },
+  "高光": {
+    "en": "Highlight",
+    "ja": "ハイライト"
+  },
+  "词汇": {
+    "en": "Vocabulary",
+    "ja": "単語"
+  },
+  "句子": {
+    "en": "Sentence",
+    "ja": "文"
+  },
+  "笔记": {
+    "en": "Note",
+    "ja": "ノート"
+  },
+  "加备注": {
+    "en": "Add comment",
+    "ja": "コメント"
+  },
+  "收藏词汇": {
+    "en": "Save word",
+    "ja": "単語を保存"
+  },
+  "收藏句子": {
+    "en": "Save sentence",
+    "ja": "文を保存"
+  },
+  "新建笔记": {
+    "en": "New note",
+    "ja": "ノートを作成"
+  },
+  "编辑笔记": {
+    "en": "Edit note",
+    "ja": "ノートを編集"
+  },
+  "选中文字，即可高光、加备注或收藏词句。": {
+    "en": "Select text to highlight, comment or save words and sentences.",
+    "ja": "本文を選択すると、ハイライト、コメント、単語・文の保存ができます。"
+  },
+  "笔记仅保存在本机，随书房备份迁移，不会分享到公共书池。": {
+    "en": "Notes stay on this device and travel with library backups. They are excluded from public story sharing.",
+    "ja": "ノートは端末に保存され、書斎のバックアップに含まれます。共有書庫には公開されません。"
+  },
+  "尚无笔记": {
+    "en": "Your notebook is empty",
+    "ja": "ノートはまだありません"
+  },
+  "没有符合筛选条件的笔记。": {
+    "en": "No notes match these filters.",
+    "ja": "条件に一致するノートはありません。"
+  },
+  "全部类型": {
+    "en": "All types",
+    "ja": "すべての種類"
+  },
+  "全部章节": {
+    "en": "All chapters",
+    "ja": "すべての章"
+  },
+  "整本书": {
+    "en": "Whole book",
+    "ja": "本全体"
+  },
+  "全部标签": {
+    "en": "All tags",
+    "ja": "すべてのタグ"
+  },
+  "搜索笔记、原文或标签": {
+    "en": "Search notes, quotes or tags",
+    "ja": "ノート・引用・タグを検索"
+  },
+  "仅当前页": {
+    "en": "Current page only",
+    "ja": "現在のページのみ"
+  },
+  "按章节": {
+    "en": "By chapter",
+    "ja": "章別"
+  },
+  "按类型": {
+    "en": "By type",
+    "ja": "種類別"
+  },
+  "分组方式": {
+    "en": "Group by",
+    "ja": "グループ分け"
+  },
+  "返回原文": {
+    "en": "Back to text",
+    "ja": "本文へ戻る"
+  },
+  "当前位置无法匹配原文；笔记仍已保留。": {
+    "en": "This source can no longer be located. Your note is preserved.",
+    "ja": "元の位置が見つかりません。ノートは保存されています。"
+  },
+  "第 {number} 章 · 第 {page} 页": {
+    "en": "Chapter {number} · Page {page}",
+    "ja": "第 {number} 章 · {page} ページ"
+  },
+  "页码随窗口与排版变化；PDF 将重新分页。": {
+    "en": "Page numbers follow your window and typography. PDFs use their own pagination.",
+    "ja": "ページ番号は画面と組版により変わります。PDF は独自に改ページします。"
+  },
+  "分类": {
+    "en": "Type",
+    "ja": "種類"
+  },
+  "颜色": {
+    "en": "Color",
+    "ja": "色"
+  },
+  "琥珀": {
+    "en": "Amber",
+    "ja": "アンバー"
+  },
+  "苔绿": {
+    "en": "Moss",
+    "ja": "モス"
+  },
+  "雾蓝": {
+    "en": "Blue",
+    "ja": "ブルー"
+  },
+  "蔷薇": {
+    "en": "Rose",
+    "ja": "ローズ"
+  },
+  "备注 / 释义": {
+    "en": "Comment / definition",
+    "ja": "コメント・意味"
+  },
+  "标签（逗号分隔）": {
+    "en": "Tags (comma separated)",
+    "ja": "タグ（カンマ区切り）"
+  },
+  "最多 12 个标签，每个 40 字。": {
+    "en": "Up to 12 tags, 40 characters each.",
+    "ja": "タグは12個まで、各40文字以内。"
+  },
+  "笔记归属": {
+    "en": "Note location",
+    "ja": "ノートの対象"
+  },
+  "笔记已保存": {
+    "en": "Note saved",
+    "ja": "ノートを保存しました"
+  },
+  "笔记已删除": {
+    "en": "Note deleted",
+    "ja": "ノートを削除しました"
+  },
+  "删除这条笔记？此操作无法撤销。": {
+    "en": "Delete this note? This cannot be undone.",
+    "ja": "このノートを削除しますか？元に戻せません。"
+  },
+  "有未保存的修改，放弃修改？": {
+    "en": "Discard unsaved changes?",
+    "ja": "未保存の変更を破棄しますか？"
+  },
+  "正在保存…": {
+    "en": "Saving…",
+    "ja": "保存中…"
+  },
+  "请先填写笔记。": {
+    "en": "Please write a note first.",
+    "ja": "ノートを入力してください。"
+  },
+  "选中文字过长，请缩小到 20000 字以内。": {
+    "en": "Select no more than 20,000 characters.",
+    "ja": "選択範囲を20,000文字以内にしてください。"
+  },
+  "原文位置已变化，请重新选择文字。": {
+    "en": "The source has changed. Please select the text again.",
+    "ja": "本文の位置が変わりました。もう一度選択してください。"
+  },
+  "笔记数据无效。": {
+    "en": "Invalid notebook data.",
+    "ja": "ノートのデータが無効です。"
+  },
+  "这条笔记已变化，请重新打开后编辑。": {
+    "en": "This note has changed. Reopen it before editing.",
+    "ja": "ノートが更新されました。開き直して編集してください。"
+  },
+  "本书笔记已达 5000 条上限。": {
+    "en": "This book has reached the 5,000-note limit.",
+    "ja": "この本のノートは上限の5,000件に達しました。"
+  },
+  "导出阅读 PDF": {
+    "en": "Export reading PDF",
+    "ja": "読書用 PDF を書き出す"
+  },
+  "导出笔记 PDF": {
+    "en": "Export notebook PDF",
+    "ja": "ノート PDF を書き出す"
+  },
+  "阅读 PDF": {
+    "en": "Reading PDF",
+    "ja": "読書用 PDF"
+  },
+  "笔记 PDF": {
+    "en": "Notebook PDF",
+    "ja": "ノート PDF"
+  },
+  "全文、高光与编号备注，适合打印和连续阅读。": {
+    "en": "Full text, highlights and numbered comments, ready to read or print.",
+    "ja": "全文・ハイライト・番号付きコメントを、読書や印刷に適した形で出力します。"
+  },
+  "汇总高光、词汇、句子和个人笔记，适合复习。": {
+    "en": "Highlights, vocabulary, sentences and personal notes collected for review.",
+    "ja": "ハイライト・単語・文・個人ノートをまとめて復習できます。"
+  },
+  "包含日语振假名": {
+    "en": "Include Japanese furigana",
+    "ja": "日本語のふりがなを含める"
+  },
+  "笔记 PDF 使用当前筛选与分组。": {
+    "en": "The notebook PDF uses the current filters and grouping.",
+    "ja": "ノート PDF には現在の絞り込みとグループ分けが適用されます。"
+  },
+  "导出中…": {
+    "en": "Exporting…",
+    "ja": "書き出し中…"
+  },
+  "PDF 已导出": {
+    "en": "PDF exported",
+    "ja": "PDF を書き出しました"
+  },
+  "PDF 导出失败，请重试。": {
+    "en": "PDF export failed. Please try again.",
+    "ja": "PDF の書き出しに失敗しました。再試行してください。"
+  },
+  "PDF 导出正在进行，请稍候。": {
+    "en": "A PDF export is already in progress. Please wait.",
+    "ja": "PDF を書き出しています。しばらくお待ちください。"
+  },
+  "请先生成或导入章节。": {
+    "en": "Generate or import a chapter first.",
+    "ja": "先に章を生成または読み込んでください。"
+  },
+  "没有可导出的笔记。": {
+    "en": "There are no notes to export.",
+    "ja": "書き出すノートがありません。"
+  },
+  "个人阅读副本 · Leaflight": {
+    "en": "Personal reading copy · Leaflight",
+    "ja": "個人用読書コピー · Leaflight"
+  },
+  "章末备注": {
+    "en": "Chapter notes",
+    "ja": "章末ノート"
+  },
+  "个人笔记": {
+    "en": "Personal notes",
+    "ja": "個人ノート"
+  },
+  "原文": {
+    "en": "Source text",
+    "ja": "原文"
+  },
+  "段落 {number}": {
+    "en": "Paragraph {number}",
+    "ja": "段落 {number}"
+  },
+  "仅桌面版支持 PDF 导出。": {
+    "en": "PDF export is available in the desktop app.",
+    "ja": "PDF の書き出しはデスクトップ版で利用できます。"
+  },
+  "关闭笔记": {
+    "en": "Close notebook",
+    "ja": "ノートを閉じる"
+  },
+  "清除筛选": {
+    "en": "Clear filters",
+    "ja": "絞り込みを解除"
+  },
+  "笔记筛选": {
+    "en": "Notebook filters",
+    "ja": "ノートの絞り込み"
+  },
+  "保存": {
+    "en": "Save",
+    "ja": "保存"
+  },
+  "编辑": {
+    "en": "Edit",
+    "ja": "編集"
+  },
+  "章节": {
+    "en": "Chapter",
+    "ja": "章"
+  },
+  "阅读 · 收藏 · 思考": {
+    "en": "READ · COLLECT · REFLECT",
+    "ja": "読む · 集める · 考える"
+  },
+  "LEAFLIGHT · 笔记": {
+    "en": "LEAFLIGHT · NOTES",
+    "ja": "LEAFLIGHT · ノート"
+  },
+  "请在 Android 应用中使用系统 PDF 导出。": {
+    "en": "Use the Android app to export through the system PDF dialog.",
+    "ja": "Android アプリのシステム画面から PDF を書き出してください。"
+  },
+  "PDF 内容过大，请先筛选笔记或减少导出内容。": {
+    "en": "The PDF is too large. Filter your notes or reduce the content first.",
+    "ja": "PDF の内容が大きすぎます。ノートを絞り込むか、内容を減らしてください。"
+  },
+  "请在系统窗口选择“另存为 PDF”，然后保存文件。": {
+    "en": "In the system dialog, choose “Save as PDF”, then save the file.",
+    "ja": "システム画面で「PDF 形式で保存」を選び、ファイルを保存してください。"
+  }
+}

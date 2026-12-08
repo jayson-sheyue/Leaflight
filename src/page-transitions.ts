@@ -6,6 +6,18 @@ function clip(points:Point[],nx:number,ny:number,d:number,positive:boolean){cons
 /** Snapshot surfaces keep live text, selection, progress and chapter layout untransformed. */
 export class ReaderTransition{
  readonly stage:HTMLDivElement;private old:HTMLElement;private animations:Animation[]=[];private raf=0;private cancelled=false;private width:number;private height:number;
+ private highlightNames:string[]=[];
+ private cloneHighlights(source:HTMLElement,copy:HTMLElement){
+  const registry=(CSS as any).highlights,HighlightCtor=(window as any).Highlight;if(!registry||!HighlightCtor)return;
+  const counterpart=(node:Node)=>{const path:number[]=[];while(node!==source){const parent=node.parentNode;if(!parent)return null;path.unshift(Array.prototype.indexOf.call(parent.childNodes,node));node=parent;}let target:Node=copy;for(const index of path){target=target.childNodes[index];if(!target)return null;}return target;};
+  for(const name of [...registry.keys()]){
+   const ranges:Range[]=[];for(const r of registry.get(name)){if(!source.contains(r.startContainer)||!source.contains(r.endContainer))continue;const a=counterpart(r.startContainer),b=counterpart(r.endContainer);if(a&&b){const clone=document.createRange();clone.setStart(a,r.startOffset);clone.setEnd(b,r.endOffset);ranges.push(clone);}}
+   if(!ranges.length)continue;
+   const key='leaflight-turn-'+crypto.randomUUID(),style=getComputedStyle(source,`::highlight(${CSS.escape(name)})`),rule=document.createElement('style');
+   rule.textContent=`::highlight(${key}){background-color:${style.backgroundColor};color:${style.color}}`;
+   this.stage.append(rule);registry.set(key,new HighlightCtor(...ranges));this.highlightNames.push(key);
+  }
+ }
  constructor(private effect:TurnEffect,private dir:number,source:HTMLElement){const r=source.getBoundingClientRect();this.width=source.clientWidth;this.height=source.clientHeight;this.stage=document.createElement('div');this.stage.className='page-turn-stage';this.stage.dataset.effect=effect;this.stage.setAttribute('aria-hidden','true');this.stage.inert=true;Object.assign(this.stage.style,{left:r.left+'px',top:r.top+'px',width:this.width+'px',height:this.height+'px',perspective:Math.max(1000,this.width*2.2)+'px'});const pane=source.closest('.reader-pane')!;const css=getComputedStyle(pane);for(const name of ['--reading-font','--reading-size','--reading-line','--reading-width','--page-margin'])this.stage.style.setProperty(name,css.getPropertyValue(name));const bg=css.getPropertyValue('--bg').trim(),hex=/^#([\da-f]{6})$/i.exec(bg);const rgb=hex?[parseInt(hex[1].slice(0,2),16),parseInt(hex[1].slice(2,4),16),parseInt(hex[1].slice(4,6),16)]:(css.backgroundColor||'').match(/[\d.]+/g)?.slice(0,3).map(Number)||[246,245,240];const lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;this.stage.dataset.tone=lum<.28?'dark':'light';document.body.append(this.stage);this.old=this.snapshot(source);}
  private snapshot(source:HTMLElement){
   const face=document.createElement('div');face.className='reader-pane turn-page';
@@ -20,7 +32,7 @@ export class ReaderTransition{
   // scroll position. The entire opaque sheet, including its ink, then moves.
   const prose=copy.querySelector<HTMLElement>('.prose')!;
   Object.assign(prose.style,{position:'relative',left:-source.scrollLeft+'px',top:-source.scrollTop+'px'});
-  face.append(copy);this.stage.append(face);return face;
+  face.append(copy);this.stage.append(face);this.cloneHighlights(source,copy);return face;
  }
  private animate(el:HTMLElement,frames:Keyframe[],duration:number,easing='cubic-bezier(.22,.66,.25,1)'){const a=el.animate(frames,{duration,easing,fill:'both'});this.animations.push(a);void a.finished.catch(()=>{});return a;}
  private shade(face:HTMLElement,frames:Keyframe[],duration:number){const shade=document.createElement('div');shade.className='turn-shade';face.append(shade);this.animate(shade,frames,duration,'ease-in-out');}
@@ -59,6 +71,7 @@ export class ReaderTransition{
   const spine=document.createElement('div');spine.className='turn-paper-spine';
   const flap=document.createElement('div');flap.className='turn-paper-flap';
   const back=over.cloneNode(true) as HTMLElement;
+  this.cloneHighlights(over,back);
   back.classList.remove('turn-outgoing','turn-incoming');back.classList.add('turn-paper-back');
   const roll=document.createElement('div');roll.className='turn-paper-roll';back.append(roll);flap.append(back);
   this.stage.append(cast,valleyWrap,spine,flap);
@@ -100,5 +113,5 @@ export class ReaderTransition{
   const duration=720;
   frame(0);const clock=this.animate(this.stage,[{opacity:1},{opacity:1}],duration,'linear');const tick=()=>{if(this.cancelled)return;const p=clock.effect?.getComputedTiming().progress;frame(p==null?Math.min(1,Number(clock.currentTime||0)/duration):p);this.raf=requestAnimationFrame(tick);};tick();await clock.finished.catch(()=>{});cancelAnimationFrame(this.raf);if(!this.cancelled)frame(1);
  }
- cancel(){if(this.cancelled)return;this.cancelled=true;cancelAnimationFrame(this.raf);for(const a of this.animations)a.cancel();this.animations=[];this.stage.remove();}
+ cancel(){if(this.cancelled)return;this.cancelled=true;cancelAnimationFrame(this.raf);for(const a of this.animations)a.cancel();this.animations=[];for(const name of this.highlightNames)(CSS as any).highlights?.delete(name);this.highlightNames=[];this.stage.remove();}
 }

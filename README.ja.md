@@ -4,15 +4,15 @@
 
 英語・日本語の小説を読む、作る、書いて練習する。端末内の保存を基本とした書斎です。
 
-[Desktop 0.13.1](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.1) · [Android preview.12](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.12) · [Web](https://jayson-sheyue.github.io/Leaflight/)
+[Desktop 0.14.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.14.0) · [Android preview.13](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.13) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
 ## 現在の画面
 
 <img src="docs/assets/current/ja/desktop-tour.gif" alt="デスクトップの画面移動とページ送り・日本語UI" width="100%" />
 
-デスクトップ0.13.1（macOS）と公開Android preview.12 APKを、日本語の表示設定で撮影しました。作品の英語・日本語本文はそのままです。作品・評価・タスク履歴は合成の見本で、撮影時にモデルAPIは呼び出していません。
+既存の概要画像はデスクトップ0.13.1（macOS）とAndroid preview.12を日本語の表示設定で撮影しました。今回のノート機能は後述します。作品の英語・日本語本文はそのままです。作品・評価・タスク履歴は合成の見本で、撮影時にモデルAPIは呼び出していません。
 
-デスクトップ 0.13.1・Android preview.12・Web の初期テーマは **ローズ** です。保存済みのテーマは維持されます。主な画像・GIF はローズ、暗色の比較画像は夜読を使っています。
+デスクトップ 0.14.0・Android preview.13・Web の初期テーマは **ローズ** です。保存済みのテーマは維持されます。主な画像・GIF はローズ、暗色の比較画像は夜読を使っています。
 
 <table>
   <tr>
@@ -68,24 +68,34 @@
 - **科学と物語をつなぐ。** デスクトップでは24の科学単元、英日物語プリセット、参照ノート、科学作文課題を提供します。参照資料と生成された物語は別であり、物語の事実確認を保証するものではありません。
 - **借りる・共有する。** 共有書庫の読書にモデルキーは不要。借りた作品はオフラインでも読めます。共有はZIPを用意してGitHubへ明示的に投稿します。キーは共有包やバックアップに含めません。
 
+### デスクトップ・Android の読書ノート
+
+保存済みの章で本文を選択すると、ハイライト、コメント、単語・文の保存ができます。「この本のノート」では本全体／章のノートを作成し、検索・種類・タグ・章・現在の開始ページで絞り込み、本文へ戻れます。画面のページ番号は組版により変わりますが、本文の範囲で位置を保持します。
+
+全文・ハイライト・番号付き章末ノートを含む「読書用 PDF」と、復習用の「ノート PDF」を書き出せます。ノート画面からの出力には現在の絞り込みとグループ分けが反映され、ふりがなの有無も選択できます。PDF は白い用紙に独自の改ページで組版され、ノートは表示用の本文として出力されます（PDF の編集可能な注釈オブジェクトではありません）。
+
+ノートはローカルに保存され、デスクトップの JSON バックアップ・ごみ箱に含まれます。公開共有パッケージには含まれません。デスクトップ 0.14.0 と Android preview.13 で利用できます。Android はシステムの「PDF 形式で保存」を使い、デスクトップのバックアップからノートを読み込めます。既存の Android ノートを優先し、自動的なマージ・同期は行いません。デスクトップで同じ書籍 ID を復元する際の規則は変わりません。[検証手順](docs/reading-notebook.md)と [Android 検証版の説明](docs/android-notebook-local.md)を参照してください。
+
 ## プラットフォームの範囲
 
-| 機能 | macOS / Windows 0.13.1 | Android preview.12 | Web / iPhone / iPad |
+| 機能 | macOS / Windows 0.14.0 | Android preview.13 | Web / iPhone / iPad |
 | --- | --- | --- | --- |
 | 読書・テーマ・ルビ・しおり | 対応 | 対応 | ブラウザー内保存 |
 | 公式4サービスで物語生成 | 対応 | 対応 | キー収集・API生成なし |
 | 自動／手動ふりがな補完 | 対応 | 対応 | 既存の読みを表示 |
 | 紙目・グラデーション・テーマ配色 | 対応 | モバイル配置で対応 | 共通の読書デザイン |
 | 執筆・AI評価・科学ノート | 対応 | 未移植 | ネイティブのデスクトップ版を推奨 |
+| ハイライト・単語／文の保存・読書ノート | 対応 | 対応 | ブラウザーに保存 |
+| 読書用／ノート PDF | 対応 | システムで PDF 保存 | 非対応 |
 | 端末間の自動同期・OTA | なし | なし | なし |
 
 上のデスクトップ画像はmacOSで撮影しました。Windows x64版は同じソースですが、この環境ではWindowsで起動確認していません。Android画像は専用Android 16 ARM64エミュレーターからの撮影で、実機タブレットではありません。
 
 ## インストールと最初の一歩
 
-- **macOS:** [0.13.1 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.13.1)のApple Silicon DMG。宣言上の最低OSはmacOS 12。ad-hoc署名でDeveloper ID・Apple公証はありません。[macOSの手順](docs/macos-installation.md)。
+- **macOS:** [0.14.0 Release](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.14.0)のApple Silicon DMG。宣言上の最低OSはmacOS 12。ad-hoc署名でDeveloper ID・Apple公証はありません。[macOSの手順](docs/macos-installation.md)。
 - **Windows:** 同じReleaseに未署名x64 NSISインストーラーがあります。[Windowsの手順](docs/windows-installation.md)を参照し、システム保護は無効にしないでください。
-- **Android:** [preview.12 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.12)、versionCode 17、Android 10+（API 29）、target 36。デバッグ署名のプレビューで、新しいSystem WebViewが必要です。読書バックアップを作成し、preview.10やローカル検証版へ上書きします。**先にアンインストールしないでください。** [Androidの説明](android-reader/README.md)。
+- **Android:** [preview.13 APK](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.13)、versionCode 19、Android 10+（API 29）、target 36。デバッグ署名のプレビューで、新しいSystem WebViewが必要です。読書バックアップを作成し、preview.10やローカル検証版へ上書きします。**先にアンインストールしないでください。** [Androidの説明](android-reader/README.md)。
 - **iPhone / iPad:** [Webプレビュー](https://jayson-sheyue.github.io/Leaflight/)を使用します。iOSインストーラーはありません。ブラウザーの保存容量は小さいため、長編にはネイティブ版を推奨します。
 
 読み込んだ作品、オフライン見本、保存済みの共有作品はキー不要です。「TXT / EPUBを読み込む」（Androidはバックアップも選択可能）か見本の読書から始めてください。
@@ -129,7 +139,7 @@ npm start
 
 Node.js 22+を使用します。独立したデスクトップ検証は `npm run start:preview`。通常の `npm start` は通常データを使います。Macは `npm run package:dmg`、Windowsは `npm run package:win`。AndroidはJDK 21、SDK platform 36、build-tools 36.1.0を用意して `JAVA_HOME=/path/to/jdk21 node android-reader/build.cjs`。
 
-[デスクトップ0.13.1](docs/releases/v0.13.1.md) · [Android preview.12](docs/releases/android-v0.3.0-preview.12.md) · [画像の出典と再撮影](docs/visual-assets.md)
+[デスクトップ0.14.0](docs/releases/v0.14.0.md) · [Android preview.13](docs/releases/android-v0.3.0-preview.13.md) · [画像の出典と再撮影](docs/visual-assets.md)
 
 自動のモデル検証には模擬応答を使います。実際のソース、ハッシュ、更新検証は各Release記録を参照してください。実機タブレット・最低OS・クリーン環境の確認を意味しません。文書だけの更新ではインストーラーを再発行しません。
 

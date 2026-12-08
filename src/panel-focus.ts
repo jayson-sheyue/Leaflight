@@ -18,7 +18,7 @@ export class PanelFocus{
    const sel=getSelection();
    if(sel&&!sel.isCollapsed&&sel.toString().length>0)return;
    const el=event.target as HTMLElement|null;
-   if(!el||el.closest('#focus-chrome,button,a,input,textarea,select,label,summary,[contenteditable="true"],.inbox,.modal'))return;
+   if(!el||el.closest('#focus-chrome,button,a,input,textarea,select,label,summary,[contenteditable="true"],.inbox,.modal,.notebook-host,.selection-tools'))return;
    if(document.querySelector('#focus-chrome')?.classList.contains('shown'))this.hideChrome();else this.showChrome();
   });
  }
@@ -56,7 +56,7 @@ export class PanelFocus{
   if(!bar){
    bar=document.createElement('div');
    bar.id='focus-chrome';
-   bar.innerHTML=`<button type="button" id="focus-inbox" data-action="inbox"></button><button type="button" id="focus-exit" data-action="focus-panel"></button>`;
+   bar.innerHTML=`<button type="button" id="focus-notebook" data-action="notebook"></button><button type="button" id="focus-inbox" data-action="inbox"></button><button type="button" id="focus-exit" data-action="focus-panel"></button>`;
   }
   host.prepend(bar);
   const exit=bar.querySelector<HTMLButtonElement>('#focus-exit')!;
@@ -69,6 +69,9 @@ export class PanelFocus{
   inbox.textContent=t('消息');
   inbox.title=t('消息盒子');
   inbox.setAttribute('aria-label',t('消息盒子'));
+  const notebook=bar.querySelector<HTMLButtonElement>('#focus-notebook')!;
+  notebook.hidden=this.active!=='reader';notebook.textContent=t('本书笔记');
+  notebook.title=t('本书笔记');notebook.setAttribute('aria-label',t('本书笔记'));
  }
  private showChrome(){this.shownUntil=Date.now()+2800;this.applyChrome();}
  private hideChrome(){this.shownUntil=0;window.clearTimeout(this.chromeTimer);document.querySelector('#focus-chrome')?.classList.remove('shown');}

@@ -62,3 +62,18 @@ test('Mac long-book backups and reader backups retain all 5000 chapters and tail
 });
 
 test('Rose is the fresh default; valid saved themes survive normalization',()=>{assert.equal(defaults.theme,'rose');assert.equal(validateSettings(undefined).theme,'rose');assert.equal(validateSettings({}).theme,'rose');for(const theme of require('../../electron/appearance.json').themes)assert.equal(validateSettings({...defaults,theme:theme.id}).theme,theme.id);});
+
+test('desktop annotations survive Android import/backup whitelisting; private notes never enter public shares',t=>{
+ const {s,b}=fixture(t);s.saveAnnotation(b.id,{kind:'vocabulary',color:'pink',quote:b.chapters[0].text.slice(0,12),chapterId:b.chapters[0].id,start:{paragraph:0,index:0},end:{paragraph:0,index:12},comment:'Private definition',tags:['review']});
+ const backup=s.backup();backup.books[0].annotations[0].apiKey='not-a-real-credential';const imported=parseImport(JSON.stringify(backup)).books[0];assert.equal(imported.annotations.length,1);assert.equal(imported.annotations[0].comment,'Private definition');assert(!JSON.stringify(imported).includes('not-a-real-credential'));
+ const roundtrip=parseImport(JSON.stringify({format:'leaflight-reader',version:1,books:[imported],settings:defaults}));assert.deepEqual(roundtrip.books[0].annotations,imported.annotations);
+ assert(!JSON.stringify(sanitizeForPool(imported)).includes('Private definition'));
+ const broken=structuredClone(backup);broken.books[0].annotations.push({...broken.books[0].annotations[0]});assert.throws(()=>parseImport(JSON.stringify(broken)));
+});
+test('first annotation import enriches a legacy book; later imports preserve local notes and intentional deletion',t=>{
+ const {s,b}=fixture(t),legacy=parseImport(JSON.stringify(s.backup())).books[0];s.saveAnnotation(b.id,{kind:'note',color:'yellow',quote:'',comment:'From desktop',tags:[]});let incoming=parseImport(JSON.stringify(s.backup())).books[0];
+ const first=mergeBooks([legacy],[incoming]);assert.equal(first.updated,1);assert.equal(first.books[0].annotations[0].comment,'From desktop');
+ const local=structuredClone(first.books[0]);local.annotations[0].comment='Local edit';local.annotations[0].revision++;s.append(b.id,demo.chapters[1]);incoming=parseImport(JSON.stringify(s.backup())).books[0];const newer=mergeBooks([local],[incoming]);assert.equal(newer.books[0].chapters.length,2);assert.equal(newer.books[0].annotations[0].comment,'Local edit');
+ local.annotations=[];assert.deepEqual(mergeBooks([local],[incoming]).books[0].annotations,[]);assert.deepEqual(mergeBooks([local],[first.books[0]]).books[0].annotations,[]);
+ const older={...incoming,chapters:[]};assert.deepEqual(mergeBooks([legacy],[older]).books[0].annotations,incoming.annotations);
+});

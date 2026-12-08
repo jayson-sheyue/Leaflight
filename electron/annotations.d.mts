@@ -1,0 +1,12 @@
+export type Anchor={paragraph:number;index:number};
+export type Annotation={id:string;kind:'highlight'|'vocabulary'|'sentence'|'note';color:'yellow'|'green'|'blue'|'pink';quote:string;comment:string;tags:string[];chapterId?:string;start?:Anchor;end?:Anchor;prefix?:string;suffix?:string;revision:number;createdAt:string;updatedAt:string};
+export type NoteBook={id:string;title:string;chapters:{id:string;title:string;text:string;readings?:{surface:string;reading:string}[]}[];annotations?:Annotation[]};
+export const kinds:Annotation['kind'][];
+export const colors:Annotation['color'][];
+export function paragraphs(text:string):string[];
+export function offsetOf(text:string,anchor:Anchor):number;
+export function anchorAt(text:string,offset:number):Anchor|null;
+export function resolveAnnotation(chapter:NoteBook['chapters'][number]|undefined,note:Partial<Annotation>):{start:Anchor;end:Anchor;from:number;to:number}|null;
+export function validateAnnotations(value:unknown):Annotation[];
+export function saveAnnotation<T extends NoteBook>(book:T,input:Partial<Annotation>&{expectedRevision?:number},id:string,now:string):T;
+export function deleteAnnotation<T extends NoteBook>(book:T,id:string,revision:number):T;

@@ -51,6 +51,10 @@ public final class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private byte[] exportBytes;
     private String exportShareUrl;
+    private WebView pdfView;
+    private String pdfRequest;
+    private final android.os.Handler pdfHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable pdfTimeout;
     private final ExecutorService poolNetwork = Executors.newFixedThreadPool(2);
     private final ExecutorService writer = Executors.newSingleThreadExecutor();
     private final ExecutorService network = Executors.newSingleThreadExecutor();
@@ -69,7 +73,8 @@ public final class MainActivity extends Activity {
         setContentView(frame);
         if (Build.VERSION.SDK_INT >= 30) {
             frame.setOnApplyWindowInsetsListener((view, insets) -> {
-                int mask = immersive ? WindowInsets.Type.displayCutout() : WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout();
+                // Android 15+ enforces edge-to-edge for this target; older systems use adjustResize.
+                int mask = (immersive ? WindowInsets.Type.displayCutout() : WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()) | (Build.VERSION.SDK_INT >= 35 ? WindowInsets.Type.ime() : 0);
                 android.graphics.Insets bars = insets.getInsets(mask);
                 view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                 return insets;
@@ -164,7 +169,74 @@ public final class MainActivity extends Activity {
     private void report(String result) {
         runOnUiThread(() -> { if (!isFinishing()) web.evaluateJavascript("window.readerExportResult && window.readerExportResult(" + JSONObject.quote(result) + ")", null); });
     }
+    private void pdfResult(String id, String status) {
+        if (!destroyed && !isFinishing()) web.evaluateJavascript("window.readerPDFResult && window.readerPDFResult(" + JSONObject.quote(id) + "," + JSONObject.quote(status) + ")", null);
+    }
+    private void closePDF() {
+        if (pdfTimeout != null) pdfHandler.removeCallbacks(pdfTimeout);
+        pdfTimeout = null; pdfRequest = null;
+        if (pdfView != null) { pdfView.stopLoading(); pdfView.destroy(); pdfView = null; }
+    }
+    private void printPDF(String id, String title, String html) {
+        if (pdfView != null) { pdfResult(id, "busy"); return; }
+        if (destroyed || isFinishing()) return;
+        pdfRequest = id;
+        final WebView printer = new WebView(this); pdfView = printer;
+        WebSettings config = printer.getSettings();
+        config.setJavaScriptEnabled(false); config.setAllowFileAccess(false); config.setAllowContentAccess(false);
+        config.setBlockNetworkLoads(true); config.setDomStorageEnabled(false); config.setTextZoom(100);
+        config.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        printer.setWebViewClient(new WebViewClient() {
+            private boolean started;
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) { return true; }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                // loadDataWithBaseURL supplies its main document through an internal data URL.
+                // Allow that document; all external subresources remain blocked.
+                if ("data".equals(request.getUrl().getScheme()) || request.isForMainFrame() && (ORIGIN + "/print/").equals(request.getUrl().toString())) return null;
+                return new WebResourceResponse("text/plain", "UTF-8", 403, "Blocked", Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
+            }
+            @Override public void onPageFinished(WebView view, String url) {
+                if (started || pdfView != printer || destroyed) return;
+                started = true;
+                if (pdfTimeout != null) pdfHandler.removeCallbacks(pdfTimeout);
+                try {
+                    android.print.PrintManager manager = (android.print.PrintManager) getSystemService(PRINT_SERVICE);
+                    if (manager == null) throw new IllegalStateException();
+                    final android.print.PrintDocumentAdapter delegate = printer.createPrintDocumentAdapter(title);
+                    android.print.PrintDocumentAdapter adapter = new android.print.PrintDocumentAdapter() {
+                        @Override public void onStart() { delegate.onStart(); }
+                        @Override public void onLayout(android.print.PrintAttributes oldAttributes, android.print.PrintAttributes newAttributes, android.os.CancellationSignal cancellation, LayoutResultCallback callback, Bundle extras) { delegate.onLayout(oldAttributes, newAttributes, cancellation, callback, extras); }
+                        @Override public void onWrite(android.print.PageRange[] pages, android.os.ParcelFileDescriptor destination, android.os.CancellationSignal cancellation, WriteResultCallback callback) { delegate.onWrite(pages, destination, cancellation, callback); }
+                        @Override public void onFinish() { try { delegate.onFinish(); } finally { if (pdfView == printer) closePDF(); } }
+                    };
+                    manager.print(title, adapter, new android.print.PrintAttributes.Builder().setMediaSize(android.print.PrintAttributes.MediaSize.ISO_A4).setColorMode(android.print.PrintAttributes.COLOR_MODE_COLOR).build());
+                    // Android's system dialog owns Save-as-PDF and cancellation. Opening it is not a saved-file acknowledgement.
+                    pdfResult(id, "opened");
+                } catch (Exception error) { closePDF(); pdfResult(id, "failed"); }
+            }
+            @Override public void onReceivedError(WebView view, WebResourceRequest request, android.webkit.WebResourceError error) {
+                if (request.isForMainFrame() && pdfView == printer) { closePDF(); pdfResult(id, "failed"); }
+            }
+            @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse error) {
+                if (request.isForMainFrame() && pdfView == printer) { closePDF(); pdfResult(id, "failed"); }
+            }
+        });
+        pdfTimeout = () -> { if (pdfView == printer) { closePDF(); pdfResult(id, "failed"); } };
+        pdfHandler.postDelayed(pdfTimeout, 60000);
+        printer.loadDataWithBaseURL(ORIGIN + "/print/", html, "text/html", "UTF-8", null);
+    }
     private final class ExportBridge {
+        @JavascriptInterface public void hideKeyboard() {
+            runOnUiThread(() -> {
+                android.view.inputmethod.InputMethodManager input = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                if (input != null && web != null) input.hideSoftInputFromWindow(web.getWindowToken(), 0);
+            });
+        }
+        @JavascriptInterface public void exportPDF(String id, String title, String html) {
+            if (id == null || !id.matches("[a-zA-Z0-9-]{1,80}")) return;
+            if (html == null || html.length() > 24 * 1024 * 1024 || title == null || title.length() > 240) { runOnUiThread(() -> pdfResult(id, "too-large")); return; }
+            runOnUiThread(() -> printPDF(id, title.replaceAll("[\\p{Cntrl}/\\\\]", " "), html));
+        }
         @JavascriptInterface public void setImmersive(boolean active) { runOnUiThread(() -> applyImmersive(active)); }
         private SecretKey key(boolean create) throws Exception {
             KeyStore store = KeyStore.getInstance("AndroidKeyStore"); store.load(null);
@@ -447,6 +519,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         destroyed = true;
+        closePDF();
         poolNetwork.shutdownNow();
         generationSessions.clear();
         for (HttpsURLConnection connection : requests.values()) connection.disconnect();

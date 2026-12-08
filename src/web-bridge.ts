@@ -1,3 +1,4 @@
+import {saveAnnotation,deleteAnnotation} from '../electron/annotations.mjs';
 import poolSeed from '../electron/pool-seed.json';
 import appearance from '../electron/appearance.json';
 import oakHighStory from '../community-pool/stories/pool-en-b1-f5b4772b21af.json';
@@ -492,6 +493,13 @@ export function installWebBridge(): void {
           return books[idx];
         }
         return null;
+      }
+      case 'export-pdf':throw new Error('仅桌面版支持 PDF 导出。');
+      case 'annotation-save':case 'annotation-delete': {
+        const books=ensureInitialBooks(),idx=books.findIndex(b=>b.id===payload?.id);
+        if(idx<0)throw new Error('找不到该作品。');
+        books[idx]=command==='annotation-save'?saveAnnotation(books[idx],payload.note,crypto.randomUUID(),new Date().toISOString()):deleteAnnotation(books[idx],payload.noteId,payload.revision);
+        writeJson(STORAGE_KEYS.books,books);return books[idx];
       }
       case 'bookmark': {
         const books = ensureInitialBooks();
