@@ -6,11 +6,30 @@
 
 [Desktop 0.14.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.14.0) · [Android preview.13](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.13) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
+## 0.14.0 新增 · 阅读笔记与 PDF
+
+选中正文即可**高光、加备注、收藏词汇或句子**，也能写整本书／章节笔记。在「本书笔记」里筛选、搜索并返回原文，再导出**阅读 PDF**（全文与章末备注）或**笔记 PDF**（沿用当前筛选的复习汇总）。桌面与 Android 均可使用，不需要模型 Key。
+
+<img src="docs/assets/current/zh/notebook-tour.gif" alt="高光与选中文字工具 · 词汇、句子收藏与本书笔记" width="100%" />
+
+下方新增动图与桌面图来自 0.14.0 中文界面，Android 图来自 preview.13。主要使用蔷薇主题；书籍与笔记为合成示例，没有调用模型 API。PDF 展图来自应用实际导出。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/zh/notebook-highlight.webp" alt="高光与选中文字工具" /><p>高光与选中文字工具</p></td>
+    <td width="50%"><img src="docs/assets/current/zh/notebook-collections.webp" alt="词汇、句子收藏与本书笔记" /><p>词汇、句子收藏与本书笔记</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/zh/notebook-android.webp" alt="Android 本书笔记" /><p>Android 本书笔记</p></td>
+    <td width="50%"><img src="docs/assets/current/zh/notebook-pdf.webp" alt="阅读 PDF（左）与笔记 PDF（右）" /><p>阅读 PDF（左）与笔记 PDF（右）</p></td>
+  </tr>
+</table>
+
 ## 当前界面
 
 <img src="docs/assets/current/zh/desktop-tour.gif" alt="桌面导航与真实翻页演示 · 中文系统界面" width="100%" />
 
-下方既有总览素材来自 macOS 桌面版 0.13.1 与 Android preview.12，拍摄时界面均设为中文；本轮笔记功能见后文。作品正文保留英文／日文。书籍、评审和任务历史为合成示例，拍摄没有发起真实模型调用。
+下方既有总览素材来自 macOS 桌面版 0.13.1 与 Android preview.12，拍摄时界面均设为中文；本轮笔记功能的新版图示见上方。作品正文保留英文／日文。书籍、评审和任务历史为合成示例，拍摄没有发起真实模型调用。
 
 桌面 0.14.0、Android preview.13 与 Web 首次使用均默认 **蔷薇**，保留已保存的主题选择。主要截图与动图使用蔷薇，另以夜读展示深色效果。
 

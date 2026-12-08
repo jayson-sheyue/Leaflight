@@ -1,0 +1,170 @@
+{
+  "captured": "2026-12-08",
+  "syntheticData": true,
+  "modelCalls": 0,
+  "captures": [
+    {
+      "file": "docs/assets/current/zh/notebook-highlight.webp",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "notebook-highlight",
+      "theme": "rose",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "4342304442dee0593323d28b308a6f1418036e6a2f7dcc9e075a955747e77233",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/zh/notebook-collections.webp",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "notebook-collections",
+      "theme": "rose",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "04e12b018e4d3eefa740849af037326800304b97901f255b3ebb81b3968cc54c",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/zh/notebook-android.webp",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "notebook-android",
+      "theme": "rose",
+      "productVersion": "0.3.0-preview.13",
+      "platform": "Android 16 ARM64 emulator",
+      "sha256": "9e96c359565120ab7525c1f449e958f4cd6426f8dd02480f8b4709816510dd22",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/zh/notebook-pdf.webp",
+      "uiLanguage": "zh",
+      "htmlLanguage": "zh-CN",
+      "scene": "notebook-pdf",
+      "theme": "white PDF pages on editorial mat",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "19af625febbaeb2c57b1b30ee258853a3f8c321f0637b5222992ea4fc80adce2",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/zh/notebook-tour.gif",
+      "uiLanguage": "zh",
+      "kind": "GIF of real captured selection, comment editor, vocabulary and book-note UI states",
+      "platform": "macOS arm64",
+      "productVersion": "0.14.0",
+      "theme": "rose",
+      "sha256": "506f3975cc15f8cb526b6d0e97d1735f28c216f8fba23da34c5bd68cf64edc3f",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/en/notebook-highlight.webp",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "notebook-highlight",
+      "theme": "rose",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "ba0327d08a04ab4cace8cf1c5156851a5503270c5398abc48a85ca3d9d4e6685",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/en/notebook-collections.webp",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "notebook-collections",
+      "theme": "rose",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "3580ff22484387458cecd9102819f43b1022bcac3070742aa29c7f280dd6b664",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/en/notebook-android.webp",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "notebook-android",
+      "theme": "rose",
+      "productVersion": "0.3.0-preview.13",
+      "platform": "Android 16 ARM64 emulator",
+      "sha256": "f0c3a46a5b4b0b30b93e76ea970754a3a402c482a6bd8603182e33141a5d99c8",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/en/notebook-pdf.webp",
+      "uiLanguage": "en",
+      "htmlLanguage": "en",
+      "scene": "notebook-pdf",
+      "theme": "white PDF pages on editorial mat",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "17da27e025935942537da2f324f764dd6bc280d93a76031b842b3eacf2dcc518",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/en/notebook-tour.gif",
+      "uiLanguage": "en",
+      "kind": "GIF of real captured selection, comment editor, vocabulary and book-note UI states",
+      "platform": "macOS arm64",
+      "productVersion": "0.14.0",
+      "theme": "rose",
+      "sha256": "bddb44b1a4e8b1b795a985fb7dba4272ab24d686697f1f0531168a474711639a",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/ja/notebook-highlight.webp",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "notebook-highlight",
+      "theme": "rose",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "ddf0213691481ad3dbd24296e006b75ba378e74dcd484183443f69a4ca485eb5",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/ja/notebook-collections.webp",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "notebook-collections",
+      "theme": "rose",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "5b65f0f1fc60fbd23df7bc409fbca60ad44cdb605f4cb6c72340b672403aff4f",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/ja/notebook-android.webp",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "notebook-android",
+      "theme": "rose",
+      "productVersion": "0.3.0-preview.13",
+      "platform": "Android 16 ARM64 emulator",
+      "sha256": "b7182d575bfb34a907a220a4b026ac37861835a98c3869cfbedca3f4cac9891f",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/ja/notebook-pdf.webp",
+      "uiLanguage": "ja",
+      "htmlLanguage": "ja",
+      "scene": "notebook-pdf",
+      "theme": "white PDF pages on editorial mat",
+      "productVersion": "0.14.0",
+      "platform": "macOS arm64",
+      "sha256": "f9dc601ba238269f30c692978df5b797e00af4c8e595a86d72117b86d912e396",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    },
+    {
+      "file": "docs/assets/current/ja/notebook-tour.gif",
+      "uiLanguage": "ja",
+      "kind": "GIF of real captured selection, comment editor, vocabulary and book-note UI states",
+      "platform": "macOS arm64",
+      "productVersion": "0.14.0",
+      "theme": "rose",
+      "sha256": "645fd0faa4ff11c9add5b6df13445d15e8114a19a047609e3b603d69794fd002",
+      "sourceCommit": "74b563c2cfc40032763fa74ad2311053175420c3"
+    }
+  ],
+  "provenance": "Real packaged desktop 0.14.0 and native Android preview.13; fixed UI-state GIFs and full pages rendered from real PDF exports."
+}

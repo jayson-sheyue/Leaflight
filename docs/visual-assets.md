@@ -4,11 +4,17 @@ The three READMEs have the same scene coverage with their own actual application
 
 | README | Interface setting | Asset folder | Content |
 | --- | --- | --- | --- |
-| [English](../README.md) | English (`en`) | `assets/current/en/` | 14 lossless WebP screenshots + desktop and Android GIFs |
-| [日本語](../README.ja.md) | 日本語 (`ja`) | `assets/current/ja/` | 14 lossless WebP screenshots + desktop and Android GIFs |
-| [中文](../README.zh-CN.md) | 简体中文 (`zh`) | `assets/current/zh/` | 14 lossless WebP screenshots + desktop and Android GIFs |
+| [English](../README.md) | English (`en`) | `assets/current/en/` | 18 WebP images + desktop, Android and notebook GIFs |
+| [日本語](../README.ja.md) | 日本語 (`ja`) | `assets/current/ja/` | 18 WebP images + desktop, Android and notebook GIFs |
+| [中文](../README.zh-CN.md) | 简体中文 (`zh`) | `assets/current/zh/` | 18 WebP images + desktop, Android and notebook GIFs |
 
 Captured on 2026-12-07. “Interface language” means Leaflight's own system/read settings, not a change to the host computer's OS language. Books retain their English/Japanese story text when the interface changes. Desktop screenshots come from the publicly released macOS **0.13.1** DMG (the same package installed locally); Android screenshots come from the publicly released **0.3.0-preview.12** APK in the dedicated Android 16 ARM64 `LeaflightTablet` emulator. They are not Windows or physical-tablet screenshots.
+
+## Notebook media added on 2026-12-08
+
+The three READMEs now lead with highlights/comments, saved vocabulary/sentences, the book notebook and both PDF exports. These new captures use the real desktop **0.14.0** package and **Android preview.13**, with Rose and the matching interface language. The earlier overview tours below remain honestly labelled as 0.13.1 / preview.12.
+
+`assets/current/notebook-capture.json` records the new files, hashes, versions and language. Its GIFs sequence actual selection, comment-editor, vocabulary-filter and whole-book-note UI captures; they do not simulate typing or an animated export. PDF plates contain full rendered pages from actual application exports, with reading PDF on the left and notebook PDF on the right. All data is synthetic, with no model request.
 
 ## Scene coverage
 

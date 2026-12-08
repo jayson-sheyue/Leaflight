@@ -6,11 +6,30 @@
 
 [Desktop 0.14.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.14.0) · [Android preview.13](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.13) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
+## 0.14.0の新機能 · 読書ノートとPDF
+
+本文を選んで**ハイライト・コメント・単語／文の保存**を行い、本全体や章のメモも残せます。「この本のノート」で絞り込み・検索・原文への移動を使い、**読書用PDF**（本文全体と章末コメント）または**ノートPDF**（現在の絞り込みを使う復習資料）を書き出せます。デスクトップとAndroidに対応し、モデルAPIキーは不要です。
+
+<img src="docs/assets/current/ja/notebook-tour.gif" alt="ハイライトと本文の選択ツール · 単語・文の保存と本のノート" width="100%" />
+
+以下はデスクトップ0.14.0の日本語UIとAndroid preview.13の実画面です。主にローズテーマ、合成の本・ノートを使用し、モデルAPIは呼び出していません。PDF画像はアプリの実際の書き出しです。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/notebook-highlight.webp" alt="ハイライトと本文の選択ツール" /><p>ハイライトと本文の選択ツール</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/notebook-collections.webp" alt="単語・文の保存と本のノート" /><p>単語・文の保存と本のノート</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/ja/notebook-android.webp" alt="Androidの本のノート" /><p>Androidの本のノート</p></td>
+    <td width="50%"><img src="docs/assets/current/ja/notebook-pdf.webp" alt="読書用PDF（左）とノートPDF（右）" /><p>読書用PDF（左）とノートPDF（右）</p></td>
+  </tr>
+</table>
+
 ## 現在の画面
 
 <img src="docs/assets/current/ja/desktop-tour.gif" alt="デスクトップの画面移動とページ送り・日本語UI" width="100%" />
 
-既存の概要画像はデスクトップ0.13.1（macOS）とAndroid preview.12を日本語の表示設定で撮影しました。今回のノート機能は後述します。作品の英語・日本語本文はそのままです。作品・評価・タスク履歴は合成の見本で、撮影時にモデルAPIは呼び出していません。
+既存の概要画像はデスクトップ0.13.1（macOS）とAndroid preview.12を日本語の表示設定で撮影しました。今回のノート機能の実画面は上に掲載しています。作品の英語・日本語本文はそのままです。作品・評価・タスク履歴は合成の見本で、撮影時にモデルAPIは呼び出していません。
 
 デスクトップ 0.14.0・Android preview.13・Web の初期テーマは **ローズ** です。保存済みのテーマは維持されます。主な画像・GIF はローズ、暗色の比較画像は夜読を使っています。
 

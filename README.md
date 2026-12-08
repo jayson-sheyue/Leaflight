@@ -6,11 +6,30 @@ A local-first English/Japanese fiction reader, story studio and writing practice
 
 [Desktop 0.14.0](https://github.com/jayson-sheyue/Leaflight/releases/tag/v0.14.0) · [Android preview.13](https://github.com/jayson-sheyue/Leaflight/releases/tag/android-v0.3.0-preview.13) · [Web](https://jayson-sheyue.github.io/Leaflight/)
 
+## New in 0.14.0 · Reading notebook & PDF
+
+Select a passage to highlight or comment, save words and sentences, or keep a book/chapter note. Find everything in **Book notebook** and export a **reading PDF** (full prose and chapter-end comments) or a **notebook PDF** (review material with current filters). Available on desktop and Android; no model key is needed.
+
+<img src="docs/assets/current/en/notebook-tour.gif" alt="Highlights and selection tools · Vocabulary, sentences and book notes" width="100%" />
+
+Real desktop 0.14.0 UI states in English; Android still from preview.13. Rose theme, synthetic books/notes, no model requests. PDF images show actual app exports.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/notebook-highlight.webp" alt="Highlights and selection tools" /><p>Highlights and selection tools</p></td>
+    <td width="50%"><img src="docs/assets/current/en/notebook-collections.webp" alt="Vocabulary, sentences and book notes" /><p>Vocabulary, sentences and book notes</p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/assets/current/en/notebook-android.webp" alt="Android book notebook" /><p>Android book notebook</p></td>
+    <td width="50%"><img src="docs/assets/current/en/notebook-pdf.webp" alt="Reading PDF (left) and notebook PDF (right)" /><p>Reading PDF (left) and notebook PDF (right)</p></td>
+  </tr>
+</table>
+
 ## Current interface
 
 <img src="docs/assets/current/en/desktop-tour.gif" alt="Desktop navigation and page turning — English UI" width="100%" />
 
-Overview media captured from desktop 0.13.1 on macOS and Android preview.12; the notebook feature is documented below. Captures use synthetic data, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
+Overview media captured from desktop 0.13.1 on macOS and Android preview.12; the current notebook captures appear above. Captures use synthetic data, with the app interface set to English. Stories keep their English/Japanese text. Books, reviews and task history are synthetic examples; no live model request was made for these captures.
 
 **Rose** is now the first-run default on desktop 0.14.0, Android preview.13 and Web. Existing saved theme choices are retained. The main visuals use Rose, with Night as a dark-theme comparison.
 
