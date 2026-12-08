@@ -18,6 +18,20 @@ Compatible reimport can add notes to a legacy book without annotations. Once And
 
 The accepted implementation passed 21 Android unit checks, existing browser reading/pool/generation/series/provider/material/long-import regressions, notebook interactions and 60 notebook/editor states across three UI languages and ten themes (minimum text contrast 4.81:1).
 
-Actual Android 16 ARM64 emulator checks cover upgrade retention, native SAF import of desktop notes, real long-press selection, all four note types, furigana anchors, software keyboard, filters/editing, system print cancellation/save, PDF content and highlight verification, Back/fullscreen/rotation and signed reinstall. Synthetic data only; no personal key or paid model request. Final release-package checks and hashes are recorded below after validation.
+Actual Android 16 ARM64 emulator checks cover upgrade retention, native SAF import of desktop notes, real long-press selection, all four note types, furigana anchors, software keyboard, filters/editing, system print cancellation/save, PDF content and highlight verification, Back/fullscreen/rotation and signed reinstall. Synthetic data only; no personal key or paid model request. Final release-package checks and hashes are recorded below.
 
 Android 10+ (API 29), target 36, recent System WebView required. Debug-signed prerelease; manual update, no OTA. Physical tablets, vendor-specific keyboards/WebViews and the minimum Android version remain unverified. Desktop writing, review and difficulty-calibration modules are not part of Android.
+
+## Reproducible release identity
+
+Source: [`74b563c`](https://github.com/jayson-sheyue/Leaflight/commit/74b563c2cfc40032763fa74ad2311053175420c3), already merged into `main`. Each downloadable asset has a SHA-256 checksum; `build-manifest.json` records source, platform, signing and verification scope.
+
+| Asset | SHA-256 |
+| --- | --- |
+| `Leaflight-Reader-0.3.0-preview.13-debug.apk` | `f4edaecfb2d09e46feda723d219f8ed6a059084568287b65ea2af503e1fe0465` |
+
+APK signature matches the previous preview signing certificate. Actual system exports produced a one-page filtered notebook PDF and an eight-page reading PDF; content, Japanese glyphs/furigana, comments, filtering and printed highlight color were verified.
+
+Source and final distributed ASAR/APK payloads passed credential/archive scanning. No real user data or provider keys are included in verification fixtures or release assets.
+
+The exact release APK also passed the complete final native regression: desktop-note SAF import, real long press, four note types, keyboard editing, native print cancel/save, Back/fullscreen/rotation, and same-signed reinstall with annotations retained. The test handles Android’s first-use fullscreen tutorial and waits for native Back callbacks; no client runtime changes were needed.
